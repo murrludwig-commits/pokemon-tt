@@ -1,204 +1,119 @@
 {
- "gesamt": 40,
- "bestanden": 40,
+ "gesamt": 23,
+ "bestanden": 23,
  "pruefungen": [
   {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Joystick sichtbar",
+   "szenario": "Geschichte 4b",
+   "pruefung": "Abschnitt „Orden 5: Dampfgrund“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Geschichte 1a",
-   "pruefung": "Abschnitt „Der stumme Müller“ spielbar",
+   "szenario": "Geschichte 5b",
+   "pruefung": "Abschnitt „Orden 5: Dampfkessel“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Joystick bewegt die Figur",
+   "szenario": "Geschichte 4b",
+   "pruefung": "Abschnitt „Orden 6: Polarstation 7“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Lumidex passt in die Breite",
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Im Herzen des Nichts“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Tasche passt in die Breite",
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Heimkehr“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Karte passt in die Breite",
+   "szenario": "Geschichte 5b",
+   "pruefung": "Abschnitt „Orden 6: Untergrund“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Trainerkarte passt in die Breite",
+   "szenario": "Geschichte 4b",
+   "pruefung": "Abschnitt „Orden 7: Frosthöhl“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Einstellungen passt in die Breite",
+   "szenario": "Geschichte 4b",
+   "pruefung": "Abschnitt „Die Orgel im Eis“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Team passt in die Breite",
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Die Kampfzone ruft“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei regen läuft bis zum Ende",
+   "szenario": "Geschichte 5b",
+   "pruefung": "Abschnitt „Orden 7: Gartenring“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Entwicklung",
-   "pruefung": "Entwicklungsfrage erscheint (Ja)",
+   "szenario": "Geschichte 4b",
+   "pruefung": "Abschnitt „Orden 8: Sturmspitze“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Entwicklung",
-   "pruefung": "Entwicklung bestätigt",
+   "szenario": "Geschichte 5b",
+   "pruefung": "Abschnitt „Turm der Stille“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Geschichte 1a",
-   "pruefung": "Abschnitt „Orden 1: Birkenfurt“ spielbar",
+   "szenario": "Geschichte 5b",
+   "pruefung": "Abschnitt „Orden 8: Himmelsturm“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Attacken liegen im Bild",
+   "szenario": "Welten-Liga",
+   "pruefung": "Fünf Kämpfe in Folge bis zum Champion",
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei sonne läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Entwicklung",
-   "pruefung": "Entwicklungsfrage erscheint (Nein)",
-   "ok": true
-  },
-  {
-   "szenario": "Entwicklung",
-   "pruefung": "Entwicklung abgebrochen",
-   "ok": true
-  },
-  {
-   "szenario": "Entwicklung",
+   "szenario": "Welten-Liga",
    "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei sandsturm läuft bis zum Ende",
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Weltmeisterschaft“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Geschichte 1a",
-   "pruefung": "Abschnitt „Orden 2: Moosgrund“ spielbar",
+   "szenario": "Geschichte 4b",
+   "pruefung": "Abschnitt „Die Eis-Liga“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei schnee läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1a",
-   "pruefung": "Abschnitt „Der Junge ohne Lied“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei nebel läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Kampf per Tippen spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
+   "szenario": "Geschichte 4b",
    "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei gewitter läuft bis zum Ende",
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Ein Duett“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 2er bei regen läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1a",
-   "pruefung": "Abschnitt „Orden 3: Glockenau“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1a",
-   "pruefung": "Abschnitt „Die hundertunderste Glocke“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 3er bei regen läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "trainer 2er läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1a",
-   "pruefung": "Abschnitt „Orden 4: Steinbruch“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1a",
+   "szenario": "Geschichte 6",
    "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "arena 1er läuft bis zum Ende",
+   "szenario": "Geschichte 5b",
+   "pruefung": "Abschnitt „Die Welten-Liga“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "liga 1er läuft bis zum Ende",
+   "szenario": "Geschichte 5b",
+   "pruefung": "Abschnitt „Fünf Siegel“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "turnier 2er läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "boss 1er läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "Fang über die Tasche landet im Team",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "Flucht beendet den Kampf",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
+   "szenario": "Geschichte 5b",
    "pruefung": "keine Laufzeitfehler",
    "ok": true
   }

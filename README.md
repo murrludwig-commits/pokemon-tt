@@ -16,6 +16,7 @@ Oder die fertige Fassung bauen: `npm run build`. Danach reicht die einzelne Date
 - 5 Hauptregionen plus Azur-Atoll und Nullraum, 161 Gebiete und 542 Karten mit betretbaren Gebäuden
 - 1.044 Lumis mit Werten, Attacken, Fundorten, Geschichte und eigenem Pixelbild; Schillernde, Regional-, Zeit-, Wetter-, Element-, Boss- und Resonanzformen
 - 18 Typen, 289 Attacken, 90 Fähigkeiten, 216 Gegenstände, 13 Entwicklungsarten
+- 2D-Pixelwelt, 3D-Kämpfe: eigenes 3D-Modell je Art, eigene Inszenierung je Attacke, Schauplätze je Lebensraum und Region
 - Kämpfe eins gegen eins bis drei gegen drei, Wetter, Bodenfelder, fünf KI-Stufen
 - 40 Orden, 5 Ligen, Turniere, Weltmeisterschaft, Kampfturm
 - Hauptgeschichte mit 71 Abschnitten, 128 Nebenmissionen, Tages- und Wochenmissionen, 108 Erfolge
@@ -28,6 +29,7 @@ Oder die fertige Fassung bauen: `npm run build`. Danach reicht die einzelne Date
 |---|---|
 | [docs/ANFORDERUNGEN.md](docs/ANFORDERUNGEN.md) | Checkliste mit über 1.000 geprüften Anforderungen und ehrlichem Status |
 | [docs/TECHNIK.md](docs/TECHNIK.md) | Aufbau, Module, Daten erweitern, Tests |
+| [docs/GRAFIK.md](docs/GRAFIK.md) | 2D- und 3D-Grafik: Aufbau, Prüfung, Grenzen |
 | [docs/HOSTING.md](docs/HOSTING.md) | Installation und Veröffentlichung |
 
 Eine Spielhilfe steht im Spiel unter „Hilfe“.
@@ -40,5 +42,6 @@ Eine Spielhilfe steht im Spiel unter „Hilfe“.
 | `npm run build` | Typprüfung, Build und Einzeldatei |
 | `npm test` | Regel-, Daten- und Kartentests |
 | `npm run e2e` | Durchlauf im echten Browser (Server muss laufen, Playwright nötig) |
+| `npm run grafik` | 3D-Modelle, Attacken, Speicher und Übergänge im Browser prüfen (Server muss laufen) |
 | `npm run anforderungen` | Checkliste neu prüfen und schreiben |
 | `npx vite-node tools/balance.ts` | Schwierigkeitskurve simulieren |

@@ -38,6 +38,10 @@ Danach `npm test` und `npm run anforderungen` ausführen.
 
 IndexedDB, ersatzweise localStorage, ersatzweise nur Arbeitsspeicher. Jeder Stand trägt Version und Prüfsumme. Vor dem Überschreiben rückt der alte Stand in zwei Sicherungen. `migrate()` in `systems/save.ts` ergänzt fehlende Felder älterer Stände. Bei geändertem Format `VERSION` in `systems/state.ts` erhöhen.
 
+## Grafik
+
+Aufbau, Ablauf und Qualitätsstufen der 2D- und 3D-Grafik stehen in [GRAFIK.md](GRAFIK.md).
+
 ## Tests
 
 - `npm test`: jede Karte auf Erreichbarkeit, jede Attacke und Fähigkeit im Kampf, jede Entwicklung, Fang, Zucht, Speichern, Geschichte.
