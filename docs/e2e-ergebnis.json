@@ -1,0 +1,221 @@
+{
+ "gesamt": 43,
+ "bestanden": 41,
+ "pruefungen": [
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Der stumme Müller“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4",
+   "pruefung": "Abschnitt „Der Himmel singt nicht mehr“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Team hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Orden 1: Birkenfurt“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Lumidex hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Tasche hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Orden 2: Moosgrund“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Karte hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4",
+   "pruefung": "Abschnitt „Orden 1: Kiefernwacht“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Der Junge ohne Lied“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Missionen hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Trainerkarte hat Inhalt und reagiert (1 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Sammlungen hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Orden 3: Glockenau“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Erfolge hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Einstellungen hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Die hundertunderste Glocke“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Speichern hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Hilfe hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4",
+   "pruefung": "Abschnitt „Orden 2: Runenstein“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Orden 4: Steinbruch“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4",
+   "pruefung": "Abschnitt „Die Rune des Einen“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Orden 5: Seeblick“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4",
+   "pruefung": "Abschnitt „Orden 3: Schneeburg“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Kräftemessen am See“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Orden 6: Fachwerk“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4",
+   "pruefung": "Abschnitt „Orden 4: Gletschertor“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Im Herzen des Nichts“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Heimkehr“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Das Stille Archiv“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Orden 7: Nebelmoor“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Orden 8: Hochwacht“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Die Kampfzone ruft“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 6",
+   "pruefung": "Weltmeisterschaft: Figur erreichbar",
+   "ok": false
+  },
+  {
+   "szenario": "Geschichte 6",
+   "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4",
+   "pruefung": "Abschnitt „Orden 5: Dampfgrund“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4",
+   "pruefung": "Abschnitt „Orden 6: Polarstation 7“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4",
+   "pruefung": "Abschnitt „Orden 7: Frosthöhl“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Die Grünmark-Liga“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "Abschnitt „Ein Brief über das Meer“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1",
+   "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4",
+   "pruefung": "Abschnitt „Die Orgel im Eis“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "g4",
+   "pruefung": "Szenario läuft durch",
+   "ok": false
+  }
+ ]
+}

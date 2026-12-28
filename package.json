@@ -1,0 +1,23 @@
+{
+  "name": "lumoria",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lumoria – eigenständiges 2D-Monster-Sammel-Rollenspiel für den Browser",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node tools/single-file.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "anforderungen": "vite-node tools/requirements.ts",
+    "e2e": "node tools/e2e.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-node": "^6.0.0",
+    "vitest": "^5.1.2"
+  }
+}

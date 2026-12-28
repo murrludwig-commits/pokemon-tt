@@ -1,0 +1,98 @@
+/**
+ * Automatischer Durchlauf im echten Browser. Aufruf: npm run e2e [-- Szenario …]
+ * Braucht einen laufenden Server (npm run dev oder npm run preview; Adresse über URL=…).
+ */
+import { writeFileSync } from 'node:fs';
+import { open } from './driver.mjs';
+const out = [], fail = [];
+const ok = (s, t, v, extra = '') => { out.push({ szenario: s, pruefung: t, ok: !!v }); if (!v) fail.push(`${s}: ${t} ${extra}`); };
+const begin = async o => { const g = await open(o); await g.p.newGame(); await g.p.settle(); await g.p.fast(); await g.p.talkTo('r1t0:labor', 'prof'); await g.p.settle(['Ja, ', 'Nein']); return g; };
+/** Starkes Team und Fortschritt bis vor einen Abschnitt der Geschichte */
+const boost = (p, upTo = 1) => p.evaluate(upTo => {
+  const L = window.lumoria, S = L.S; S.party = [1040, 1036, 1030, 3, 6, 9].map(sp => { const m = L.make(sp, 100); m.iv = m.iv.map(() => 31); m.ev = m.ev.map(() => 85); const ty = L.types(sp); const mv = L.moves.filter(v => v.pow >= 70 && v.pow <= 100 && v.acc >= 95 && !v.fx.rch && !v.fx.chg && !v.fx.rec); m.moves = [...mv.filter(v => ty.includes(v.type)).slice(0, 2), ...mv.filter((v, i) => i % 23 === sp % 23)].slice(0, 4).map(v => ({ id: v.id, pp: v.pp })); L.fix(m); return m; }); S.story = upTo; const st = L.story;
+  for (let i = 0; i < upTo; i++) { const g = st[i].goal; if (g.startsWith('badge:')) S.badges.push(g.slice(6)); if (g.startsWith('champ:')) S.champs.push(+g.slice(6)); for (const [it, n] of st[i].reward ?? []) S.bag[it] = (S.bag[it] ?? 0) + n; } S.badges = [...new Set(S.badges)]; S.money = 500000;
+}, upTo);
+const heal = p => p.evaluate(() => lumoria.S.party.forEach(m => lumoria.fix(m)));
+
+const story = (part, half = 0) => async () => {
+  const s = `Geschichte ${part}${half ? (half === 1 ? 'a' : 'b') : ''}`, { b, p, errs } = await begin(); const idx = await p.evaluate(r => { const st = lumoria.story; const a = st.findIndex((x, i) => i > 0 && x.region === r && i < 66), z = st.findIndex((x, i) => i >= a && x.region !== r); return [a, r === 6 ? st.length - 1 : r === 5 ? st.findIndex(x => x.id === 'nullherz') : z]; }, part);
+  if (part === 6) idx[0] = await p.evaluate(() => lumoria.story.findIndex(x => x.id === 'nullherz')); const mid = (idx[0] + idx[1]) >> 1; if (half === 1) idx[1] = mid; if (half === 2) idx[0] = mid; await boost(p, idx[0]);
+  for (let i = idx[0], tries = 0; i < idx[1];) {
+    await heal(p); const st = await p.evaluate(i => { const q = lumoria.story[i]; return { id: q.id, map: q.map, goal: q.goal, title: q.title, npc: q.npc?.name }; }, i);
+    try {
+      if (st.goal === 'scene') await p.talkTo(st.map, 'story');
+      else if (st.goal.startsWith('badge')) { const [, r, k] = st.goal.split(':'); await p.evaluate(([r, k]) => { const w = lumoria.app.world; w.go(`r${r}t${k}:gym`); for (const n of w.npcs) if (n.role === 'trainer') { lumoria.S.beaten[n.id] = 1; } w.go(`r${r}t${k}:gym`); }, [r, k]); await p.talkTo(`r${r}t${k}:gym`, 'leiter'); }
+      else if (st.goal.startsWith('champ')) await p.talkTo(st.map, 'liga');
+      else await p.talkTo(st.map, 'weltstadion');
+    } catch (e) { ok(s, `${st.title}: Figur erreichbar`, false, e.message); break; }
+    const fin = await p.settle(['Ja', 'Ich bin bereit', 'Weiter zum', 'Annehmen', 'Kampf'], 60000); const now = await p.evaluate(() => lumoria.S.story);
+    if (now > i) { ok(s, `Abschnitt „${st.title}“ spielbar`, true); i = now; tries = 0; } else if (++tries > 2 || !fin) { ok(s, `Abschnitt „${st.title}“ spielbar`, false, fin ? 'kein Fortschritt' : 'hängt: ' + (await p.evaluate(() => document.querySelector('#ui')?.innerText.slice(0, 300)))); await p.screenshot({ path: `${process.env.SHOTS ?? '/tmp'}/e2e-${part}.png` }); break; }
+  }
+  ok(s, 'keine Laufzeitfehler', !errs.length, errs.slice(0, 3).join(' | ')); await b.close();
+};
+
+const services = half => async () => {
+  const s = 'Dienste ' + half, { b, p, errs } = await begin(); await boost(p, 68); await p.evaluate(() => { const S = lumoria.S; for (let i = 0; i < 20; i++) S.box?.[0]; for (let i = 1; i < 300; i++) S.caught[i] = S.seen[i] = 1; Object.assign(S.bag, { nugget: 9, fossil1: 1 }); for (const m of lumoria.maps()) S.visited[m.split(':')[0]] = 1; });
+  const all = await p.evaluate(() => { const o = new Map(); for (const id of lumoria.maps()) for (const n of lumoria.getMap(id).npcs) if (!['trainer', 'wache'].includes(n.role) && !o.has(n.role)) o.set(n.role, id); return [...o]; }); const L = all.filter((_, i) => i % 2 === half);
+  for (const [role, map] of L) {
+    let bad = ''; const before = errs.length; for (let k = 0; k < 3 && !bad; k++) {
+      await heal(p); try { await p.talkTo(map, role); } catch (e) { bad = e.message; break; }
+      const t = Date.now(); let n = 0, idle = 0; while (Date.now() - t < 14000) {
+        const r = await p.evaluate(([k, n]) => { const vis = e => e && e.offsetParent !== null && !e.disabled; const d = document.querySelector('#dialog'); if (d) { const o = [...d.querySelectorAll('.opts button')]; if (o.length) o[Math.min(o.length - 1, n > 22 ? o.length - 1 : (k + (n >> 2)) % o.length)].click(); else d.click(); return 1; }
+          const w = [...document.querySelectorAll('.fenster')].pop(); if (w) { const close = w.querySelector('header button'), B = [...w.querySelectorAll('main button')].filter(vis); if (n > 26 || !B.length) { (close ?? B[B.length - 1])?.click(); return 1; } B[(k * 7 + n * 3) % B.length].click(); return 1; }
+          const c = [...document.querySelectorAll('#kommando .kn button:not(:disabled)')]; if (c.length) { (c.find(b => b.classList.contains('att')) ?? c[0]).click(); return 1; } const e = document.querySelector('.evo button'); if (e) { e.click(); return 1; } return 0; }, [k, n]);
+        if (r) { n++; idle = 0; } else { const busy = await p.evaluate(() => !!lumoria.app.busy || !!lumoria.app.battle); if (!busy && ++idle > 3) break; } await p.waitForTimeout(25); if (await p.evaluate(() => !!lumoria.app.battle)) await p.settle(['Ja', 'Weiter', 'Kampf'], 30000);
+      }
+      if (await p.evaluate(() => !!lumoria.app.busy)) { await p.settle(['Nein', 'Auf Wiedersehen', 'Zurück'], 15000); if (await p.evaluate(() => !!lumoria.app.busy)) bad = 'hängt: ' + (await p.evaluate(() => document.querySelector('#ui')?.innerText.slice(0, 200))); }
+    }
+    ok(s, `Rolle „${role}“ (${map}) bedienbar`, !bad && errs.length === before, bad + errs.slice(before, before + 2).join(' | ')); if (bad) break;
+  }
+  await b.close();
+};
+
+const battles = async () => {
+  const s = 'Kämpfe', { b, p, errs } = await begin(); await boost(p, 30);
+  for (const [kind, size, o] of [['wild', 1, {}], ['wild', 2, {}], ['wild', 3, {}], ['trainer', 2, {}], ['arena', 1, {}], ['liga', 1, {}], ['turnier', 2, {}], ['boss', 1, { boss: true }]]) for (const weather of kind === 'wild' ? ['regen', 'sonne', 'sandsturm', 'schnee', 'nebel', 'gewitter'].slice(0, size === 1 ? 6 : 1) : [null]) {
+    await heal(p); await p.evaluate(([kind, size, weather]) => { const L = lumoria; L.S.bag.prismakern = 1; const cfg = L.battleCfg(kind, { party: Array.from({ length: size + (kind === 'trainer' ? 1 : 0) }, (_, i) => L.make(40 + size * 9 + i * 50, 45)), name: 'Test', ai: 3 }, { size, weather }); L.run(() => L.battle(cfg)).then(() => 0); }, [kind, size, weather]);
+    await p.waitForTimeout(100); const f = await p.settle(['Kampf', 'Nein'], 40000); ok(s, `${kind} ${size}er${weather ? ' bei ' + weather : ''} läuft bis zum Ende`, f && !errs.length, errs[0] ?? 'hängt'); if (!f) break;
+  }
+  await p.evaluate(() => { const L = lumoria; L.S.bag.meisterprisma = 3; L.S.party = L.S.party.slice(0, 2); const cfg = L.battleCfg('wild', { party: [L.make(31, 12)], name: '' }); L.run(() => L.battle(cfg)); }); await p.waitForSelector('#kommando button:has-text("Tasche")', { timeout: 20000 }); const n0 = await p.evaluate(() => lumoria.S.party.length); await p.click('#kommando button:has-text("Tasche")'); await p.waitForTimeout(200); await p.click('.fenster main button:has-text("Urprisma"), .fenster main button:has-text("Meisterprisma"), .fenster main button:has-text("prisma")'); await p.settle(['Nein'], 30000);
+  ok(s, 'Fang über die Tasche landet im Team', (await p.evaluate(() => lumoria.S.party.length)) === n0 + 1 || (await p.evaluate(() => !!lumoria.S.caught[31])));
+  await p.evaluate(() => { const L = lumoria; const cfg = L.battleCfg('wild', { party: [L.make(31, 12)], name: '' }); L.run(() => L.battle(cfg)); }); await p.waitForSelector('#kommando button:has-text("Flucht")', { timeout: 20000 }); await p.click('#kommando button:has-text("Flucht")'); ok(s, 'Flucht beendet den Kampf', await p.settle([], 20000));
+  await p.evaluate(() => { const L = lumoria, m = L.make(4, 15); L.S.party.unshift(m); const cfg = L.battleCfg('wild', { party: [L.make(300, 40)], name: '' });  L.run(() => L.battle(cfg)); }); await p.settle(['Ja', 'Kampf'], 40000);
+  ok(s, 'keine Laufzeitfehler', !errs.length, errs.slice(0, 3).join(' | ')); await b.close();
+};
+
+const menus = async () => {
+  const s = 'Menüs', { b, p, errs } = await begin(); await boost(p, 50); await p.evaluate(() => { const L = lumoria, S = L.S; for (let i = 1; i < 400; i++) { S.seen[i] = 1; if (i % 2) S.caught[i] = 1; } for (let i = 0; i < 70; i++) L.addMon(L.make(1 + ((i * 13) % 1000), 5 + i)); L.items.forEach(i => { S.bag[i] = 3; }); });
+  for (const name of ['Team', 'Lumidex', 'Tasche', 'Karte', 'Missionen', 'Trainerkarte', 'Sammlungen', 'Erfolge', 'Einstellungen', 'Speichern', 'Hilfe']) {
+    const e0 = errs.length; await p.evaluate(() => document.querySelector('#hud button:last-of-type').click()); await p.waitForTimeout(80); const btn = await p.$(`.menue button:has-text("${name}")`); if (!btn) { ok(s, `Menüpunkt ${name}`, false, 'fehlt'); await p.keyboard.press('Escape'); continue; } await btn.click(); await p.waitForTimeout(120); const len = await p.evaluate(() => [...document.querySelectorAll('.fenster')].pop()?.innerText.length ?? 0); let clicks = 0;
+    for (let n = 0; n < 60; n++) { const r = await p.evaluate(n => { const d = document.querySelector('#dialog'); if (d) { const o = [...d.querySelectorAll('.opts button')]; (o[o.length - 1] ?? d).click(); return 1; } const w = [...document.querySelectorAll('.fenster')].pop(); if (!w || w.classList.contains('menue')) return 0; const B = [...w.querySelectorAll('main button:not(:disabled), main select, main input[type=range], main input[type=checkbox]')].filter(e => e.offsetParent !== null && !/titel|löschen|Laden|Freilassen/i.test(e.textContent)); if (!B.length || (document.querySelectorAll('.fenster').length > 2 && n % 4 === 3)) { w.querySelector('header button')?.click(); return 1; } const e = B[(n * 11) % B.length]; if (e.tagName === 'SELECT') { e.selectedIndex = (n * 5) % e.options.length; e.dispatchEvent(new Event('change', { bubbles: true })); } else e.click(); return 1; }, n); if (!r) break; clicks++; await p.waitForTimeout(20); }
+    for (let n = 0; n < 20; n++) { const m = await p.evaluate(() => { const d = document.querySelector('#dialog'); if (d) { const o = [...d.querySelectorAll('.opts button')]; (o[o.length - 1] ?? d).click(); return 1; } const w = [...document.querySelectorAll('.fenster')].pop(); if (!w) { const h = document.querySelector('.menue .haupt'); if (h) { h.click(); return 1; } return 0; } (w.querySelector('header button') ?? w.querySelector('main button:last-of-type'))?.click(); return 1; }); if (!m) break; await p.waitForTimeout(30); }
+    if (!(await p.evaluate(() => lumoria.app.playing))) { ok(s, `Menüpunkt ${name} bleibt im Spiel`, false); break; }
+    await p.evaluate(() => { lumoria.settings.textSpeed = 3; lumoria.settings.battleAnim = false; }); ok(s, `Menüpunkt ${name} hat Inhalt und reagiert (${clicks} Bedienungen)`, len > 30 && clicks > 0 && errs.length === e0, `Länge ${len} ` + errs.slice(e0, e0 + 2).join(' | '));
+  }
+  await b.close();
+};
+
+const saving = async () => {
+  const s = 'Speichern', { b, p, errs } = await begin(); await p.evaluate(async () => { const S = lumoria.S; S.money = 4321; S.name = 'Prüfung'; lumoria.app.world.go('r1t1'); await lumoria.save(); }); await p.reload(); await p.waitForSelector('#titel nav button:has-text("Fortsetzen")'); await p.click('#titel nav button:has-text("Fortsetzen")'); await p.waitForFunction(() => lumoria.app.playing); const r = await p.evaluate(() => [lumoria.S.name, lumoria.S.money, lumoria.S.map, lumoria.S.party.length]); ok(s, 'Fortsetzen nach Neuladen stellt den Stand her', r[0] === 'Prüfung' && r[1] === 4321 && r[2] === 'r1t1' && r[3] === 1, JSON.stringify(r));
+  await p.evaluate(() => { lumoria.S.money = 777; lumoria.app.world.go('r1t0'); }); await p.waitForTimeout(700); const c = p.context(); const p2 = await c.newPage(); await p.close({ runBeforeUnload: false }); await p2.goto(process.env.URL || 'http://localhost:5199/'); await p2.click('#titel nav button:has-text("Fortsetzen")'); await p2.waitForFunction(() => lumoria.app.playing); ok(s, 'Autosave überlebt das Schließen des Tabs', (await p2.evaluate(() => lumoria.S.money)) === 777); ok(s, 'keine Laufzeitfehler', !errs.length, errs[0]); await b.close();
+};
+
+const touch = (name, w, h) => async () => {
+  const s = `Touch ${name}`, { b, p, errs } = await begin({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
+  await p.evaluate(() => lumoria.app.world.go('r1t0')); await p.waitForTimeout(500); const j = await p.$('#joy'); ok(s, 'Joystick sichtbar', j && (await j.isVisible())); const x0 = await p.evaluate(() => [lumoria.app.world.p.x, lumoria.app.world.p.y]);
+  if (j) { const q = await j.boundingBox(), cdp = await p.context().newCDPSession(p), cx = q.x + q.width / 2, cy = q.y + q.height / 2; await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: cx, y: cy }] }); await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: cx + 45, y: cy }] }); await p.waitForTimeout(900); await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await p.waitForTimeout(300); }
+  const x1 = await p.evaluate(() => [lumoria.app.world.p.x, lumoria.app.world.p.y]); ok(s, 'Joystick bewegt die Figur', x1[0] > x0[0], JSON.stringify([x0, x1])); await p.screenshot({ path: `${process.env.SHOTS ?? '/tmp'}/t-${w}-welt.png` });
+  const wide = async t => ok(s, `${t} passt in die Breite`, await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.fenster main')].every(m => m.scrollWidth <= m.clientWidth + 1)));
+  await p.tap('#hud button:has-text("Menü")'); await p.waitForTimeout(250); await p.screenshot({ path: `${process.env.SHOTS ?? '/tmp'}/t-${w}-menue.png` }); for (const t of ['Lumidex', 'Tasche', 'Karte', 'Trainerkarte', 'Einstellungen', 'Team']) { await p.tap(`.menue button:has-text("${t}")`); await p.waitForTimeout(250); await wide(t); await p.screenshot({ path: `${process.env.SHOTS ?? '/tmp'}/t-${w}-${t}.png` }); await p.tap('.fenster header button'); await p.waitForTimeout(80); } await p.tap('.menue .haupt');
+  await p.evaluate(() => { const L = lumoria; L.S.party[0].hp = 21; L.run(() => L.battle(L.battleCfg('wild', { party: [L.make(22, 3)], name: '' }))); }); await p.waitForSelector('#kommando button:has-text("Kampf")', { timeout: 20000 }); await p.waitForTimeout(300); await p.screenshot({ path: `${process.env.SHOTS ?? '/tmp'}/t-${w}-kampf.png` }); await p.tap('#kommando button:has-text("Kampf")'); await p.waitForTimeout(150); await p.screenshot({ path: `${process.env.SHOTS ?? '/tmp'}/t-${w}-att.png` }); ok(s, 'Attacken liegen im Bild', await p.evaluate(() => [...document.querySelectorAll('#kommando button')].every(e => { const r = e.getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1 && r.height >= 30; }))); ok(s, 'Kampf per Tippen spielbar', await p.settle(['Kampf', 'Nein'], 30000));
+  ok(s, 'keine Laufzeitfehler', !errs.length, errs[0]); await b.close();
+};
+
+const ALL = { g1a: story(1, 1), g1b: story(1, 2), g2a: story(2, 1), g2b: story(2, 2), g3a: story(3, 1), g3b: story(3, 2), g4a: story(4, 1), g4b: story(4, 2), g5a: story(5, 1), g5b: story(5, 2), g6: story(6), d0: services(0), d1: services(1), kampf: battles, menue: menus, speichern: saving, hoch: touch('Hochformat', 390, 844), quer: touch('Querformat', 844, 390), tablet: touch('Tablet', 820, 1180) };
+const want = process.argv.slice(2).filter(a => ALL[a]), Q = want.length ? want : Object.keys(ALL), t0 = Date.now(); const N = +(process.env.N || 4);
+await Promise.all(Array.from({ length: N }, async () => { while (Q.length) { const k = Q.shift(), t = Date.now(); try { await ALL[k](); } catch (e) { ok(k, 'Szenario läuft durch', false, (e.stack || e.message).slice(0, 400)); } console.log(`${k}: ${((Date.now() - t) / 1000).toFixed(0)} s`); } }));
+for (const f of fail) console.log('✗ ' + f); console.log(`${out.length - fail.length}/${out.length} Prüfungen bestanden in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+if (process.env.ERGEBNIS) writeFileSync(process.env.ERGEBNIS, JSON.stringify(out)); if (!want.length) writeFileSync(new URL('../docs/e2e-ergebnis.json', import.meta.url), JSON.stringify({ gesamt: out.length, bestanden: out.length - fail.length, pruefungen: out }, null, 1)); process.exit(fail.length ? 1 : 0);
