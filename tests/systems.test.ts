@@ -47,3 +47,10 @@ describe('Fortschritt', () => {
   it('Tageszeiten und Wetter wechseln', () => { expect(new Set(Array.from({ length: 24 }, (_, h) => dayPart(h * 60))).size).toBe(6); const w = new Set<any>(); for (let c = 0; c < 60000; c += 180) for (const b of ['wiese', 'wueste', 'schnee', 'sumpf', 'kueste', 'null'] as any[]) w.add(weatherAt('x' + b, b, c, 1)); expect(w.size).toBeGreaterThan(6); });
   it('Boxen wachsen mit', () => { S.party = Array.from({ length: 6 }, () => makeMon(1, 5)); const n = S.boxes.length * 30 + 5; for (let i = 0; i < n; i++) G.addMon(makeMon(2, 5)); expect(G.allMons().length).toBe(n + 6); });
 });
+
+import { FESTE, festAm, festKey } from '../src/systems/feste';
+describe('Jahresfeste', () => {
+  it('gelten genau in ihrem Zeitraum, auch über den Jahreswechsel', () => { expect(festAm(new Date(2026, 11, 31, 12))?.id).toBe('neujahr'); expect(festAm(new Date(2027, 0, 6, 12))?.id).toBe('neujahr'); expect(festAm(new Date(2027, 0, 7, 12))).toBeNull(); const f = FESTE[0]; expect(festKey(f, new Date(2026, 11, 31))).toBe(festKey(f, new Date(2027, 0, 3))); });
+  it('Feste überschneiden sich nicht', () => { for (let d = 0; d < 365; d++) { const t = new Date(2027, 0, 1 + d, 12), n = (t.getMonth() + 1) * 100 + t.getDate(), L = FESTE.filter(f => { const a = f.von[0] * 100 + f.von[1], z = f.bis[0] * 100 + f.bis[1]; return a <= z ? n >= a && n <= z : n >= a || n <= z; }); expect(L.length).toBeLessThan(2); } });
+  it('Kaufen und Wiederverkaufen lohnt sich auch beim Sonnenbasar nie', () => { for (const it of Object.values(ITEMS)) if (it.price) expect(Math.round(it.price * 0.6)).toBeGreaterThanOrEqual(Math.floor(it.price / 2)); });
+});

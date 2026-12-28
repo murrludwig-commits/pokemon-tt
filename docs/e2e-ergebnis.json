@@ -1,15 +1,35 @@
 {
- "gesamt": 183,
- "bestanden": 183,
+ "gesamt": 66,
+ "bestanden": 65,
  "pruefungen": [
-  {
-   "szenario": "Geschichte 2a",
-   "pruefung": "Abschnitt „Ankunft im Archipel“ spielbar",
-   "ok": true
-  },
   {
    "szenario": "Geschichte 1a",
    "pruefung": "Abschnitt „Der stumme Müller“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „auftrag“ (r1t0) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Team hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „heilen“ (r1t0:heal) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Lumidex hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „prof“ (r1t0:labor) bedienbar",
    "ok": true
   },
   {
@@ -18,13 +38,28 @@
    "ok": true
   },
   {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Tasche hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
    "szenario": "Geschichte 1b",
    "pruefung": "Abschnitt „Orden 5: Seeblick“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Geschichte 2a",
-   "pruefung": "Abschnitt „Orden 1: Muschelbucht“ spielbar",
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Karte hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Missionen hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „leiter“ (r1t1:gym) bedienbar",
    "ok": true
   },
   {
@@ -33,13 +68,38 @@
    "ok": true
   },
   {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „attackenlehrer“ (r1t1:training) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Trainerkarte hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „bahn“ (r1t3:bahnhof) bedienbar",
+   "ok": true
+  },
+  {
    "szenario": "Geschichte 1b",
    "pruefung": "Abschnitt „Kräftemessen am See“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Geschichte 2a",
-   "pruefung": "Abschnitt „Orden 2: Palmira“ spielbar",
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Sammlungen hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „markt_lehre“ (r1t3:markt) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Erfolge hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
@@ -48,13 +108,33 @@
    "ok": true
   },
   {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „faehre“ (r1t5:hafen) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Einstellungen hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „wettbewerb“ (r1t6:wettbewerb) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Speichern hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
    "szenario": "Geschichte 1b",
    "pruefung": "Abschnitt „Orden 6: Fachwerk“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Geschichte 2a",
-   "pruefung": "Abschnitt „Orden 3: Riffstadt“ spielbar",
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Hilfe hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
@@ -73,8 +153,18 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 2a",
-   "pruefung": "Abschnitt „Das verstummte Riff“ spielbar",
+   "szenario": "Speichern",
+   "pruefung": "Fortsetzen nach Neuladen stellt den Stand her",
+   "ok": true
+  },
+  {
+   "szenario": "Speichern",
+   "pruefung": "Autosave überlebt das Schließen des Tabs",
+   "ok": true
+  },
+  {
+   "szenario": "Speichern",
+   "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
   {
@@ -93,498 +183,8 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 2a",
-   "pruefung": "Abschnitt „Orden 4: Kahuna“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 2a",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
    "szenario": "Geschichte 1b",
    "pruefung": "Abschnitt „Orden 8: Hochwacht“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3a",
-   "pruefung": "Abschnitt „Wo der Sand schweigt“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 2b",
-   "pruefung": "Abschnitt „Orden 5: Mangrova“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3a",
-   "pruefung": "Abschnitt „Orden 1: Dünenrast“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 2b",
-   "pruefung": "Abschnitt „Das Geisterschiff“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3a",
-   "pruefung": "Abschnitt „Orden 2: Basarabad“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3a",
-   "pruefung": "Abschnitt „Orden 3: Tonkrug“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 2b",
-   "pruefung": "Abschnitt „Orden 6: Sturmkap“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1b",
-   "pruefung": "Abschnitt „Die Grünmark-Liga“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1b",
-   "pruefung": "Abschnitt „Ein Brief über das Meer“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1b",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 2b",
-   "pruefung": "Abschnitt „Orden 7: Atlantea“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 2b",
-   "pruefung": "Abschnitt „Orden 8: Perlhafen“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3b",
-   "pruefung": "Abschnitt „Im Grab der Könige“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3a",
-   "pruefung": "Abschnitt „Orden 4: Ruinas“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Welten-Liga",
-   "pruefung": "Fünf Kämpfe in Folge bis zum Champion",
-   "ok": true
-  },
-  {
-   "szenario": "Welten-Liga",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3b",
-   "pruefung": "Abschnitt „Bohrturm Null“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3a",
-   "pruefung": "Abschnitt „Orden 5: Tiefenfeste“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3a",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4a",
-   "pruefung": "Abschnitt „Der Himmel singt nicht mehr“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4a",
-   "pruefung": "Abschnitt „Orden 1: Kiefernwacht“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3b",
-   "pruefung": "Abschnitt „Orden 6: Glasbrand“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3b",
-   "pruefung": "Abschnitt „Orden 7: Sternwarte“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 2b",
-   "pruefung": "Abschnitt „Die Korallen-Liga“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 2b",
-   "pruefung": "Abschnitt „Ein altes Foto“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 2b",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4a",
-   "pruefung": "Abschnitt „Orden 2: Runenstein“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4a",
-   "pruefung": "Abschnitt „Die Rune des Einen“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Orden 5: Dampfgrund“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3b",
-   "pruefung": "Abschnitt „Orden 8: Mondsenke“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5a",
-   "pruefung": "Abschnitt „Das Herz der Welt“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4a",
-   "pruefung": "Abschnitt „Orden 3: Schneeburg“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Orden 6: Polarstation 7“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4a",
-   "pruefung": "Abschnitt „Orden 4: Gletschertor“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4a",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5a",
-   "pruefung": "Abschnitt „Orden 1: Schlotheim“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Orden 7: Frosthöhl“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5a",
-   "pruefung": "Abschnitt „Orden 2: Neonia“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Die Orgel im Eis“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Orden 5: Dampfkessel“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5a",
-   "pruefung": "Abschnitt „Orden 3: Kupferfeld“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Orden 8: Sturmspitze“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3b",
-   "pruefung": "Abschnitt „Die Sonnen-Liga“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 3b",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Orden 6: Untergrund“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5a",
-   "pruefung": "Abschnitt „Orden 4: Akademia“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5a",
-   "pruefung": "Abschnitt „Akte Nihilith“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5a",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „auftrag“ (r1t0) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „heilen“ (r1t0:heal) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „prof“ (r1t0:labor) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „leiter“ (r1t1:gym) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „attackenlehrer“ (r1t1:training) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Orden 7: Gartenring“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „bahn“ (r1t3:bahnhof) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „markt_lehre“ (r1t3:markt) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „faehre“ (r1t5:hafen) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „wettbewerb“ (r1t6:wettbewerb) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Im Herzen des Nichts“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Heimkehr“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Turm der Stille“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Die Kampfzone ruft“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Orden 8: Himmelsturm“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Die Eis-Liga“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4b",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 1",
-   "pruefung": "Rolle „bewohner“ (r1t0) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 1",
-   "pruefung": "Rolle „tausch“ (r1t0:heal) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 1",
-   "pruefung": "Rolle „fossil“ (r1t0:labor) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 1",
-   "pruefung": "Rolle „arenatipp“ (r1t1:gym) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 1",
-   "pruefung": "Rolle „zucht“ (r1t2:zucht) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 1",
-   "pruefung": "Rolle „markt_steine“ (r1t3:markt) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 1",
-   "pruefung": "Rolle „ankauf“ (r1t3:markt) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 1",
-   "pruefung": "Rolle „hotel“ (r1t5:hotel) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 1",
-   "pruefung": "Rolle „spezialladen“ (r1t7:spezial) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 1",
-   "pruefung": "Rolle „ruhmeshalle“ (r1t9:liga) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „liga“ (r1t9:liga) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „turmladen“ (r6z:kampfturm) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „mama“ (r1t0:heim) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „laden“ (r1t0:shop) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „geschenk“ (r1t0:haus0) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „training“ (r1t1:training) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „museum“ (r1t3:museum) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „markt_halten“ (r1t3:markt) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „forschung“ (r1t4:labor) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Weltmeisterschaft“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „bibliothek“ (r1t6:bibliothek) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Ein Duett“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei regen läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Die Welten-Liga“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei sonne läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Fünf Siegel“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5b",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei sandsturm läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei schnee läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei nebel läuft bis zum Ende",
    "ok": true
   },
   {
@@ -598,8 +198,13 @@
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei gewitter läuft bis zum Ende",
+   "szenario": "Touch Hochformat",
+   "pruefung": "Joystick sichtbar",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Joystick bewegt die Figur",
    "ok": true
   },
   {
@@ -618,6 +223,56 @@
    "ok": true
   },
   {
+   "szenario": "hoch",
+   "pruefung": "Szenario läuft durch",
+   "ok": false
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei regen läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei sonne läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei sandsturm läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei schnee läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei nebel läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei gewitter läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1b",
+   "pruefung": "Abschnitt „Die Grünmark-Liga“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1b",
+   "pruefung": "Abschnitt „Ein Brief über das Meer“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1b",
+   "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
    "szenario": "Kämpfe",
    "pruefung": "wild 2er bei regen läuft bis zum Ende",
    "ok": true
@@ -628,13 +283,13 @@
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Team hat Inhalt und reagiert (60 Bedienungen)",
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „liga“ (r1t9:liga) bedienbar",
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Lumidex hat Inhalt und reagiert (60 Bedienungen)",
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „turmladen“ (r6z:kampfturm) bedienbar",
    "ok": true
   },
   {
@@ -643,33 +298,8 @@
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Tasche hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
    "szenario": "Kämpfe",
    "pruefung": "arena 1er läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Karte hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „kampfarena“ (r1t8:kampfarena) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „kampfturm“ (r6z:kampfturm) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Missionen hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
@@ -678,58 +308,13 @@
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Trainerkarte hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Sammlungen hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
    "szenario": "Kämpfe",
    "pruefung": "turnier 2er läuft bis zum Ende",
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Erfolge hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Speichern",
-   "pruefung": "Fortsetzen nach Neuladen stellt den Stand her",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Einstellungen hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Speichern",
-   "pruefung": "Autosave überlebt das Schließen des Tabs",
-   "ok": true
-  },
-  {
-   "szenario": "Speichern",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
    "szenario": "Kämpfe",
    "pruefung": "boss 1er läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Speichern hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Hilfe hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
@@ -743,178 +328,8 @@
    "ok": true
   },
   {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Joystick sichtbar",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Joystick bewegt die Figur",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Joystick sichtbar",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Lumidex passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Tasche passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Joystick bewegt die Figur",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Karte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Trainerkarte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Lumidex passt in die Breite",
-   "ok": true
-  },
-  {
    "szenario": "Kämpfe",
    "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Einstellungen passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Tasche passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Team passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Karte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Trainerkarte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Einstellungen passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Team passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Attacken liegen im Bild",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Attacken liegen im Bild",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Joystick sichtbar",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Joystick bewegt die Figur",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Lumidex passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Tasche passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Karte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Trainerkarte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Einstellungen passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Team passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Kampf per Tippen spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Kampf per Tippen spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Attacken liegen im Bild",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Kampf per Tippen spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 1",
-   "pruefung": "Rolle „weltstadion“ (r6z:welt) bedienbar",
    "ok": true
   }
  ]

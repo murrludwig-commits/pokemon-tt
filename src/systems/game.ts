@@ -13,6 +13,7 @@ import { rollEncounter, Method, PLACES, TABLES } from '../world/encounters';
 import { Trainer, buildParty, gymTrainer } from '../data/trainers';
 import { Battle, Cfg, Kind, SideCfg } from '../battle/engine';
 import { compat, makeEgg } from './breeding';
+import { festBonus } from './feste';
 import { bus, dateKey, weekKey, logError } from '../core/util';
 import { hash, live, Rng } from '../core/rng';
 import type { Weather } from '../data/moves';
@@ -23,7 +24,7 @@ export function condHint(c?: string): string { if (!c) return ''; const [k, a, b
 export function addItem(id: string, n = 1) { if (!ITEMS[id]) throw new Error('Unbekannter Gegenstand ' + id); S.bag[id] = Math.min(999, (S.bag[id] ?? 0) + n); bus.emit('itemGained', { id, n }); }
 export function takeItem(id: string, n = 1): boolean { if ((S.bag[id] ?? 0) < n) return false; S.bag[id] -= n; if (S.bag[id] <= 0) delete S.bag[id]; return true; }
 export function earn(n: number) { S.money = Math.min(9999999, S.money + Math.round(n)); }
-export function price(it: Item, region: number, map = S.map): number { if (!it.price) return 0; const r = new Rng(hash(it.id + region + Math.floor(S.clock / 1440))); const f = 0.95 + r.next() * 0.1, sale = r.chance(0.08) ? 0.7 : 1; void map; return Math.max(1, Math.round((it.price * f * sale) / 10) * 10); }
+export function price(it: Item, region: number, map = S.map): number { if (!it.price) return 0; const r = new Rng(hash(it.id + region + Math.floor(S.clock / 1440))); const f = 0.95 + r.next() * 0.1, sale = r.chance(0.08) ? 0.7 : 1; void map; return Math.max(1, Math.round((it.price * Math.max(0.6, f * sale * festBonus('preis', region))) / 10) * 10); }
 export const onSale = (it: Item, region: number) => price(it, region) < it.price * 0.8;
 export const sellPrice = (it: Item) => Math.floor(it.price / 2);
 export function buy(id: string, n: number, region: number): boolean { const p = price(ITEMS[id], region) * n; if (S.money < p) return false; S.money -= p; stat('ausgegeben', p); addItem(id, n); S.history.unshift({ id, n, p, t: S.clock }); S.history.length = Math.min(S.history.length, 60); if (id === 'prisma' && n >= 10) addItem('heilprisma', 1); return true; }
@@ -42,7 +43,7 @@ export const allMons = (): Mon[] => [...S.party, ...S.boxes.flatMap(b => b.slots
 export const lead = () => S.party.find(m => m.hp > 0 && m.egg === undefined);
 export const healAll = () => S.party.forEach(m => { if (m.egg === undefined) healMon(m); });
 export const isImportant = (m: Mon) => m.fav || m.shiny || speciesOf(m.sp).rarity >= 4 || speciesOf(m.sp).tags.includes('starter');
-export const shinyMul = () => (has('schillerstaub') ? 3 : 1) * (S.champs.length >= 5 ? 1.5 : 1);
+export const shinyMul = () => (has('schillerstaub') ? 3 : 1) * (S.champs.length >= 5 ? 1.5 : 1) * festBonus('schiller', areaOf(S.map).region);
 /* ===== Welt ===== */
 export function weather(map = S.map): Weather | null { const a = areaOf(map); if (map.includes(':')) return null; return weatherAt(a.kind === 'stadt' || a.kind === 'route' || a.kind === 'insel' || a.kind === 'geheim' || a.kind === 'zone' ? a.id : '', a.kind === 'hoehle' || a.kind === 'ruine' || a.kind === 'versteck' || a.kind === 'unterwasser' ? 'hoehle' : a.biome); }
 export function exitBlock(a: Area, dir: string): string | null { const e = a.edges.find(x => x.dir === dir); if (!e?.need) return null; const n = e.need; if (n.badge && !S.badges.includes(n.badge)) { const [r, k] = n.badge.split(':'); return `Halt! Dieser Weg ist gefährlich. Komm wieder, wenn du den ${k}. Orden von ${REGIONS[+r - 1].name} trägst.`; } if (n.story) { const g = gateIndex(a.region, a.town!); if (S.story <= g) { const s = STORY[S.story]; return s.region === a.region ? `Du solltest noch nicht weiterziehen. Hast du nicht noch etwas vor? („${s.title}“)` : 'Dieser Weg ist noch gesperrt.'; } } return null; }
@@ -59,7 +60,7 @@ export function foeTrainer(f: FoeDef): Trainer {
   const r = new Rng(hash('szene' + f.name + f.lv + f.cls)); let party: Mon[]; if (f.boss) { const sp = SPECIES.find(s => s.name === f.boss)!; const m = makeMon(sp.id, f.lv, { form: 'boss', boss: true, shiny: false, ivMin: 20 }); party = [m]; } else { party = buildParty(r, f.n, f.lv, f.types, f.region, f.ai); if (f.rival) { const mine = S.flags.starter || 0, base = [2, 3, 1][mine] ?? 2; let id = (base - 1) * 3 + 1; const st = f.lv >= 34 ? 2 : f.lv >= 16 ? 1 : 0; const m = makeMon(id + st, f.lv, { shiny: false, ivMin: f.ai * 6 }); m.hp = maxHp(m); party[party.length - 1] = m; } } return { id: 'szene:' + f.name + f.lv, name: fillName(f.name), cls: f.cls, clsName: f.cls === 'rivale' ? 'Rivale' : f.cls === 'stille' ? '' : f.cls === 'boss' ? 'Ur-Lumi' : '', look: f.look, ai: f.ai, money: f.lv * 120, party, before: '', after: '', size: 1, items: f.ai >= 3 ? ['hypertrank'] : [], mega: f.ai >= 3 && !f.boss, f: false };
 }
 /* ===== Kämpfe erstellen ===== */
-export function battleCfg(kind: Kind, foe: SideCfg, o: Partial<Cfg> = {}): Cfg { const a = areaOf(S.map), m = getMap(S.map); return { kind, seed: live.int(1, 2 ** 31), me: { party: S.party, name: S.name, mega: has('prismakern') }, foe, weather: weather(), region: a.region, catchCtx: { night: isNight(), part: dayPart(), biome: m.biome, water: S.surf, dex: sp => !!S.caught[sp] }, expMul: [1.35, 1, 0.8][settings.difficulty], ...o }; }
+export function battleCfg(kind: Kind, foe: SideCfg, o: Partial<Cfg> = {}): Cfg { const a = areaOf(S.map), m = getMap(S.map); return { kind, seed: live.int(1, 2 ** 31), me: { party: S.party, name: S.name, mega: has('prismakern') }, foe, weather: weather(), region: a.region, catchCtx: { night: isNight(), part: dayPart(), biome: m.biome, water: S.surf, dex: sp => !!S.caught[sp] }, expMul: [1.35, 1, 0.8][settings.difficulty] * festBonus('exp', a.region), ...o }; }
 export const tierFor = (t: number) => Math.max(0, Math.min(4, t + [-1, 0, 1][settings.difficulty]));
 export function trainerCfg(t: Trainer, kind: Kind = 'trainer', o: Partial<Cfg> = {}): Cfg { const n = S.party.filter(m => m.hp > 0 && m.egg === undefined).length, size = (t.size > 1 && n >= t.size && t.party.length >= t.size ? t.size : 1) as 1 | 2 | 3; return battleCfg(kind, { party: t.party, name: (t.clsName ? t.clsName + ' ' : '') + t.name, ai: tierFor(t.ai), items: t.items, mega: t.mega }, { size, ...o }); }
 export function rollWild(map: string, m: Method): Mon | null { const e = rollEncounter(map, m, isNight(), weather(map), live, S.lure > 0); if (!e) return null; const l = lead(); if (S.repel > 0 && l && e.lv <= l.lv) return null; return makeMon(e.sp, e.lv, { form: e.form, map, shinyMul: shinyMul(), item: live.chance(0.06) ? live.pick(['sinnbeere', 'klarbeere', 'heilkraut', 'quarzsplitter', 'perle']) : undefined }); }
