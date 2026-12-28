@@ -1,3 +1,4 @@
+import { dress } from '../gfx/person';
 import type { Look } from '../systems/state';
 import type { T } from './types';
 export interface FoeDef { name: string; cls: string; look: Look; lv: number; n: number; types: T[] | null; ai: number; region: number; rival?: boolean; lose?: boolean; boss?: string }
@@ -9,7 +10,8 @@ export const CAST: Record<string, { name: string; look: Look; info: string }> = 
   caspar: { name: 'Caspar', look: L(0, 1, 1, '#4a4a6a', '#2a2a3a', { extra: 'cape', hat: null }), info: 'Hochbegabt und einsam. Sucht Stille, weil er den Lärm in sich nicht erträgt.' }, sordina: { name: 'Vorständin Sordina', look: L(3, 5, 4, '#5a4a8a', '#2a2a3a', { extra: 'maske' }), info: 'Rechte Hand des Dirigenten. Früher Opernsängerin.' }, tacet: { name: 'Vorstand Tacet', look: L(1, 4, 0, '#4a3a6a', '#2a2a3a', { extra: 'maske', hat: '#2a2a34' }), info: 'Ingenieur der Stille. Baute die Dämpfer.' },
   dirigent: { name: 'Dirigent Varian', look: L(1, 4, 2, '#2a2438', '#2a2438', { extra: 'cape', hat: null }), info: 'Anführer der Stille. Hört seit seiner Kindheit den Ruf Nihiliths.' }, mama: { name: 'Mama', look: L(1, 0, 4, '#c06a7a', '#5a4a6a', { skirt: true }), info: 'Kocht den besten Eintopf aller sechs Regionen.' }, skalde: { name: 'Die Sängerin Elvira', look: L(4, 1, 3, '#d8a040', '#7a3a4a', { skirt: true }), info: 'Zieht durch alle Regionen und sammelt vergessene Lieder.' },
 };
-const F = (who: string, cls: string, lv: number, n: number, types: string | null, ai: number, region: number, o: Partial<FoeDef> = {}): { battle: FoeDef } => ({ battle: { name: CAST[who]?.name ?? who, cls, look: CAST[who]?.look ?? L(1, 1, 0, '#3a3a4a', '#2a2a34', { extra: 'maske', hat: '#2a2a34' }), lv, n, types: types ? (types.split(' ') as T[]) : null, ai, region, ...o } });
+for (const k of Object.keys(CAST)) CAST[k].look = dress(CAST[k].look, k);
+const F = (who: string, cls: string, lv: number, n: number, types: string | null, ai: number, region: number, o: Partial<FoeDef> = {}): { battle: FoeDef } => ({ battle: { name: CAST[who]?.name ?? who, cls, look: CAST[who]?.look ?? L(1, 1, 0, '#3a3a4a', '#2a2a34', { extra: 'maske', hat: '#2a2a34', outfit: 'mantel', hatK: 'kapuze', acc: 'handschuhe' }), lv, n, types: types ? (types.split(' ') as T[]) : null, ai, region, ...o } });
 const st = (id: string, region: number, title: string, map: string, goal: string, text: string, o: Partial<Stage> = {}): Stage => ({ id, region, title, map, goal, text, ...o });
 const npc = (k: string) => ({ npc: { name: CAST[k].name, look: CAST[k].look } });
 const badge = (r: number, k: number, town: string, text: string, rw: [string, number][] = []): Stage => st(`b${r}${k}`, r, `Orden ${k}: ${town}`, `r${r}t${k}`, `badge:${r}:${k}`, text, { gate: k, reward: rw });

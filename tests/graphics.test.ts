@@ -33,3 +33,10 @@ describe('Tageslicht', () => {
   it('Schatten wandern mit der Sonne', () => { expect(sunShadow(7)!.kx).toBeGreaterThan(0); expect(sunShadow(18)!.kx).toBeLessThan(0); expect(sunShadow(23)).toBeNull(); });
 });
 void hash;
+import { person, WEAR } from '../src/gfx/person';
+import { CLASSES, trainersForTest } from './people';
+describe('Personen', () => {
+  it('jede Trainerklasse und Hauptfigur trägt eigene Kleidung', () => { for (const k of [...CLASSES.map(c => c.id), 'prof', 'rivale', 'caspar', 'dirigent', 'mama']) expect(WEAR[k], k).toBeDefined(); });
+  it('Weltfiguren verschiedener Klassen unterscheiden sich auch ohne Farbe', () => { const L = trainersForTest(); expect(new Set(L).size).toBeGreaterThan(L.length * 0.9); });
+  it('alte Spielstände ohne Kleidungsangabe bekommen eine gültige Figur', () => { const p = person({ skin: 1, hair: 0, hairStyle: 1, top: '#c33', pants: '#339', hat: null }); expect(p.outfit).toBeTruthy(); expect(p.eye).toMatch(/^#/); expect(p.shoe).toMatch(/^#/); });
+});

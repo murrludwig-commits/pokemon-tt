@@ -31,6 +31,8 @@ export class Pix {
   }
   /** Färbt vorhandene Pixel einer Farbe um (Streifen, Flecken) und behält die Schattierung */
   tint(f: (x: number, y: number) => boolean, from: number, to: number) { for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) { const i = y * this.w + x; if (this.col[i] === from && f(x / this.s - this.ox, y / this.s - this.oy)) this.col[i] = to; } }
+  /** Teile gleicher Farbe zusammenfassen, damit im Gesicht keine Innenkonturen entstehen */
+  unify(c: number) { this.n = (this.n + 1) & 255 || 1; for (let i = 0; i < this.col.length; i++) if (this.col[i] === c) this.part[i] = this.n; }
   px(x: number, y: number, c: number, t: number) { this.put((x + this.ox) * this.s, (y + this.oy) * this.s, c, t); }
   /** Block in Pixeln des Zielbilds */
   blk(x: number, y: number, w: number, h: number, c: number, t: number) { const X = Math.round((x + this.ox) * this.s), Y = Math.round((y + this.oy) * this.s); for (let j = 0; j < Math.max(1, Math.round(h * this.s)); j++) for (let i = 0; i < Math.max(1, Math.round(w * this.s)); i++) this.put(X + i, Y + j, c, t); }

@@ -4,7 +4,7 @@ import type { Weather } from '../data/moves';
 import { hash, Rng } from '../core/rng';
 import type { Biome } from '../data/regions';
 export const VERSION = 3;
-export interface Look { skin: number; hair: number; hairStyle: number; top: string; pants: string; hat: string | null; skirt?: boolean; extra?: string }
+export interface Look { skin: number; hair: number; hairStyle: number; top: string; pants: string; hat: string | null; skirt?: boolean; extra?: string; /** Schnitt, Kopfbedeckung, Beiwerk, Alter – siehe gfx/person.ts */ outfit?: string; hatK?: string; acc?: string; age?: string }
 export interface Box { name: string; bg: number; slots: (Mon | null)[] }
 export interface QuestState { id: string; n: number[]; done?: boolean; claimed?: boolean }
 export interface Settings { music: number; sfx: number; amb: number; textSpeed: number; battleAnim: boolean; follower: boolean; difficulty: 0 | 1 | 2; zoom: number; reduceMotion: boolean; bigText: boolean; contrast: boolean; keys: Record<string, string>; touch: 'auto' | 'an' | 'aus'; touchScale: number; touchSwap: boolean; autosave: boolean; fps: boolean; gfx3d: 'auto' | 0 | 1 | 2 }
