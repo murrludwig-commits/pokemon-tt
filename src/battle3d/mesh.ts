@@ -18,15 +18,16 @@ function rot(e: V): number[] { const [a, b, c] = e, ca = Math.cos(a), sa = Math.
 const lin = (c: number) => { const v = c / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 export const linear = (c: RGB): V => [lin(c[0]), lin(c[1]), lin(c[2])];
 export class Builder {
-  bones: Bone[] = []; prims: Prim[] = []; paints: Paint[] = []; anchors: Record<string, V> = {};
+  /** Faktor für die Voreinstellung der Verschmelzung (Requisiten haben einen kleineren Maßstab) */
+  soft = 1; bones: Bone[] = []; prims: Prim[] = []; paints: Paint[] = []; anchors: Record<string, V> = {};
   private P: number[] = []; private N: number[] = []; private C: number[] = []; private MA: number[] = []; private SI: number[] = []; private SW: number[] = []; private I: number[] = [];
   bone(name: string, parent: string | null, p: V): number { const i = this.bones.length; this.bones.push({ name, parent: parent ? this.b(parent) : -1, p }); return i; }
   b(n: string): number { const i = this.bones.findIndex(b => b.name === n); if (i < 0) throw new Error('Knochen fehlt: ' + n); return i; }
   at(n: string): V { return this.bones[this.b(n)].p; }
   /* ---- weiche Formen ---- */
-  ell(bone: string, c: V, r: V, col: RGB, o: { rot?: V; blend?: number; mat?: Mat } = {}) { const b = this.b(bone); this.prims.push({ k: 0, c, r, q: o.rot && rot(o.rot), col, mat: o.mat ?? [1, 1, 0, 0], bone: b, bone2: b, blend: o.blend ?? 1.6 }); return this; }
-  cap(bone: string, a: V, ra: number, b: V, rb: number, col: RGB, o: { to?: string; blend?: number; mat?: Mat } = {}) { const i = this.b(bone); this.prims.push({ k: 1, c: a, r: [0, 0, 0], b, ra, rb, col, mat: o.mat ?? [1, 1, 0, 0], bone: i, bone2: o.to ? this.b(o.to) : i, blend: o.blend ?? 1.4 }); return this; }
-  box(bone: string, c: V, half: V, round: number, col: RGB, o: { rot?: V; blend?: number; mat?: Mat } = {}) { const b = this.b(bone); this.prims.push({ k: 2, c, r: half, ra: round, q: o.rot && rot(o.rot), col, mat: o.mat ?? [1, 1, 0, 0], bone: b, bone2: b, blend: o.blend ?? 0.8 }); return this; }
+  ell(bone: string, c: V, r: V, col: RGB, o: { rot?: V; blend?: number; mat?: Mat } = {}) { const b = this.b(bone); this.prims.push({ k: 0, c, r, q: o.rot && rot(o.rot), col, mat: o.mat ?? [1, 1, 0, 0], bone: b, bone2: b, blend: o.blend ?? 1.6 * this.soft }); return this; }
+  cap(bone: string, a: V, ra: number, b: V, rb: number, col: RGB, o: { to?: string; blend?: number; mat?: Mat } = {}) { const i = this.b(bone); this.prims.push({ k: 1, c: a, r: [0, 0, 0], b, ra, rb, col, mat: o.mat ?? [1, 1, 0, 0], bone: i, bone2: o.to ? this.b(o.to) : i, blend: o.blend ?? 1.4 * this.soft }); return this; }
+  box(bone: string, c: V, half: V, round: number, col: RGB, o: { rot?: V; blend?: number; mat?: Mat } = {}) { const b = this.b(bone); this.prims.push({ k: 2, c, r: half, ra: round, q: o.rot && rot(o.rot), col, mat: o.mat ?? [1, 1, 0, 0], bone: b, bone2: b, blend: o.blend ?? 0.8 * this.soft }); return this; }
   /** Bemalung: färbt die Haut innerhalb eines Ellipsoids (Bauch, Schnauze, Flecken) */
   paint(c: V, r: V, col: RGB, soft = 0.25) { this.paints.push({ c, r, col, soft }); return this; }
   private d(q: Prim, x: number, y: number, z: number): number {
