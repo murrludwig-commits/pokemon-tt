@@ -1,0 +1,71 @@
+{
+ "gesamt": 13,
+ "bestanden": 13,
+ "pruefungen": [
+  {
+   "pruefung": "In der 2D-Welt gibt es keine 3D-Leinwand und kein 3D-Modul wurde geladen",
+   "ok": true,
+   "wert": "0 Anfragen"
+  },
+  {
+   "pruefung": "Übergangsblende deckt den Wechsel in den Kampf",
+   "ok": true,
+   "wert": ""
+  },
+  {
+   "pruefung": "Modelle Teil 1: alle Arten bewegen sich fehlerfrei",
+   "ok": true,
+   "wert": "522 Arten, 1850 Bewegungen, 0 ungültige Werte"
+  },
+  {
+   "pruefung": "Modelle Teil 2: alle Arten bewegen sich fehlerfrei",
+   "ok": true,
+   "wert": "522 Arten, 1881 Bewegungen, 0 ungültige Werte"
+  },
+  {
+   "pruefung": "Im Kampf läuft die 3D-Bühne",
+   "ok": true,
+   "wert": "11 nachgeladene Module"
+  },
+  {
+   "pruefung": "Gerät ohne WebGL: Kampf läuft vollständig in 2D",
+   "ok": true,
+   "wert": ""
+  },
+  {
+   "pruefung": "Nach dem Kampf: 3D beendet, gleiche Stelle in der 2D-Welt",
+   "ok": true,
+   "wert": "r1t0:heim,5,5"
+  },
+  {
+   "pruefung": "Grafikkontext verloren: Kampf geht in 2D weiter",
+   "ok": true,
+   "wert": ""
+  },
+  {
+   "pruefung": "… und lässt sich zu Ende spielen",
+   "ok": true,
+   "wert": ""
+  },
+  {
+   "pruefung": "Keine Laufzeitfehler im Spielablauf",
+   "ok": true,
+   "wert": ""
+  },
+  {
+   "pruefung": "Alle Attacken laufen vollständig ab",
+   "ok": true,
+   "wert": "289 Attacken, längste bis Einschlag 1600 ms  "
+  },
+  {
+   "pruefung": "Nach allen Attacken bleiben keine Wirkungen hängen",
+   "ok": true,
+   "wert": "0 Abläufe, 0 Netze"
+  },
+  {
+   "pruefung": "18 Kampfplätze nacheinander: Speicher wird freigegeben",
+   "ok": true,
+   "wert": "danach 16 Netze, 24 Texturen; Aufbau im Mittel 200 ms, höchstens 719 ms "
+  }
+ ]
+}

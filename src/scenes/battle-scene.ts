@@ -16,6 +16,7 @@ import type { Trainer } from '../data/trainers';
 import { audio, Sfx } from '../audio/audio';
 import { h, ui, bar, typ, stChip, wait, ask, say, openWin, copyCanvas, registerLayer } from '../ui/dom';
 import { Rng, hash } from '../core/rng';
+import { drawFog } from '../gfx/world-fx';
 import type { Stage3D } from '../battle3d/stage';
 import type { Hall } from '../battle3d/arena';
 import { logError } from '../core/util';
@@ -138,7 +139,7 @@ export function drawWeather(x: CanvasRenderingContext2D, w: Weather | null, W: n
     case 'regen': case 'gewitter': x.fillStyle = 'rgba(40,60,110,.16)'; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(200,225,255,.65)'; for (let i = 0; i < n; i++) { const sp = 0.32 + R(i, 1) * 0.12; x.fillRect(Math.round(wr(R(i, 2) * W * 2 - t * 0.06 - ox, W)), Math.round(wr(R(i, 3) * H * 2 + t * sp - oy, H)), 1, 6); } if (w === 'gewitter' && !low && t % 5200 < 110) { x.fillStyle = 'rgba(255,255,255,.4)'; x.fillRect(0, 0, W, H); } break;
     case 'schnee': x.fillStyle = 'rgba(255,255,255,.9)'; for (let i = 0; i < n * 0.8; i++) { const s = R(i, 5) < 0.3 ? 2 : 1; x.fillRect(Math.round(wr(R(i, 2) * W + Math.sin(t / 900 + i) * 14 - ox, W)), Math.round(wr(R(i, 3) * H + t * (0.025 + R(i, 1) * 0.02) - oy, H)), s, s); } break;
     case 'sandsturm': x.fillStyle = 'rgba(214,168,96,.24)'; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(250,222,160,.6)'; for (let i = 0; i < n; i++) x.fillRect(Math.round(wr(R(i, 2) * W + t * (0.2 + R(i, 1) * 0.2) - ox, W)), Math.round(wr(R(i, 3) * H + Math.sin(t / 300 + i) * 6 - oy, H)), 4, 1); break;
-    case 'nebel': for (let i = 0; i < 7; i++) { const y = (i / 7) * H, k = Math.sin(t / 2600 + i) * 30; x.fillStyle = `rgba(225,230,240,${0.13 + (i % 2) * 0.05})`; x.fillRect(0, Math.round(y + k * 0.3), W, Math.round(H / 5)); } break;
+    case 'nebel': drawFog(x, W, H, low ? 0 : t, ox, oy); break;
     case 'sonne': x.fillStyle = 'rgba(255,220,120,.1)'; x.fillRect(0, 0, W, H); for (let i = 0; i < 4; i++) { x.fillStyle = `rgba(255,245,200,${0.05 + Math.sin(t / 1500 + i) * 0.02})`; const a = W * (0.1 + i * 0.26); x.beginPath(); x.moveTo(a, 0); x.lineTo(a + 26, 0); x.lineTo(a - 50, H); x.lineTo(a - 100, H); x.fill(); } break;
     case 'sternenregen': for (let i = 0; i < n * 0.25; i++) { const k = wr(R(i, 4) * 3000 + t, 3000) / 3000, X = wr(R(i, 2) * W - k * 60 - ox, W), Y = wr(R(i, 3) * H + k * 60 - oy, H); x.fillStyle = `rgba(255,240,170,${Math.sin(k * 3.14)})`; x.fillRect(Math.round(X), Math.round(Y), 2, 2); x.fillRect(Math.round(X) + 2, Math.round(Y) - 2, 1, 1); x.fillRect(Math.round(X) + 4, Math.round(Y) - 4, 1, 1); } break;
   }
