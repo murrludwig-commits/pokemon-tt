@@ -46,3 +46,4 @@ input[type=text],textarea,select{border:2px solid var(--line);border-radius:8px;
 @media(max-height:460px){.kn button{min-height:38px;padding:3px 10px}#kommando{min-height:140px;grid-template-columns:1fr 1.2fr;padding-top:6px}#kommando .text{min-height:2em;font-size:.98em}#titel{padding-top:2vh}#titel h1{font-size:15vh}#titel nav{grid-template-columns:repeat(3,minmax(120px,170px))}#dialog{min-height:84px;padding-block:12px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}#banner,.toast{animation-duration:3s!important}}
 body:has(.fenster) #toasts{top:auto;bottom:12px}
+.evo button:not(.haupt){color:#2b2140}

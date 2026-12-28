@@ -3,7 +3,7 @@ import { app, run } from './scenes/ctx';
 import { World } from './scenes/overworld';
 import { CREDITS, fight } from './scenes/flow';
 import { allMapIds, getMap } from './world/mapgen';
-import { makeMon, healMon, Mon } from './systems/creature';
+import { makeMon, healMon, maxHp, expFor, Mon } from './systems/creature';
 import { STORY } from './data/story';
 import { ITEMS } from './data/items';
 import { MOVE_LIST } from './data/moves';
@@ -62,4 +62,4 @@ setUiMode(() => !app.playing || !!app.battle || !!app.busy); loadSettings(); ini
 void title();
 requestAnimationFrame(frame);
 /** Prüfzugang für automatische Tests */
-(window as any).lumoria = { app, held, get settings() { return settings; }, get S(): State { return S; }, run, save: () => save(S), maps: allMapIds, getMap, battle: fight, make: makeMon, story: STORY, moves: MOVE_LIST, types: (id: number) => SPECIES[id - 1].types, battleCfg, addMon, items: Object.keys(ITEMS), fix: (m: Mon) => healMon(m) };
+(window as any).lumoria = { app, held, get settings() { return settings; }, get S(): State { return S; }, run, save: () => save(S), maps: allMapIds, getMap, battle: fight, make: makeMon, story: STORY, moves: MOVE_LIST, types: (id: number) => SPECIES[id - 1].types, battleCfg, addMon, items: Object.keys(ITEMS), fix: (m: Mon) => healMon(m), maxHp, expFor: (sp: number, lv: number) => expFor(SPECIES[sp - 1], lv) };

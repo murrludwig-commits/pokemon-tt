@@ -1,5 +1,5 @@
 import { S, setS, settings, setSettings, defaultSettings, DEFAULT_KEYS, newState, Look, Settings } from '../systems/state';
-import { listSaves, load, loadBackup, removeSave, save, exportCode, importCode, SLOTS, Meta } from '../systems/save';
+import { volatileSave, listSaves, load, loadBackup, removeSave, save, exportCode, importCode, SLOTS, Meta } from '../systems/save';
 import { AREAS } from '../world/world';
 import { SPECIES } from '../data/species';
 import { portrait, SKIN, HAIR, humanSprite } from '../gfx/human';
@@ -18,7 +18,7 @@ export function applySettings(store = true) { const b = document.body.classList;
 /* ===== Titelbild ===== */
 export async function title() {
   document.getElementById('titel')?.remove(); const L = await listSaves(), last = L.filter(s => s.meta || s.backups[0]).sort((a, b) => (b.meta?.time ?? 0) - (a.meta?.time ?? 0))[0]; const B = (t: string, f: () => void, cls = '') => h('button', { cls, click: f }, t);
-  const el = h('div', { id: 'titel' }, h('div', {}, h('h1', {}, 'LUMORIA'), h('p', {}, 'Das Lied und die Stille')), h('nav', {}, last ? B(`Fortsetzen${last.meta ? `: ${last.meta.name}, ${AREAS[last.meta.map.split(':')[0]]?.name ?? ''}` : ''}`, () => begin(last.slot), 'haupt') : null, B('Neues Spiel', newGame, last ? '' : 'haupt'), B('Spielstände', () => savesMenu(true)), B('Einstellungen', () => settingsMenu()), B('Hilfe', () => helpMenu()), B('Credits', () => creditsMenu())), h('footer', {}, `Version 1.0 · ${SPECIES.length} Lumis · Ein eigenständiges Fanprojekt mit eigener Welt`)); ui().append(el); (el.querySelector('nav button') as HTMLElement)?.focus({ preventScroll: true }); audio.play('titel');
+  const el = h('div', { id: 'titel' }, h('div', {}, h('h1', {}, 'LUMORIA'), h('p', {}, 'Das Lied und die Stille')), h('nav', {}, last ? B(`Fortsetzen${last.meta ? `: ${last.meta.name}, ${AREAS[last.meta.map.split(':')[0]]?.name ?? ''}` : ''}`, () => begin(last.slot), 'haupt') : null, B('Neues Spiel', newGame, last ? '' : 'haupt'), B('Spielstände', () => savesMenu(true)), B('Einstellungen', () => settingsMenu()), B('Hilfe', () => helpMenu()), B('Credits', () => creditsMenu())), h('footer', {}, volatileSave ? h('div', { style: 'font-weight:700' }, 'Dieses Browserfenster speichert nicht dauerhaft. Sichere deinen Stand unter Spielstände als Code.') : null, `Version 1.0 · ${SPECIES.length} Lumis · Ein eigenständiges Spiel mit eigener Welt`)); ui().append(el); (el.querySelector('nav button') as HTMLElement)?.focus({ preventScroll: true }); audio.play('titel');
 }
 export async function begin(slot: number, backup?: 1 | 2) { const r = backup ? { state: await loadBackup(slot, backup), from: 'Sicherung ' + backup } : await load(slot); if (!r?.state) { await say('Dieser Spielstand lässt sich nicht lesen. Unter „Spielstände“ kannst du eine Sicherung wiederherstellen.'); return; } setS(r.state); S.slot = slot; if (r.from !== 'Spielstand') toast(`Der Hauptstand war beschädigt. Geladen wurde: ${r.from}.`); enter(); }
 function enter() { document.getElementById('titel')?.remove(); closeAll(); start(); }

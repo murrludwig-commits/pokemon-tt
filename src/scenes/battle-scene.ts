@@ -33,7 +33,7 @@ export class BattleScene {
     this.b = new Battle(cfg); this.txt = h('div', { cls: 'text', 'aria-live': 'polite', on: { click: () => { this.skip = true; } } }); this.btn = h('div', { cls: 'kn' }); this.cmd = h('div', { id: 'kommando' }, this.txt, this.btn); this.wEl = h('div', { cls: 'wetter', style: 'display:none' }); this.root = h('div', { id: 'kampf' }, this.wEl, this.cmd); ui().append(this.root); this.unreg = registerLayer(this.root); (this.root as any).dataset.k = '1';
   }
   resize(W: number, H: number) { this.W = W; this.H = H; for (const s of [0, 1]) this.vis[s].forEach((v, p) => { if (v) { const [x, y] = this.pos(s, p); v.bx = x; v.by = y; } }); }
-  pos(s: number, p: number): [number, number] { const n = this.b.size, k = p - (n - 1) / 2, gap = Math.min(46, this.W / (n * 4)), ground = this.ground(); return s ? [this.W * 0.73 + k * gap * 1.15, ground - this.H * 0.13 + k * 5] : [this.W * 0.27 + k * gap * 1.2, ground + 6 + k * 6]; }
+  pos(s: number, p: number): [number, number] { const n = this.b.size, k = p - (n - 1) / 2, gap = Math.min(46, this.W / (n * 4)), ground = this.ground(); return s ? [this.W * (n > 2 ? 0.66 : 0.73) + k * gap * 1.15, ground - this.H * 0.13 + k * 5] : [this.W * 0.27 + k * gap * 1.2, ground + 6 + k * 6]; }
   ground() { const cmdH = this.cmd.offsetHeight / (innerHeight / this.H || 1); return Math.max(this.H * 0.5, this.H - cmdH - 12); }
   tween(d: number, f: (k: number) => void) { return new Promise<void>(ok => { this.tweens.push({ t: 0, d: settings.battleAnim && !this.skip ? d : Math.min(d, 60), f, ok }); }); }
   card(sn: Snap, s: number): HTMLElement { const e = h('div', { cls: 'kp' }); this.fill(e, sn, s); this.root.append(e); return e; }

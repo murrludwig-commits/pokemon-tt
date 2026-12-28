@@ -1,15 +1,15 @@
 {
- "gesamt": 43,
- "bestanden": 41,
+ "gesamt": 23,
+ "bestanden": 22,
  "pruefungen": [
   {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Der stumme Müller“ spielbar",
+   "szenario": "Speichern",
+   "pruefung": "Fortsetzen nach Neuladen stellt den Stand her",
    "ok": true
   },
   {
-   "szenario": "Geschichte 4",
-   "pruefung": "Abschnitt „Der Himmel singt nicht mehr“ spielbar",
+   "szenario": "Touch Hochformat",
+   "pruefung": "Joystick sichtbar",
    "ok": true
   },
   {
@@ -18,8 +18,33 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Orden 1: Birkenfurt“ spielbar",
+   "szenario": "Touch Hochformat",
+   "pruefung": "Joystick bewegt die Figur",
+   "ok": true
+  },
+  {
+   "szenario": "Speichern",
+   "pruefung": "Autosave überlebt das Schließen des Tabs",
+   "ok": true
+  },
+  {
+   "szenario": "Speichern",
+   "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Lumidex passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Tasche passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Karte passt in die Breite",
    "ok": true
   },
   {
@@ -28,28 +53,33 @@
    "ok": true
   },
   {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Trainerkarte passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Einstellungen passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Team passt in die Breite",
+   "ok": true
+  },
+  {
    "szenario": "Menüs",
    "pruefung": "Menüpunkt Tasche hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Orden 2: Moosgrund“ spielbar",
+   "szenario": "Touch Hochformat",
+   "pruefung": "Attacken liegen im Bild",
    "ok": true
   },
   {
    "szenario": "Menüs",
    "pruefung": "Menüpunkt Karte hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4",
-   "pruefung": "Abschnitt „Orden 1: Kiefernwacht“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Der Junge ohne Lied“ spielbar",
    "ok": true
   },
   {
@@ -68,152 +98,22 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Orden 3: Glockenau“ spielbar",
-   "ok": true
-  },
-  {
    "szenario": "Menüs",
    "pruefung": "Menüpunkt Erfolge hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Einstellungen hat Inhalt und reagiert (60 Bedienungen)",
+   "szenario": "Touch Hochformat",
+   "pruefung": "Kampf per Tippen spielbar",
    "ok": true
   },
   {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Die hundertunderste Glocke“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Speichern hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Hilfe hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4",
-   "pruefung": "Abschnitt „Orden 2: Runenstein“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Orden 4: Steinbruch“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4",
-   "pruefung": "Abschnitt „Die Rune des Einen“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Orden 5: Seeblick“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4",
-   "pruefung": "Abschnitt „Orden 3: Schneeburg“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Kräftemessen am See“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Orden 6: Fachwerk“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4",
-   "pruefung": "Abschnitt „Orden 4: Gletschertor“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Im Herzen des Nichts“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Heimkehr“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Das Stille Archiv“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Orden 7: Nebelmoor“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Orden 8: Hochwacht“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Die Kampfzone ruft“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "Weltmeisterschaft: Figur erreichbar",
-   "ok": false
-  },
-  {
-   "szenario": "Geschichte 6",
+   "szenario": "Touch Hochformat",
    "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
   {
-   "szenario": "Geschichte 4",
-   "pruefung": "Abschnitt „Orden 5: Dampfgrund“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4",
-   "pruefung": "Abschnitt „Orden 6: Polarstation 7“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4",
-   "pruefung": "Abschnitt „Orden 7: Frosthöhl“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Die Grünmark-Liga“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1",
-   "pruefung": "Abschnitt „Ein Brief über das Meer“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 1",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4",
-   "pruefung": "Abschnitt „Die Orgel im Eis“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "g4",
+   "szenario": "menue",
    "pruefung": "Szenario läuft durch",
    "ok": false
   }

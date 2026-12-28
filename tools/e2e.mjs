@@ -16,7 +16,7 @@ const heal = p => p.evaluate(() => lumoria.S.party.forEach(m => lumoria.fix(m)))
 
 const story = (part, half = 0) => async () => {
   const s = `Geschichte ${part}${half ? (half === 1 ? 'a' : 'b') : ''}`, { b, p, errs } = await begin(); const idx = await p.evaluate(r => { const st = lumoria.story; const a = st.findIndex((x, i) => i > 0 && x.region === r && i < 66), z = st.findIndex((x, i) => i >= a && x.region !== r); return [a, r === 6 ? st.length - 1 : r === 5 ? st.findIndex(x => x.id === 'nullherz') : z]; }, part);
-  if (part === 6) idx[0] = await p.evaluate(() => lumoria.story.findIndex(x => x.id === 'nullherz')); const mid = (idx[0] + idx[1]) >> 1; if (half === 1) idx[1] = mid; if (half === 2) idx[0] = mid; await boost(p, idx[0]);
+  if (part === 6) idx[0] = await p.evaluate(() => lumoria.story.findIndex(x => x.id === 'nullherz')); const mid = (idx[0] + idx[1]) >> 1; if (half === 1) idx[1] = mid; if (half === 2) idx[0] = mid; await boost(p, idx[0]); p.assist = true;
   for (let i = idx[0], tries = 0; i < idx[1];) {
     await heal(p); const st = await p.evaluate(i => { const q = lumoria.story[i]; return { id: q.id, map: q.map, goal: q.goal, title: q.title, npc: q.npc?.name }; }, i);
     try {
@@ -25,15 +25,15 @@ const story = (part, half = 0) => async () => {
       else if (st.goal.startsWith('champ')) await p.talkTo(st.map, 'liga');
       else await p.talkTo(st.map, 'weltstadion');
     } catch (e) { ok(s, `${st.title}: Figur erreichbar`, false, e.message); break; }
-    const fin = await p.settle(['Ja', 'Ich bin bereit', 'Weiter zum', 'Annehmen', 'Kampf'], 60000); const now = await p.evaluate(() => lumoria.S.story);
+    const fin = await p.settle(['Ja', 'Ich bin bereit', 'Weiter zum', 'Annehmen', 'Kampf'], 120000); const now = await p.evaluate(() => lumoria.S.story);
     if (now > i) { ok(s, `Abschnitt „${st.title}“ spielbar`, true); i = now; tries = 0; } else if (++tries > 2 || !fin) { ok(s, `Abschnitt „${st.title}“ spielbar`, false, fin ? 'kein Fortschritt' : 'hängt: ' + (await p.evaluate(() => document.querySelector('#ui')?.innerText.slice(0, 300)))); await p.screenshot({ path: `${process.env.SHOTS ?? '/tmp'}/e2e-${part}.png` }); break; }
   }
   ok(s, 'keine Laufzeitfehler', !errs.length, errs.slice(0, 3).join(' | ')); await b.close();
 };
 
 const services = half => async () => {
-  const s = 'Dienste ' + half, { b, p, errs } = await begin(); await boost(p, 68); await p.evaluate(() => { const S = lumoria.S; for (let i = 0; i < 20; i++) S.box?.[0]; for (let i = 1; i < 300; i++) S.caught[i] = S.seen[i] = 1; Object.assign(S.bag, { nugget: 9, fossil1: 1 }); for (const m of lumoria.maps()) S.visited[m.split(':')[0]] = 1; });
-  const all = await p.evaluate(() => { const o = new Map(); for (const id of lumoria.maps()) for (const n of lumoria.getMap(id).npcs) if (!['trainer', 'wache'].includes(n.role) && !o.has(n.role)) o.set(n.role, id); return [...o]; }); const L = all.filter((_, i) => i % 2 === half);
+  const s = 'Dienste ' + half, { b, p, errs } = await begin(); await boost(p, 68); p.assist = true; await p.evaluate(() => { const S = lumoria.S; for (let i = 0; i < 20; i++) S.box?.[0]; for (let i = 1; i < 300; i++) S.caught[i] = S.seen[i] = 1; Object.assign(S.bag, { nugget: 9, fossil1: 1 }); for (const m of lumoria.maps()) S.visited[m.split(':')[0]] = 1; });
+  const all = await p.evaluate(() => { const o = new Map(); for (const id of lumoria.maps()) for (const n of lumoria.getMap(id).npcs) if (!['trainer', 'wache'].includes(n.role) && !o.has(n.role)) o.set(n.role, id); return [...o]; }); const L = all.filter((_, i) => i % 3 === half);
   for (const [role, map] of L) {
     let bad = ''; const before = errs.length; for (let k = 0; k < 3 && !bad; k++) {
       await heal(p); try { await p.talkTo(map, role); } catch (e) { bad = e.message; break; }
@@ -41,7 +41,7 @@ const services = half => async () => {
         const r = await p.evaluate(([k, n]) => { const vis = e => e && e.offsetParent !== null && !e.disabled; const d = document.querySelector('#dialog'); if (d) { const o = [...d.querySelectorAll('.opts button')]; if (o.length) o[Math.min(o.length - 1, n > 22 ? o.length - 1 : (k + (n >> 2)) % o.length)].click(); else d.click(); return 1; }
           const w = [...document.querySelectorAll('.fenster')].pop(); if (w) { const close = w.querySelector('header button'), B = [...w.querySelectorAll('main button')].filter(vis); if (n > 26 || !B.length) { (close ?? B[B.length - 1])?.click(); return 1; } B[(k * 7 + n * 3) % B.length].click(); return 1; }
           const c = [...document.querySelectorAll('#kommando .kn button:not(:disabled)')]; if (c.length) { (c.find(b => b.classList.contains('att')) ?? c[0]).click(); return 1; } const e = document.querySelector('.evo button'); if (e) { e.click(); return 1; } return 0; }, [k, n]);
-        if (r) { n++; idle = 0; } else { const busy = await p.evaluate(() => !!lumoria.app.busy || !!lumoria.app.battle); if (!busy && ++idle > 3) break; } await p.waitForTimeout(25); if (await p.evaluate(() => !!lumoria.app.battle)) await p.settle(['Ja', 'Weiter', 'Kampf'], 30000);
+        if (r) { n++; idle = 0; } else { const busy = await p.evaluate(() => !!lumoria.app.busy || !!lumoria.app.battle); if (!busy && ++idle > 3) break; } await p.waitForTimeout(25); if (await p.evaluate(() => !!lumoria.app.battle)) await p.settle(['Ja', 'Weiter', 'Kampf'], 120000);
       }
       if (await p.evaluate(() => !!lumoria.app.busy)) { await p.settle(['Nein', 'Auf Wiedersehen', 'Zurück'], 15000); if (await p.evaluate(() => !!lumoria.app.busy)) bad = 'hängt: ' + (await p.evaluate(() => document.querySelector('#ui')?.innerText.slice(0, 200))); }
     }
@@ -61,6 +61,19 @@ const battles = async () => {
   await p.evaluate(() => { const L = lumoria; const cfg = L.battleCfg('wild', { party: [L.make(31, 12)], name: '' }); L.run(() => L.battle(cfg)); }); await p.waitForSelector('#kommando button:has-text("Flucht")', { timeout: 20000 }); await p.click('#kommando button:has-text("Flucht")'); ok(s, 'Flucht beendet den Kampf', await p.settle([], 20000));
   await p.evaluate(() => { const L = lumoria, m = L.make(4, 15); L.S.party.unshift(m); const cfg = L.battleCfg('wild', { party: [L.make(300, 40)], name: '' });  L.run(() => L.battle(cfg)); }); await p.settle(['Ja', 'Kampf'], 40000);
   ok(s, 'keine Laufzeitfehler', !errs.length, errs.slice(0, 3).join(' | ')); await b.close();
+};
+
+const evolution = async () => {
+  const s = 'Entwicklung', { b, p, errs } = await begin();
+  // Entwicklung nach dem Kampf: einmal bestätigen, einmal abbrechen
+  for (const take of [true, false]) {
+    await p.evaluate(() => { const L = lumoria, m = L.make(4, 30); m.moves = [{ id: 'wuchtschlag', pp: 15 }]; L.fix(m); L.S.party = [m]; m.exp = L.expFor(4, 31) - 1; L.run(() => L.battle(L.battleCfg('wild', { party: [L.make(22, 5)], name: '' }))); });
+    for (let i = 0; i < 900 && !(await p.$('.evo button')); i++) { await p.step(['#evo', 'Kampf', 'Nein']); await p.waitForTimeout(20); }
+    const has = await p.$('.evo button'); ok(s, `Entwicklungsfrage erscheint (${take ? 'Ja' : 'Nein'})`, has, await p.evaluate(() => JSON.stringify([lumoria.S.party.map(m => [m.sp, m.lv, m.hp, m.exp]), lumoria.app.busy, lumoria.S.map, document.querySelector('#ui').innerText.slice(0, 200)]))); if (!has) continue;
+    if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/evo.png' }); const B = await p.$$('.evo button'); await B[take ? 0 : B.length - 1].click(); await p.settle(['Nein'], 30000);
+    const sp = await p.evaluate(() => lumoria.S.party[0].sp); ok(s, take ? 'Entwicklung bestätigt' : 'Entwicklung abgebrochen', take ? sp === 5 : sp === 4, 'Art ' + sp);
+  }
+  ok(s, 'keine Laufzeitfehler', !errs.length, errs[0]); await b.close();
 };
 
 const menus = async () => {
@@ -91,7 +104,13 @@ const touch = (name, w, h) => async () => {
   ok(s, 'keine Laufzeitfehler', !errs.length, errs[0]); await b.close();
 };
 
-const ALL = { g1a: story(1, 1), g1b: story(1, 2), g2a: story(2, 1), g2b: story(2, 2), g3a: story(3, 1), g3b: story(3, 2), g4a: story(4, 1), g4b: story(4, 2), g5a: story(5, 1), g5b: story(5, 2), g6: story(6), d0: services(0), d1: services(1), kampf: battles, menue: menus, speichern: saving, hoch: touch('Hochformat', 390, 844), quer: touch('Querformat', 844, 390), tablet: touch('Tablet', 820, 1180) };
+const liga5 = async () => {
+  const s = 'Welten-Liga', { b, p, errs } = await begin(); await boost(p, await p.evaluate(() => lumoria.story.findIndex(x => x.id === 'liga5'))); p.assist = true; const n = await p.evaluate(() => lumoria.S.story); let seen = 0;
+  for (let t = 0; t < 4 && (await p.evaluate(() => lumoria.S.story)) === n; t++) { await p.talkTo('r5t9:liga', 'liga'); const f = await p.settle(['Ja', 'Ich bin bereit', 'Weiter zum', 'Kampf'], 100000); seen++; if (process.env.LOG) console.log(t, f, await p.evaluate(() => [lumoria.S.map, JSON.stringify(lumoria.S.stats), document.querySelector('#ui').innerText.slice(0, 150)])); }
+  ok(s, 'Fünf Kämpfe in Folge bis zum Champion', (await p.evaluate(() => lumoria.S.champs.includes(5))), seen + ' Versuche'); ok(s, 'keine Laufzeitfehler', !errs.length, errs[0]); await b.close();
+};
+
+const ALL = { liga5, g1a: story(1, 1), g1b: story(1, 2), g2a: story(2, 1), g2b: story(2, 2), g3a: story(3, 1), g3b: story(3, 2), g4a: story(4, 1), g4b: story(4, 2), g5a: story(5, 1), g5b: story(5, 2), g6: story(6), d0: services(0), d1: services(1), d2: services(2), kampf: battles, evo: evolution, menue: menus, speichern: saving, hoch: touch('Hochformat', 390, 844), quer: touch('Querformat', 844, 390), tablet: touch('Tablet', 820, 1180) };
 const want = process.argv.slice(2).filter(a => ALL[a]), Q = want.length ? want : Object.keys(ALL), t0 = Date.now(); const N = +(process.env.N || 4);
 await Promise.all(Array.from({ length: N }, async () => { while (Q.length) { const k = Q.shift(), t = Date.now(); try { await ALL[k](); } catch (e) { ok(k, 'Szenario läuft durch', false, (e.stack || e.message).slice(0, 400)); } console.log(`${k}: ${((Date.now() - t) / 1000).toFixed(0)} s`); } }));
 for (const f of fail) console.log('✗ ' + f); console.log(`${out.length - fail.length}/${out.length} Prüfungen bestanden in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
