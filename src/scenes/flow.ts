@@ -1,4 +1,6 @@
 import { app } from './ctx';
+import { Transition } from './transition';
+import type { Hall } from '../battle3d/arena';
 import { BattleScene, learnMove, eggSprite } from './battle-scene';
 import { Battle, Cfg } from '../battle/engine';
 import { Trainer, champTrainer, eliteTrainer } from '../data/trainers';
@@ -25,13 +27,14 @@ export interface FightOpt { trainer?: Trainer; loseOk?: boolean; keepMusic?: boo
 export async function fight(cfg: Cfg, o: FightOpt = {}): Promise<Battle> {
   const m = getMap(S.map), lv = new Map(S.party.map(p => [p.uid, p.lv])), biome = m.indoor ? 'stadt' : S.surf && m.biome !== 'wasser' ? 'kueste' : m.biome;
   const col = o.color ?? (m.style === 'gym' ? { neutral: '#8a7a5a' }[REGIONS[m.area.region - 1]?.gyms[(m.area.town ?? 1) - 1]?.type as 'neutral'] ?? '#5a6a9a' : '#6a5a9a');
-  audio.sfx('ausruf'); if (!settings.reduceMotion) for (let i = 0; i < 2; i++) { const f = h('div', { style: 'position:absolute;inset:0;background:#fff;opacity:.75;pointer-events:none' }); ui().append(f); await wait(70); f.remove(); await wait(60); }
-  let sc!: BattleScene; await fade(() => { sc = new BattleScene(cfg, { biome, indoor: m.indoor || m.style === 'versteck', trainer: o.trainer, color: col }); sc.resize(app.W, app.H); app.battle = sc; });
+  const st = m.style, gymT = st === 'gym' ? REGIONS[m.area.region - 1]?.gyms[(m.area.town ?? 1) - 1]?.type : undefined, hall: Hall = cfg.kind === 'liga' ? 'liga' : cfg.kind === 'arena' || st === 'gym' ? 'arena' : cfg.kind === 'turnier' ? 'stadion' : st === 'versteck' ? 'versteck' : m.indoor ? 'haus' : '';
+  audio.sfx('ausruf'); const tr = new Transition(cfg.kind === 'boss' ? 'boss' : hall === 'arena' || hall === 'liga' ? 'arena' : o.trainer ? 'trainer' : 'wild', cfg.kind === 'boss' ? '#3a0c30' : '#241b3a'); await tr.cover();
+  const sc = new BattleScene(cfg, { biome, indoor: m.indoor || m.style === 'versteck', trainer: o.trainer, color: col, region: m.area.region, hall, type: gymT ?? (o.trainer && cfg.kind === 'arena' ? speciesOf(cfg.foe.party[0].sp).types[0] : undefined), seed: S.map }); app.battle = sc; sc.resize(app.W, app.H); await sc.prepare(); void tr.reveal();
   const b = await sc.run(); const money = S.money, res = afterBattle(b, o.trainer);
   if (o.loseOk && res.lost) { S.money = money; res.lines = []; }
   if (o.trainer && b.over === 'win') { S.beaten[o.trainer.id] = Math.max(1, Math.round(S.clock)); bus.emit('trainerBeaten', { id: o.trainer.id, cls: o.trainer.cls, map: S.map }); }
   if (res.lines.length) { await sc.type(res.lines.join('\n')); await sc.click(); }
-  await fade(async () => { sc.destroy(); app.battle = null; if (res.lost && !o.loseOk && !o.stay) await blackout(); audio.ambient(''); app.world?.refreshMusic(); });
+  const back = new Transition('zurueck'); await back.cover(380); { sc.destroy(); app.battle = null; if (res.lost && !o.loseOk && !o.stay) await blackout(); audio.ambient(''); app.world?.refreshMusic(); } await back.reveal(360);
   if (b.over === 'caught' && b.caughtMon) await caught(b.caughtMon);
   if (!res.lost || o.loseOk) for (const p of [...S.party]) if (p.egg === undefined && p.hp > 0 && p.lv > (lv.get(p.uid) ?? p.lv)) await tryEvolve(p);
   checkAch(); return b;

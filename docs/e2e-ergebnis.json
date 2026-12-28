@@ -1,35 +1,20 @@
 {
- "gesamt": 23,
- "bestanden": 22,
+ "gesamt": 40,
+ "bestanden": 40,
  "pruefungen": [
-  {
-   "szenario": "Speichern",
-   "pruefung": "Fortsetzen nach Neuladen stellt den Stand her",
-   "ok": true
-  },
   {
    "szenario": "Touch Hochformat",
    "pruefung": "Joystick sichtbar",
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Team hat Inhalt und reagiert (60 Bedienungen)",
+   "szenario": "Geschichte 1a",
+   "pruefung": "Abschnitt „Der stumme Müller“ spielbar",
    "ok": true
   },
   {
    "szenario": "Touch Hochformat",
    "pruefung": "Joystick bewegt die Figur",
-   "ok": true
-  },
-  {
-   "szenario": "Speichern",
-   "pruefung": "Autosave überlebt das Schließen des Tabs",
-   "ok": true
-  },
-  {
-   "szenario": "Speichern",
-   "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
   {
@@ -48,11 +33,6 @@
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Lumidex hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
    "szenario": "Touch Hochformat",
    "pruefung": "Trainerkarte passt in die Breite",
    "ok": true
@@ -68,8 +48,23 @@
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Tasche hat Inhalt und reagiert (60 Bedienungen)",
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei regen läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Entwicklung",
+   "pruefung": "Entwicklungsfrage erscheint (Ja)",
+   "ok": true
+  },
+  {
+   "szenario": "Entwicklung",
+   "pruefung": "Entwicklung bestätigt",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1a",
+   "pruefung": "Abschnitt „Orden 1: Birkenfurt“ spielbar",
    "ok": true
   },
   {
@@ -78,28 +73,48 @@
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Karte hat Inhalt und reagiert (60 Bedienungen)",
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei sonne läuft bis zum Ende",
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Missionen hat Inhalt und reagiert (60 Bedienungen)",
+   "szenario": "Entwicklung",
+   "pruefung": "Entwicklungsfrage erscheint (Nein)",
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Trainerkarte hat Inhalt und reagiert (1 Bedienungen)",
+   "szenario": "Entwicklung",
+   "pruefung": "Entwicklung abgebrochen",
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Sammlungen hat Inhalt und reagiert (60 Bedienungen)",
+   "szenario": "Entwicklung",
+   "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Erfolge hat Inhalt und reagiert (60 Bedienungen)",
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei sandsturm läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1a",
+   "pruefung": "Abschnitt „Orden 2: Moosgrund“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei schnee läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1a",
+   "pruefung": "Abschnitt „Der Junge ohne Lied“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei nebel läuft bis zum Ende",
    "ok": true
   },
   {
@@ -113,9 +128,79 @@
    "ok": true
   },
   {
-   "szenario": "menue",
-   "pruefung": "Szenario läuft durch",
-   "ok": false
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei gewitter läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 2er bei regen läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1a",
+   "pruefung": "Abschnitt „Orden 3: Glockenau“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1a",
+   "pruefung": "Abschnitt „Die hundertunderste Glocke“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 3er bei regen läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "trainer 2er läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1a",
+   "pruefung": "Abschnitt „Orden 4: Steinbruch“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 1a",
+   "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "arena 1er läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "liga 1er läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "turnier 2er läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "boss 1er läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "Fang über die Tasche landet im Team",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "Flucht beendet den Kampf",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "keine Laufzeitfehler",
+   "ok": true
   }
  ]
 }

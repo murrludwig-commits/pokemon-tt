@@ -15,7 +15,9 @@ export type Ev =
   | { t: 'msg'; text: string; tone?: 'good' | 'bad' | 'info' } | { t: 'hp'; s: number; p: number; hp: number; max: number; kind?: string } | { t: 'move'; s: number; p: number; move: string; targets: [number, number][]; type: T; anim: string }
   | { t: 'hit'; s: number; p: number; eff: number; crit: boolean; dmg: number } | { t: 'faint'; s: number; p: number } | { t: 'in'; s: number; p: number; snap: Snap } | { t: 'out'; s: number; p: number } | { t: 'status'; s: number; p: number; st: Status | null }
   | { t: 'stat'; s: number; p: number; n: number } | { t: 'weather'; w: Weather | null } | { t: 'terrain'; w: Terrain | null } | { t: 'ball'; id: string; p: number; shakes: number; caught: boolean } | { t: 'form'; s: number; p: number; snap: Snap }
-  | { t: 'exp'; idx: number; n: number; levels: number[]; learn: string[] } | { t: 'end'; r: Result };
+  | { t: 'exp'; idx: number; n: number; levels: number[]; learn: string[] } | { t: 'end'; r: Result } | { t: 'cue'; s: number; p: number; k: Cue };
+/** Regiehinweise für die Darstellung; sie verändern keine Regel. */
+export type Cue = 'faehigkeit' | 'rast' | 'schreck' | 'schlaf' | 'eis' | 'gelaehmt' | 'verwirrt' | 'klar' | 'ladung' | 'blocken' | 'ausweichen' | 'phase' | 'schutz' | 'wall' | 'fessel' | 'saat' | 'item' | 'flucht';
 export type Result = 'win' | 'lose' | 'run' | 'caught';
 export interface Rules { noItems?: boolean; noRun?: boolean; noExp?: boolean; noSwitch?: boolean; levelCap?: number; noCatch?: boolean; start?: { weather?: Weather; terrain?: Terrain } }
 export interface SideCfg { party: Mon[]; name: string; ai?: number; items?: string[]; mega?: boolean }
@@ -39,6 +41,7 @@ export class Battle {
     const mk = (c: SideCfg): Side => ({ cfg: c, active: [], haz: new Set(), scr: { p: 0, s: 0 }, megaUsed: false, items: [...(c.items ?? [])], used: new Set() }); this.sides = [mk(cfg.me), mk(cfg.foe)];
   }
   private e(x: Ev) { this.ev.push(x); if (x.t === 'msg') this.log.push(x.text); }
+  private cue(k: Cue, u: Unit) { this.e({ t: 'cue', s: u.s, p: u.p, k }); }
   msg(text: string, tone?: 'good' | 'bad' | 'info') { this.e({ t: 'msg', text, tone }); }
   snap(u: Unit): Snap { return { name: monName(u.m), lv: u.m.lv, hp: u.m.hp, max: u.max, st: u.m.st, sp: u.m.sp, form: u.m.form, shiny: u.m.shiny, g: u.m.g, exp: u.m.exp, boss: u.m.boss, idx: u.idx }; }
   nm(u: Unit) { return (u.s ? (this.cfg.kind === 'wild' || this.cfg.kind === 'boss' ? 'Wildes ' : 'Gegnerisches ') : '') + (u.mega || u.m.form === 'boss' ? nameOf(u.m.sp, u.m.form) : monName(u.m)); }
@@ -60,9 +63,9 @@ export class Battle {
     if (sd.haz.has('splitter')) this.hurt(u, Math.max(1, Math.floor((u.max / 8) * effectiveness('fels', u.types))), 'Spitze Splitter verletzen {n}!');
     if (u.alive && sd.haz.has('dornen') && !u.types.includes('wind')) { if (u.types.includes('gift')) { sd.haz.delete('dornen'); this.msg(`${this.nm(u)} saugt die Giftdornen auf.`); } else this.setStatus(u, 'psn', null); }
     if (!u.alive) return this.faintCheck(); const a = u.ab, foes = this.units(1 - u.s);
-    if (a.weather && this.weather !== a.weather) { this.msg(`${this.nm(u)}: ${u.abName}!`, 'info'); this.setWeather(a.weather); }
-    if (a.terrain && this.terrain !== a.terrain) { this.msg(`${this.nm(u)}: ${u.abName}!`, 'info'); this.setTerrain(a.terrain); }
-    if (a.entryFoe) { this.msg(`${this.nm(u)}: ${u.abName}!`, 'info'); foes.forEach(f => this.stat(f, a.entryFoe![0], a.entryFoe![1], u)); } if (a.entrySelf) this.stat(u, a.entrySelf[0], a.entrySelf[1], u);
+    if (a.weather && this.weather !== a.weather) { this.cue('faehigkeit', u); this.msg(`${this.nm(u)}: ${u.abName}!`, 'info'); this.setWeather(a.weather); }
+    if (a.terrain && this.terrain !== a.terrain) { this.cue('faehigkeit', u); this.msg(`${this.nm(u)}: ${u.abName}!`, 'info'); this.setTerrain(a.terrain); }
+    if (a.entryFoe) { this.cue('faehigkeit', u); this.msg(`${this.nm(u)}: ${u.abName}!`, 'info'); foes.forEach(f => this.stat(f, a.entryFoe![0], a.entryFoe![1], u)); } if (a.entrySelf) this.stat(u, a.entrySelf[0], a.entrySelf[1], u);
     this.weatherForm(u);
   }
   private weatherForm(u: Unit) { const f = speciesOf(u.m.sp).forms.find(x => x.kind === 'wetter'); if (!f || u.mega) return; const on = 'wetter_' + this.weather === f.id || (this.weather === 'gewitter' && f.id === 'wetter_regen'); if (on !== (u.m.form === f.id)) { if (!on && u.m.form !== f.id) return; this.chForm(u, on ? f.id : undefined); this.msg(`${this.nm(u)} verändert seine Form!`, 'info'); } }
@@ -85,7 +88,7 @@ export class Battle {
   }
   cure(u: Unit, text: string) { if (!u.m.st) return; u.m.st = null; u.m.slp = 0; this.e({ t: 'status', s: u.s, p: u.p, st: null }); this.msg(text.replace('{n}', this.nm(u)), 'good'); }
   stat(u: Unit, k: StatKey, n: number, by: Unit) {
-    if (!u.alive) return; if (n < 0 && by !== u && u.ab.clear) { this.msg(`${this.nm(u)}: ${u.abName} schützt vor Werteverlust!`); return; }
+    if (!u.alive) return; if (n < 0 && by !== u && u.ab.clear) { this.cue('faehigkeit', u); this.msg(`${this.nm(u)}: ${u.abName} schützt vor Werteverlust!`); return; }
     const o = u.st[k]; u.st[k] = Math.max(-6, Math.min(6, o + n)); const d = u.st[k] - o; if (!d) { this.msg(`${STAT_NAME[k]} von ${this.nm(u)} kann nicht weiter ${n > 0 ? 'steigen' : 'sinken'}.`); return; }
     this.e({ t: 'stat', s: u.s, p: u.p, n: d }); this.msg(`${STAT_NAME[k]} von ${this.nm(u)} ${d > 1 ? 'steigt stark' : d === 1 ? 'steigt' : d === -1 ? 'sinkt' : 'sinkt stark'}!`);
   }
@@ -128,29 +131,29 @@ export class Battle {
   private mega(u: Unit) { if (!this.canMega(u)) return; this.sides[u.s].megaUsed = true; this.msg(`${this.nm(u)} tritt in Resonanz mit seinem Trainer!`, 'info'); u.mega = true; this.chForm(u, 'resonanz'); const a = u.ab; if (a.weather) this.setWeather(a.weather); }
   private act(u: Unit, a: Action) {
     const sd = this.sides[u.s]; u.v.acted = true;
-    if (a.k === 'none') { if (u.v.recharge) { u.v.recharge = false; this.msg(`${this.nm(u)} muss sich ausruhen.`); } return; }
+    if (a.k === 'none') { if (u.v.recharge) { u.v.recharge = false; this.cue('rast', u); this.msg(`${this.nm(u)} muss sich ausruhen.`); } return; }
     if (a.k === 'switch') { if (u.v.bind > 0 && !u.types.includes('spuk')) return this.msg(`${this.nm(u)} wird festgehalten und kann nicht wechseln!`, 'bad'); if (!this.bench(u.s).includes(a.to)) return; this.switchOut(u, a.to); return; }
     if (a.k === 'run') return this.tryRun(u); if (a.k === 'item') return this.useItem(u, a.id, a.to); if (a.k === 'ball') return this.ball(u, a.id);
     if (a.k !== 'move') return;
     // Bewegungshindernisse
-    if (u.v.flinch) { this.msg(`${this.nm(u)} schreckt zurück!`); return; }
-    if (u.m.st === 'slp') { if ((u.m.slp = (u.m.slp ?? 1) - 1) < 0) this.cure(u, '{n} ist aufgewacht!'); else { u.v.charge = null; return this.msg(`${this.nm(u)} schläft tief und fest.`); } }
+    if (u.v.flinch) { this.cue('schreck', u); this.msg(`${this.nm(u)} schreckt zurück!`); return; }
+    if (u.m.st === 'slp') { if ((u.m.slp = (u.m.slp ?? 1) - 1) < 0) this.cure(u, '{n} ist aufgewacht!'); else { u.v.charge = null; this.cue('schlaf', u); return this.msg(`${this.nm(u)} schläft tief und fest.`); } }
     const mv = this.moveOf(u, a.i);
-    if (u.m.st === 'frz') { if (mv.type === 'glut' || this.rng.chance(0.2)) this.cure(u, '{n} ist wieder aufgetaut!'); else return this.msg(`${this.nm(u)} ist eingefroren!`); }
-    if (u.m.st === 'par' && this.rng.chance(0.25)) { u.v.charge = null; return this.msg(`${this.nm(u)} ist paralysiert und kann sich nicht bewegen!`); }
-    if (u.v.cnf > 0) { u.v.cnf--; if (!u.v.cnf) this.msg(`${this.nm(u)} ist nicht mehr verwirrt.`); else { this.msg(`${this.nm(u)} ist verwirrt.`); if (this.rng.chance(0.33)) { const s = statsOf(u.m); return this.hurt(u, ((((2 * u.m.lv) / 5 + 2) * 40 * s[1]) / s[2] / 50 + 2), 'Es verletzt sich vor Verwirrung selbst!'); } } }
+    if (u.m.st === 'frz') { if (mv.type === 'glut' || this.rng.chance(0.2)) this.cure(u, '{n} ist wieder aufgetaut!'); else { this.cue('eis', u); return this.msg(`${this.nm(u)} ist eingefroren!`); } }
+    if (u.m.st === 'par' && this.rng.chance(0.25)) { u.v.charge = null; this.cue('gelaehmt', u); return this.msg(`${this.nm(u)} ist paralysiert und kann sich nicht bewegen!`); }
+    if (u.v.cnf > 0) { u.v.cnf--; if (!u.v.cnf) { this.cue('klar', u); this.msg(`${this.nm(u)} ist nicht mehr verwirrt.`); } else { this.cue('verwirrt', u); this.msg(`${this.nm(u)} ist verwirrt.`); if (this.rng.chance(0.33)) { const s = statsOf(u.m); return this.hurt(u, ((((2 * u.m.lv) / 5 + 2) * 40 * s[1]) / s[2] / 50 + 2), 'Es verletzt sich vor Verwirrung selbst!'); } } }
     if (a.i >= 0 && u.m.moves[a.i]?.pp > 0) u.m.moves[a.i].pp--; this.useMove(u, mv, a.target);
   }
   private useMove(u: Unit, mv: Move, target?: [number, number]) {
     const f = mv.fx; if (!f.protect) u.v.protN = 0;
-    if (f.chg && !u.v.charge && !(f.wx && f.wx === this.weather)) { u.v.charge = mv.id; this.msg(`${this.nm(u)} sammelt Kraft für ${mv.name}!`); return; } u.v.charge = null;
+    if (f.chg && !u.v.charge && !(f.wx && f.wx === this.weather)) { u.v.charge = mv.id; this.cue('ladung', u); this.msg(`${this.nm(u)} sammelt Kraft für ${mv.name}!`); return; } u.v.charge = null;
     const selfish = mv.cat === 'x' && !f.foe && !f.st && !f.cnf && !f.leech && !f.haz; let ts = selfish ? [u] : this.targetsOf(u, mv, target);
     this.msg(`${this.nm(u)} setzt ${mv.name} ein!`); this.e({ t: 'move', s: u.s, p: u.p, move: mv.id, targets: ts.map(t => [t.s, t.p]), type: mv.type, anim: mv.anim }); if (!ts.length) return this.msg('Doch es gibt kein Ziel.');
     if (mv.cat === 'x') { this.statusMove(u, mv, ts); u.v.boost = f.ally && this.size === 1 ? u.v.boost : 1; return; }
     let dealt = 0, hitAny = false; const spread = ts.length > 1;
     for (const d of ts) {
-      if (!d.alive) continue; if (d.v.protect) { this.msg(`${this.nm(d)} schützt sich!`); continue; } if (!this.rng.chance(this.accuracy(u, d, mv))) { this.msg(`${this.nm(u)}s Attacke verfehlt ${this.nm(d)}!`); continue; }
-      if (d.ab.absorb === mv.type) { this.msg(`${this.nm(d)}: ${d.abName} fängt die Attacke ab!`, 'info'); if (d.ab.absorbStat) this.stat(d, d.ab.absorbStat, 1, d); else this.heal(d, d.max / 4, '{n} regeneriert sich!'); continue; }
+      if (!d.alive) continue; if (d.v.protect) { this.cue('blocken', d); this.msg(`${this.nm(d)} schützt sich!`); continue; } if (!this.rng.chance(this.accuracy(u, d, mv))) { this.cue('ausweichen', d); this.msg(`${this.nm(u)}s Attacke verfehlt ${this.nm(d)}!`); continue; }
+      if (d.ab.absorb === mv.type) { this.cue('faehigkeit', d); this.msg(`${this.nm(d)}: ${d.abName} fängt die Attacke ab!`, 'info'); if (d.ab.absorbStat) this.stat(d, d.ab.absorbStat, 1, d); else this.heal(d, d.max / 4, '{n} regeneriert sich!'); continue; }
       const e = this.effOn(mv, u, d); if (!e) { this.e({ t: 'hit', s: d.s, p: d.p, eff: 0, crit: false, dmg: 0 }); this.msg(`Es hat keine Wirkung auf ${this.nm(d)} ...`); continue; }
       const n = f.hits ? (u.ab.maxHits ? f.hits[1] : f.hits[0] === f.hits[1] ? f.hits[0] : this.rng.weighted([2, 3, 4, 5], k => [35, 35, 15, 15][k - 2])) : 1; let hits = 0;
       for (let i = 0; i < n && d.alive && u.alive; i++) {
@@ -158,7 +161,7 @@ export class Battle {
         let dmg = this.damage(u, d, mv, { crit, r: 0.85 + this.rng.next() * 0.15, spread }); const before = d.m.hp;
         // Boss-Schild: Schaden stoppt an Phasengrenzen
         if (d.m.boss && d.phase < 2) { const lim = Math.ceil(d.max * (d.phase === 0 ? 0.6 : 0.25)); if (before - dmg < lim) dmg = Math.max(1, before - lim); }
-        if (dmg >= before) { if (before === d.max && d.ab.sturdy) { dmg = before - 1; this.msg(`${this.nm(d)} hält dank ${d.abName} stand!`, 'info'); } else if (before === d.max && d.m.item === 'fokusband' && !d.v.sash && before > 1) { d.v.sash = true; dmg = before - 1; this.msg(`${this.nm(d)} hält dank Fokusband stand!`, 'info'); } }
+        if (dmg >= before) { if (before === d.max && d.ab.sturdy) { dmg = before - 1; this.cue('faehigkeit', d); this.msg(`${this.nm(d)} hält dank ${d.abName} stand!`, 'info'); } else if (before === d.max && d.m.item === 'fokusband' && !d.v.sash && before > 1) { d.v.sash = true; dmg = before - 1; this.msg(`${this.nm(d)} hält dank Fokusband stand!`, 'info'); } }
         dmg = Math.min(dmg, before); this.e({ t: 'hit', s: d.s, p: d.p, eff: e, crit, dmg }); if (dmg > 0) this.hurt(d, dmg); if (crit) this.msg('Ein Volltreffer!', 'info'); dealt += dmg; d.v.dmgTaken += dmg; hits++; hitAny = true;
         if (d.m.st === 'frz' && mv.type === 'glut') this.cure(d, '{n} ist aufgetaut!'); if (d.m.st === 'slp' && i === 0 && this.rng.chance(0.25)) this.cure(d, '{n} wird wachgerüttelt!'); if (d.alive && d.ab.onHit) this.stat(d, d.ab.onHit[0], d.ab.onHit[1], d); if (d.alive) this.bossPhase(d);
         if (mv.contact && u.alive) { if (d.ab.contact && this.rng.chance(d.ab.contact[1] / 100)) this.setStatus(u, d.ab.contact[0], d); if (d.ab.contactDmg) this.hurt(u, u.max / d.ab.contactDmg, '{n} verletzt sich an Dornen!'); if (d.m.item === 'beulenhelm' && u.alive) this.hurt(u, u.max / 6, '{n} stößt sich am Stachelhelm!'); }
@@ -173,21 +176,21 @@ export class Battle {
     u.v.boost = 1; if (f.pivot && hitAny && u.alive) { const b = this.bench(u.s); if (b.length && !this.sideDown(1 - u.s)) this.switchOut(u, u.s === 1 || this.cfg.me.ai !== undefined ? chooseReplacement(this, u.s) : b[0]); }
   }
   private bossPhase(d: Unit) {
-    if (!d.m.boss || d.phase >= 2 || d.m.hp > Math.ceil(d.max * (d.phase === 0 ? 0.6 : 0.25))) return; d.phase++; this.msg(`${this.nm(d)} entfesselt seine Urkraft! (Phase ${d.phase + 1})`, 'bad'); if (d.m.st) this.cure(d, '{n} schüttelt jede Schwäche ab!');
+    if (!d.m.boss || d.phase >= 2 || d.m.hp > Math.ceil(d.max * (d.phase === 0 ? 0.6 : 0.25))) return; d.phase++; this.cue('phase', d); this.msg(`${this.nm(d)} entfesselt seine Urkraft! (Phase ${d.phase + 1})`, 'bad'); if (d.m.st) this.cure(d, '{n} schüttelt jede Schwäche ab!');
     (Object.keys(d.st) as StatKey[]).forEach(k => { if (d.st[k] < 0) d.st[k] = 0; }); const t = d.types, w: Partial<Record<T, Weather>> = { glut: 'sonne', flut: 'regen', blitz: 'gewitter', frost: 'schnee', fels: 'sandsturm', erde: 'sandsturm', licht: 'sternenregen', spuk: 'nebel' }; const tr: Partial<Record<T, Terrain>> = { flora: 'blumen', psyche: 'traum', metall: 'strom', schatten: 'geister', gift: 'geister', drache: 'traum', wind: 'strom' };
     if (d.phase === 1) { const ww = t.map(x => w[x]).find(Boolean); if (ww) this.setWeather(ww, 8); else { const q = t.map(x => tr[x]).find(Boolean); if (q) this.setTerrain(q, 8); } this.stat(d, statsOf(d.m)[1] > statsOf(d.m)[3] ? 'atk' : 'spa', 1, d); } else { this.stat(d, 'spe', 1, d); this.stat(d, 'def', 1, d); this.stat(d, 'spd', 1, d); }
   }
   private berry(u: Unit) { if (u.alive && u.m.item === 'sinnbeere' && u.m.hp <= u.max / 3) { u.m.item = undefined; this.heal(u, u.max / 4, '{n} isst seine Sinnbeere!'); } }
   private secondary(u: Unit, d: Unit, mv: Move) {
     const f = mv.fx, k = u.ab.sideUp ? 2 : 1; if (f.st && this.rng.chance((f.st[1] * k) / 100)) this.setStatus(d, f.st[0], u); if (f.cnf && this.rng.chance((f.cnf * k) / 100)) this.confuse(d); if (f.fl && !d.v.acted && !d.ab.noFlinch && this.rng.chance((f.fl * k) / 100)) d.v.flinch = true;
-    if (f.foe && this.rng.chance(((f.foeP ?? 100) * k) / 100)) f.foe.forEach(([s, n]) => this.stat(d, s, n, u)); if (f.bind && !d.v.bind) { d.v.bind = this.rng.int(3, 5); this.msg(`${this.nm(d)} wird festgehalten!`); }
+    if (f.foe && this.rng.chance(((f.foeP ?? 100) * k) / 100)) f.foe.forEach(([s, n]) => this.stat(d, s, n, u)); if (f.bind && !d.v.bind) { d.v.bind = this.rng.int(3, 5); this.cue('fessel', d); this.msg(`${this.nm(d)} wird festgehalten!`); }
   }
-  confuse(d: Unit, loud = false) { if (d.v.cnf || d.ab.noConf) { if (loud) this.msg('Es zeigt keine Wirkung.'); return; } d.v.cnf = this.rng.int(2, 5); this.msg(`${this.nm(d)} wird verwirrt!`); }
+  confuse(d: Unit, loud = false) { if (d.v.cnf || d.ab.noConf) { if (loud) this.msg('Es zeigt keine Wirkung.'); return; } d.v.cnf = this.rng.int(2, 5); this.cue('verwirrt', d); this.msg(`${this.nm(d)} wird verwirrt!`); }
   private statusMove(u: Unit, mv: Move, ts: Unit[]) {
     const f = mv.fx;
-    if (f.protect) { if (this.rng.chance(1 / 3 ** u.v.protN)) { u.v.protect = true; u.v.protN++; this.msg(`${this.nm(u)} hüllt sich in einen Schutzkreis.`); } else { u.v.protN = 0; this.msg('Der Schutz misslingt!'); } return; }
+    if (f.protect) { if (this.rng.chance(1 / 3 ** u.v.protN)) { u.v.protect = true; u.v.protN++; this.cue('schutz', u); this.msg(`${this.nm(u)} hüllt sich in einen Schutzkreis.`); } else { u.v.protN = 0; this.msg('Der Schutz misslingt!'); } return; }
     if (f.w) return this.weather === f.w ? this.msg('Das Wetter bleibt, wie es ist.') : this.setWeather(f.w); if (f.t) return this.terrain === f.t ? this.msg('Nichts verändert sich.') : this.setTerrain(f.t);
-    if (f.scr) { this.sides[u.s].scr[f.scr] = 5; return this.msg(`Ein ${f.scr === 'p' ? 'Schutzwall gegen physische' : 'Lichtschild gegen spezielle'} Attacken entsteht!`); }
+    if (f.scr) { this.sides[u.s].scr[f.scr] = 5; this.cue('wall', u); return this.msg(`Ein ${f.scr === 'p' ? 'Schutzwall gegen physische' : 'Lichtschild gegen spezielle'} Attacken entsteht!`); }
     if (f.haz) { this.sides[1 - u.s].haz.add(f.haz); return this.msg(f.haz === 'splitter' ? 'Spitze Splitter schweben um das gegnerische Team!' : 'Giftdornen liegen vor dem gegnerischen Team!'); }
     if (f.clear) { this.sides[u.s].haz.clear(); u.v.leech = null; u.v.bind = 0; return this.msg('Eine Brise fegt alle Fallen davon.'); }
     if (f.cure) { this.sides[u.s].cfg.party.forEach(m => { m.st = null; }); this.units(u.s).forEach(x => this.e({ t: 'status', s: x.s, p: x.p, st: null })); return this.msg('Das ganze Team ist von Statusproblemen befreit!', 'good'); }
@@ -197,9 +200,9 @@ export class Battle {
     if (f.self) f.self.forEach(([k, n]) => this.stat(u, k, n, u));
     if (!f.foe && !f.st && !f.cnf && !f.leech) return;
     for (let d of ts) {
-      if (!d.alive) continue; if (d.v.protect) { this.msg(`${this.nm(d)} schützt sich!`); continue; } if (d.ab.mirror && d.s !== u.s) { this.msg(`${this.nm(d)}: ${d.abName} wirft die Attacke zurück!`, 'info'); d = u; } if (d.ab.absorb === mv.type || effectiveness(mv.type, d.types) === 0) { this.msg(`Es hat keine Wirkung auf ${this.nm(d)} ...`); continue; }
-      if (!this.rng.chance(this.accuracy(u, d, mv))) { this.msg(`${this.nm(d)} weicht aus!`); continue; }
-      if (f.st) this.setStatus(d, f.st[0], u, true); if (f.cnf) this.confuse(d, true); if (f.leech) { if (d.types.includes('flora') || d.v.leech) this.msg('Es zeigt keine Wirkung.'); else { d.v.leech = [u.s, u.p]; this.msg(`${this.nm(d)} wurde bepflanzt!`); } } f.foe?.forEach(([k, n]) => this.stat(d, k, n, u));
+      if (!d.alive) continue; if (d.v.protect) { this.cue('blocken', d); this.msg(`${this.nm(d)} schützt sich!`); continue; } if (d.ab.mirror && d.s !== u.s) { this.cue('faehigkeit', d); this.msg(`${this.nm(d)}: ${d.abName} wirft die Attacke zurück!`, 'info'); d = u; } if (d.ab.absorb === mv.type || effectiveness(mv.type, d.types) === 0) { this.msg(`Es hat keine Wirkung auf ${this.nm(d)} ...`); continue; }
+      if (!this.rng.chance(this.accuracy(u, d, mv))) { this.cue('ausweichen', d); this.msg(`${this.nm(d)} weicht aus!`); continue; }
+      if (f.st) this.setStatus(d, f.st[0], u, true); if (f.cnf) this.confuse(d, true); if (f.leech) { if (d.types.includes('flora') || d.v.leech) this.msg('Es zeigt keine Wirkung.'); else { d.v.leech = [u.s, u.p]; this.cue('saat', d); this.msg(`${this.nm(d)} wurde bepflanzt!`); } } f.foe?.forEach(([k, n]) => this.stat(d, k, n, u));
     }
   }
   /* ---- Wechsel, Items, Fang, Flucht ---- */
@@ -208,9 +211,9 @@ export class Battle {
   needReplace(s = 0): number[] { if (this.over) return []; const b = this.bench(s).length; return this.sides[s].active.map((u, p) => (u && u.alive ? -1 : p)).filter(p => p >= 0 && p < this.size).slice(0, b); }
   replace(p: number, idx: number, s = 0): Ev[] { if (this.bench(s).includes(idx)) this.onEnter(this.place(s, p, idx)); this.faintCheck(); return this.drain(); }
   private autoReplace() { for (const s of [1, 0]) { if (s === 0 && this.cfg.me.ai === undefined) continue; let g = 0; while (!this.over && this.needReplace(s).length && g++ < 12) { const p = this.needReplace(s)[0]; this.onEnter(this.place(s, p, chooseReplacement(this, s))); this.faintCheck(); } } }
-  private tryRun(u: Unit) { if (this.cfg.rules?.noRun || (this.cfg.kind !== 'wild' && this.cfg.kind !== 'boss')) return this.msg('Aus diesem Kampf kannst du nicht fliehen!', 'bad'); const f = this.units(1)[0]; const ok = u.ab.flee || u.m.item === 'rauchball' || !f || this.rng.chance(Math.min(1, (this.speed(u) / this.speed(f)) * 0.5 + 0.25 + this.runs++ * 0.2)); if (ok) { this.msg('Du bist entkommen!'); this.finish('run'); } else this.msg('Die Flucht misslingt!', 'bad'); }
+  private tryRun(u: Unit) { if (this.cfg.rules?.noRun || (this.cfg.kind !== 'wild' && this.cfg.kind !== 'boss')) return this.msg('Aus diesem Kampf kannst du nicht fliehen!', 'bad'); const f = this.units(1)[0]; const ok = u.ab.flee || u.m.item === 'rauchball' || !f || this.rng.chance(Math.min(1, (this.speed(u) / this.speed(f)) * 0.5 + 0.25 + this.runs++ * 0.2)); if (ok) { this.cue('flucht', u); this.msg('Du bist entkommen!'); this.finish('run'); } else this.msg('Die Flucht misslingt!', 'bad'); }
   private useItem(u: Unit, id: string, to: number) {
-    const it = ITEMS[id], sd = this.sides[u.s], m = sd.cfg.party[to] ?? u.m, au = sd.active.find(x => x && x.idx === to) ?? null; this.msg(`${u.s ? this.cfg.foe.name : "Du"} ${u.s ? "setzt" : "setzt"} ${it.name} ein.`.replace("Du setzt", "Du benutzt").replace(/^(Du benutzt .*) ein\.$/, "$1.")); if (u.s) { const k = sd.items.indexOf(id); if (k >= 0) sd.items.splice(k, 1); }
+    const it = ITEMS[id], sd = this.sides[u.s], m = sd.cfg.party[to] ?? u.m, au = sd.active.find(x => x && x.idx === to) ?? null; if (au) this.cue('item', au); this.msg(`${u.s ? this.cfg.foe.name : "Du"} ${u.s ? "setzt" : "setzt"} ${it.name} ein.`.replace("Du setzt", "Du benutzt").replace(/^(Du benutzt .*) ein\.$/, "$1.")); if (u.s) { const k = sd.items.indexOf(id); if (k >= 0) sd.items.splice(k, 1); }
     if (it.xstat && au) return this.stat(au, it.xstat as StatKey, 2, au);
     if (it.revive && m.hp <= 0) { m.hp = Math.max(1, Math.floor(maxHp(m) * it.revive)); m.st = null; return this.msg(`${monName(m)} ist wieder bei Kräften!`, 'good'); }
     if (it.heal && m.hp > 0) { if (au) this.heal(au, it.heal, '{n} erholt sich!'); else m.hp = Math.min(maxHp(m), m.hp + it.heal); }
