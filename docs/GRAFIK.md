@@ -6,6 +6,8 @@
 
 `src/gfx/design.ts` beschreibt jede Kreatur einmal: Bauplan, Farben, Proportionen, Familienmerkmale, Muster. Daraus entstehen das 2D-Sprite (`src/gfx/creature-sprite.ts`) und das 3D-Modell (`src/battle3d/models.ts`). Beide zeigen dadurch dasselbe Wesen.
 
+Bei Personen übernimmt `src/gfx/person.ts` diese Rolle: zwölf Schnitte, neun Kopfbedeckungen, zehn Beiwerke, Augenfarben und drei Altersstufen. Weltfigur und Porträt (`src/gfx/human.ts`) sowie der 3D-Trainer (`src/battle3d/human3d.ts`) lesen dieselben Angaben. Spieler ändern ihr Aussehen bei Spielbeginn oder später über Trainerkarte → Kleiderschrank.
+
 ## 3D-Kampf (`src/battle3d/`)
 
 | Datei | Aufgabe |

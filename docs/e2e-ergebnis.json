@@ -133,13 +133,13 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 2b",
-   "pruefung": "Abschnitt „Orden 6: Sturmkap“ spielbar",
+   "szenario": "Geschichte 3a",
+   "pruefung": "Abschnitt „Orden 3: Tonkrug“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Geschichte 3a",
-   "pruefung": "Abschnitt „Orden 3: Tonkrug“ spielbar",
+   "szenario": "Geschichte 2b",
+   "pruefung": "Abschnitt „Orden 6: Sturmkap“ spielbar",
    "ok": true
   },
   {
@@ -193,11 +193,6 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 4a",
-   "pruefung": "Abschnitt „Der Himmel singt nicht mehr“ spielbar",
-   "ok": true
-  },
-  {
    "szenario": "Geschichte 3a",
    "pruefung": "Abschnitt „Orden 5: Tiefenfeste“ spielbar",
    "ok": true
@@ -208,8 +203,8 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 3b",
-   "pruefung": "Abschnitt „Orden 6: Glasbrand“ spielbar",
+   "szenario": "Geschichte 4a",
+   "pruefung": "Abschnitt „Der Himmel singt nicht mehr“ spielbar",
    "ok": true
   },
   {
@@ -219,17 +214,12 @@
   },
   {
    "szenario": "Geschichte 3b",
+   "pruefung": "Abschnitt „Orden 6: Glasbrand“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 3b",
    "pruefung": "Abschnitt „Orden 7: Sternwarte“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4a",
-   "pruefung": "Abschnitt „Orden 2: Runenstein“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4a",
-   "pruefung": "Abschnitt „Die Rune des Einen“ spielbar",
    "ok": true
   },
   {
@@ -245,6 +235,16 @@
   {
    "szenario": "Geschichte 2b",
    "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4a",
+   "pruefung": "Abschnitt „Orden 2: Runenstein“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4a",
+   "pruefung": "Abschnitt „Die Rune des Einen“ spielbar",
    "ok": true
   },
   {
@@ -313,6 +313,11 @@
    "ok": true
   },
   {
+   "szenario": "Geschichte 4b",
+   "pruefung": "Abschnitt „Orden 8: Sturmspitze“ spielbar",
+   "ok": true
+  },
+  {
    "szenario": "Geschichte 3b",
    "pruefung": "Abschnitt „Die Sonnen-Liga“ spielbar",
    "ok": true
@@ -320,11 +325,6 @@
   {
    "szenario": "Geschichte 3b",
    "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Orden 8: Sturmspitze“ spielbar",
    "ok": true
   },
   {
@@ -363,11 +363,6 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Orden 7: Gartenring“ spielbar",
-   "ok": true
-  },
-  {
    "szenario": "Dienste 0",
    "pruefung": "Rolle „leiter“ (r1t1:gym) bedienbar",
    "ok": true
@@ -375,6 +370,11 @@
   {
    "szenario": "Dienste 0",
    "pruefung": "Rolle „attackenlehrer“ (r1t1:training) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 5b",
+   "pruefung": "Abschnitt „Orden 7: Gartenring“ spielbar",
    "ok": true
   },
   {
@@ -398,11 +398,6 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Turm der Stille“ spielbar",
-   "ok": true
-  },
-  {
    "szenario": "Geschichte 6",
    "pruefung": "Abschnitt „Im Herzen des Nichts“ spielbar",
    "ok": true
@@ -414,12 +409,17 @@
   },
   {
    "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Orden 8: Himmelsturm“ spielbar",
+   "pruefung": "Abschnitt „Turm der Stille“ spielbar",
    "ok": true
   },
   {
    "szenario": "Geschichte 6",
    "pruefung": "Abschnitt „Die Kampfzone ruft“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 5b",
+   "pruefung": "Abschnitt „Orden 8: Himmelsturm“ spielbar",
    "ok": true
   },
   {
@@ -473,16 +473,6 @@
    "ok": true
   },
   {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „liga“ (r1t9:liga) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „turmladen“ (r6z:kampfturm) bedienbar",
-   "ok": true
-  },
-  {
    "szenario": "Dienste 1",
    "pruefung": "Rolle „spezialladen“ (r1t7:spezial) bedienbar",
    "ok": true
@@ -490,6 +480,16 @@
   {
    "szenario": "Dienste 1",
    "pruefung": "Rolle „ruhmeshalle“ (r1t9:liga) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „liga“ (r1t9:liga) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „turmladen“ (r6z:kampfturm) bedienbar",
    "ok": true
   },
   {
@@ -505,11 +505,6 @@
   {
    "szenario": "Dienste 2",
    "pruefung": "Rolle „geschenk“ (r1t0:haus0) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Weltmeisterschaft“ spielbar",
    "ok": true
   },
   {
@@ -533,13 +528,13 @@
    "ok": true
   },
   {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „bibliothek“ (r1t6:bibliothek) bedienbar",
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Weltmeisterschaft“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Die Welten-Liga“ spielbar",
+   "szenario": "Dienste 2",
+   "pruefung": "Rolle „bibliothek“ (r1t6:bibliothek) bedienbar",
    "ok": true
   },
   {
@@ -550,6 +545,21 @@
   {
    "szenario": "Geschichte 6",
    "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei regen läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 5b",
+   "pruefung": "Abschnitt „Die Welten-Liga“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei sonne läuft bis zum Ende",
    "ok": true
   },
   {
@@ -564,7 +574,17 @@
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei regen läuft bis zum Ende",
+   "pruefung": "wild 1er bei sandsturm läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei schnee läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei nebel läuft bis zum Ende",
    "ok": true
   },
   {
@@ -579,17 +599,12 @@
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei sonne läuft bis zum Ende",
+   "pruefung": "wild 1er bei gewitter läuft bis zum Ende",
    "ok": true
   },
   {
    "szenario": "Entwicklung",
    "pruefung": "Entwicklungsfrage erscheint (Nein)",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei sandsturm läuft bis zum Ende",
    "ok": true
   },
   {
@@ -604,57 +619,7 @@
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei schnee läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei nebel läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Team hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei gewitter läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Lumidex hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Tasche hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Karte hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
    "pruefung": "wild 2er bei regen läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Missionen hat Inhalt und reagiert (60 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Trainerkarte hat Inhalt und reagiert (1 Bedienungen)",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Sammlungen hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
@@ -664,17 +629,37 @@
   },
   {
    "szenario": "Menüs",
-   "pruefung": "Menüpunkt Erfolge hat Inhalt und reagiert (60 Bedienungen)",
+   "pruefung": "Menüpunkt Team hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Lumidex hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "trainer 2er läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Tasche hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "arena 1er läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Karte hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
    "szenario": "Dienste 2",
    "pruefung": "Rolle „kampfarena“ (r1t8:kampfarena) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Einstellungen hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
@@ -684,27 +669,42 @@
   },
   {
    "szenario": "Menüs",
-   "pruefung": "Menüpunkt Speichern hat Inhalt und reagiert (60 Bedienungen)",
+   "pruefung": "Menüpunkt Missionen hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "liga 1er läuft bis zum Ende",
    "ok": true
   },
   {
    "szenario": "Menüs",
-   "pruefung": "Menüpunkt Hilfe hat Inhalt und reagiert (60 Bedienungen)",
+   "pruefung": "Menüpunkt Trainerkarte hat Inhalt und reagiert (60 Bedienungen)",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Sammlungen hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "trainer 2er läuft bis zum Ende",
+   "pruefung": "turnier 2er läuft bis zum Ende",
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "arena 1er läuft bis zum Ende",
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Erfolge hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
    "szenario": "Speichern",
    "pruefung": "Fortsetzen nach Neuladen stellt den Stand her",
+   "ok": true
+  },
+  {
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Einstellungen hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
@@ -719,112 +719,22 @@
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "liga 1er läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Joystick sichtbar",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Joystick bewegt die Figur",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Lumidex passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Tasche passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Karte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Trainerkarte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "turnier 2er läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Einstellungen passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Team passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Joystick sichtbar",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Joystick bewegt die Figur",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
    "pruefung": "boss 1er läuft bis zum Ende",
    "ok": true
   },
   {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Attacken liegen im Bild",
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Speichern hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
-   "szenario": "Touch Querformat",
-   "pruefung": "Lumidex passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Tasche passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Karte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Trainerkarte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Einstellungen passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Team passt in die Breite",
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Hilfe hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
    "szenario": "Kämpfe",
    "pruefung": "Fang über die Tasche landet im Team",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Attacken liegen im Bild",
    "ok": true
   },
   {
@@ -834,12 +744,47 @@
   },
   {
    "szenario": "Touch Hochformat",
-   "pruefung": "Kampf per Tippen spielbar",
+   "pruefung": "Joystick sichtbar",
    "ok": true
   },
   {
    "szenario": "Touch Hochformat",
-   "pruefung": "keine Laufzeitfehler",
+   "pruefung": "Joystick bewegt die Figur",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Joystick sichtbar",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Lumidex passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Tasche passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Joystick bewegt die Figur",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Karte passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Trainerkarte passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Lumidex passt in die Breite",
    "ok": true
   },
   {
@@ -848,13 +793,48 @@
    "ok": true
   },
   {
-   "szenario": "Touch Querformat",
-   "pruefung": "Kampf per Tippen spielbar",
+   "szenario": "Touch Hochformat",
+   "pruefung": "Einstellungen passt in die Breite",
    "ok": true
   },
   {
    "szenario": "Touch Querformat",
-   "pruefung": "keine Laufzeitfehler",
+   "pruefung": "Tasche passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Team passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Karte passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Trainerkarte passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Einstellungen passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Team passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Attacken liegen im Bild",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Attacken liegen im Bild",
    "ok": true
   },
   {
@@ -895,6 +875,26 @@
   {
    "szenario": "Touch Tablet",
    "pruefung": "Team passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Kampf per Tippen spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Kampf per Tippen spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
   {

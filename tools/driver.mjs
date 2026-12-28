@@ -18,7 +18,7 @@ export async function open(o = {}) {
     const k = [...document.querySelectorAll('#kommando .kn button:not(:disabled)')]; if (k.length) { const f = pick(k); if (f) { f.click(); return 'kampf'; } const att = k.filter(b => b.classList.contains('att')); if (att.length) { const s = b => (/▲/.test(txt(b)) ? 3 : /▼/.test(txt(b)) ? 1 : /✕/.test(txt(b)) ? 0 : 2); att.sort((a, b) => s(b) - s(a)); att[0].click(); return 'attacke'; } k[0].click(); return 'kampf'; }
     return false;
   }, [prefer, p.assist]);
-  p.settle = async (prefer = [], max = 45000) => { const t = Date.now(); let idle = 0; while (Date.now() - t < max) { const r = await p.step(prefer); if (r) idle = 0; else { const busy = await p.evaluate(() => !!lumoria.app.busy || !!lumoria.app.battle); if (!busy && ++idle > 4) return true; } await p.waitForTimeout(18); } return false; };
+  p.settle = async (prefer = [], max = 45000) => { max *= +(process.env.GEDULD || 2); const t = Date.now(); let idle = 0; while (Date.now() - t < max) { const r = await p.step(prefer); if (r) idle = 0; else { const busy = await p.evaluate(() => !!lumoria.app.busy || !!lumoria.app.battle); if (!busy && ++idle > 4) return true; } await p.waitForTimeout(18); } return false; };
   p.S = f => p.evaluate(f);
   p.newGame = async (name = 'Mika') => { await p.click('#titel nav button:has-text("Neues Spiel")'); await p.fill('#spielername', name); await p.click('text=Abenteuer beginnen'); await p.waitForFunction(() => window.lumoria.app.playing); await p.waitForTimeout(300); };
   p.fast = () => p.evaluate(async () => { const s = window.lumoria.settings; s.battleAnim = false; s.gfx3d = 0; s.textSpeed = 3; s.reduceMotion = true; });
