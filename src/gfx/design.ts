@@ -3,7 +3,7 @@ import { speciesOf, typesOf, formOf } from '../data/species';
 import { ARCHE, Plan } from '../data/archetypes';
 import { T } from '../data/types';
 import { Rng, hash } from '../core/rng';
-import { EIGEN, Eigen } from './einzel';
+import { entwurf, mitElement, Eigen } from './einzel';
 import { hex, toHsl, fromHsl, RGB } from './pixel';
 /** Je Typ drei Farbklänge: Haupt, Bauch, Akzent */
 export const PAL: Record<T, [string, string, string][]> = {
@@ -38,7 +38,7 @@ export function design(id: number, o: DesignOpt = {}): Design {
   if (kind === 'titan') { prop.body *= 1.12; prop.leg *= 1.12; prop.head *= 0.9; prop.tail *= 1.1; prop.slim *= 1.08; }
   const st = leg ? 3 : s.maxStage === 1 ? 2 : s.maxStage === 2 && s.stage === 2 ? 3 : s.stage; for (let i = ex.length - 1; i > 0; i--) { const j = Math.floor(xr.next() * (i + 1)); [ex[i], ex[j]] = [ex[j], ex[i]]; }
   const mood = r.int(0, 3), pat = r.int(0, 6);
-  const ei: Eigen | undefined = EIGEN[s.name]; if (ei) { if (ei.L) for (const [k, v] of Object.entries(ei.L)) { if (v || k === 'ear' || k === 'tail') L[k] = v; else delete L[k]; } if (ei.P) for (const k of Object.keys(prop) as (keyof Prop)[]) prop[k] = (ei.P[k] ?? 1) * (kind === 'titan' ? (k === 'head' ? 0.92 : 1.1) : 1); ex.length = 0; if (ei.f && !['titan', 'kristall', 'geheim', 'zeit', 'regional', 'alternativ'].includes(kind) && types[0] === s.types[0]) { [m, b, a] = ei.f; hueE = o.shiny ? hue : 0; } }
+  let ei: Eigen | undefined = entwurf(s, ar.plan, speciesOf); if (ei && ['regional', 'alternativ', 'zeit'].includes(kind)) ei = mitElement(ei, types[types.length - 1]); if (ei) { if (ei.L) for (const [k, v] of Object.entries(ei.L)) { if (v || k === 'ear' || k === 'tail') L[k] = v; else delete L[k]; } if (ei.P) for (const k of Object.keys(prop) as (keyof Prop)[]) prop[k] = (ei.P[k] ?? 1) * (kind === 'titan' ? (k === 'head' ? 0.92 : 1.1) : 1); /* Regionalformen behalten ihre eigenen Zusätze */ if (!['regional', 'alternativ', 'zeit'].includes(kind)) ex.length = 0; if (ei.f && !['titan', 'kristall', 'geheim', 'zeit', 'regional', 'alternativ'].includes(kind) && types[0] === s.types[0]) { [m, b, a] = ei.f; hueE = o.shiny ? hue : 0; } }
   return { id, eigen: ei, arche: s.arche, plan: ar.plan, L, st, stage: s.stage, types, leg, kind, shiny: !!o.shiny, base: { M: m, B: b, A: a, X: hueE !== hue || (ei?.f && m === ei.f[0]) ? ei!.f![3] ?? x : x }, hue: { M: hueE, B: hueE * 0.5, A: hueE, X: hueE * 0.6 }, prop, extras: ex.slice(0, st), shape: xr.int(0, 2), pat: ei?.pat ?? pat, patF: 0.55 + r.next() * 0.35, patG: r.next() * 6, mood: ei?.mood ?? mood, r, seed: s.seed, surface: kind === 'kristall' ? 'kristall' : SURF[s.arche] ?? 'fell', height: s.height, weight: s.weight };
 }
 /** Fertige Farbe eines Farbplatzes einschließlich Farbverschiebung (Schillern, Formen, Einzelton) */

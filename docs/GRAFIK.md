@@ -43,6 +43,7 @@ Ohne WebGL oder bei verlorenem Grafikkontext läuft der Kampf in 2D weiter.
 ## Einzelentwürfe
 - `src/gfx/einzel.ts` beschreibt 45 Starter und 30 Legenden einzeln: Proportionen, Farben, Augen, Körperbau, Merkmale und eine eigene Geste.
 - `src/gfx/merkmale.ts` beschreibt jedes Merkmal einmal räumlich. Ein 2D-Stift (`creature-sprite.ts`) und ein 3D-Stift (`models.ts`) setzen es um, deshalb passen Weltbild und Kampfmodell zusammen.
+- `src/gfx/familien.ts` enthält je einen Entwurf für die 405 übrigen Familien. Die Merkmale wachsen mit der Stufe, Abzweigungen und Regionalformen tragen zusätzlich ein Merkmal ihres Elements. Ihre Gesten ergeben sich aus Element und Körperbau.
 - Die Körper entstehen weiterhin rechnerisch aus Bauplänen; sie sind nicht von Hand modelliert.
 - Alle Lumis mit Unterkiefer haben eine echte Maulspalte mit Rachen (`mesh.ts`, `maul`).
 

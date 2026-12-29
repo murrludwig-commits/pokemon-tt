@@ -1,3 +1,4 @@
+import { design } from '../src/gfx/design';
 import { describe, it, expect } from 'vitest';
 import { SPECIES } from '../src/data/species';
 import { ARCHES } from '../src/data/archetypes';
@@ -50,4 +51,10 @@ describe('Einzelentwürfe', () => {
   const N = [...STARTERS.flatMap(s => s.names), ...LEGENDS.map(l => l.name)];
   it('jeder Starter und jede Legende hat einen eigenen Entwurf mit eigenen Merkmalen und eigener Geste', () => { expect(N.length).toBe(75); expect(Object.keys(EIGEN).sort()).toEqual([...N].sort()); const m = new Set(N.map(n => JSON.stringify(EIGEN[n].t))), g = new Set(LEGENDS.map(l => JSON.stringify(EIGEN[l.name].g))); expect(m.size).toBe(75); expect(g.size).toBe(30); for (const n of N) expect(EIGEN[n].g.t.length, n).toBeGreaterThan(0); });
   it('jede Geste bewegt Knochen, die das Modell wirklich hat', () => { for (const n of N) { const s = SPECIES.find(q => q.name === n)!, b = new Set(buildModel(s.id, {}, 14).mesh.bones.map(x => x.name)), g = EIGEN[n].g, da = g.t.filter(([k]) => (k.endsWith('*') ? b.has(k.slice(0, -1) + 'L') : b.has(k))); expect(da.length + +!!g.y + +!!g.dreh + +!!g.flug, n + ' ' + g.t.map(x => x[0]).join()).toBeGreaterThan(1); expect(da.length, n).toBeGreaterThan(0); } });
+});
+import { FAMILIEN } from '../src/gfx/familien';
+describe('Familienentwürfe', () => {
+  const N = Object.keys(EIGEN), rest = SPECIES.filter(s => !N.includes(s.name));
+  it('jede der übrigen 405 Familien hat einen eigenen, einmaligen Entwurf', () => { const w = new Set(rest.filter(s => !s.from).map(s => s.name)); expect(Object.keys(FAMILIEN).sort()).toEqual([...w].sort()); expect(new Set(Object.values(FAMILIEN)).size).toBe(405); });
+  it('jede Art trägt Merkmale und eine Geste, Endstufen mindestens zwei Merkmale', () => { for (const s of rest) { const e = design(s.id, {}).eigen!; expect(e.t.length, s.name).toBeGreaterThan(s.evos.length ? 0 : 1); expect(e.g.t.length, s.name).toBeGreaterThan(1); } });
 });

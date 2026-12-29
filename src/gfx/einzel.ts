@@ -3,6 +3,7 @@
  * 2D-Sprite und 3D-Modell lesen dieselben Angaben. Merkmale stehen als „art:farbe:größe:anzahl:farbe2“.
  */
 import type { Prop } from './design';
+import { FAMILIEN } from './familien';
 export interface Geste { /** Dauer s */ d: number; /** Maul */ m?: number; /** Hüpfer: Höhe, Anzahl */ y?: [number, number]; /** Drehungen */ dreh?: number; hock?: number; auf?: number; flug?: number; /** Knochen (* = beide Seiten gespiegelt), Drehung x y z, Schwingungen (0 = einmal hin und zurück) */ t: [string, number, number, number, number][] }
 export interface Teil { k: string; c: string; s: number; n: number; c2: string }
 export interface Eigen { f?: [string, string, string, string?]; L?: Record<string, number>; P?: Partial<Prop>; pat?: number; mood?: number; /** Auge: Farbe, Größe, Schlitzpupille */ aug?: [string, number, number?]; /** Brust, Hüfte, Höhe, Länge, Kopf */ w?: [number, number, number, number, number]; t: Teil[]; g: Geste }
@@ -107,3 +108,27 @@ lg('Primaro', e('regenbogen:W:1.4:7 ring:W:1.3 mal:X:1.2 quaste:W:1.4 kragen:W:1
 export const EIGEN: Readonly<Record<string, Eigen>> = E;
 /** Feste Materialfarben neben den Farbplätzen M, B, A und X der Kreatur */
 export const FEST: Record<string, string> = { W: '#f8f4ea', D: '#342c3e', G: '#eebc42', S: '#a4b0c0', K: '#5c9a40', N: '#94683e', I: '#b4ecfc', P: '#a070e0', L: '#2c5cb0', R: '#e04c50' };
+/* ---------- Übrige Familien: Entwurf je Familie, Gesten aus Element und Körperbau ---------- */
+type Tr = Geste['t'];
+/** Temperament des Elements */
+const TG: Record<string, Partial<Geste> & { t: Tr }> = {
+  neutral: { y: [2, 2], t: [['head', 0, 0.2, 0.15, 1]] }, flora: { hock: 0.2, t: [['body', 0, 0, 0.1, 1], ['head', -0.2, 0, 0.1, 1]] }, glut: { m: 0.8, t: [['head', -0.3, 0, 0, 4], ['body', 0, 0, 0.04, 8]] }, flut: { t: [['body', 0, 0.15, 0.1, 2], ['head', 0.15, 0, 0.1, 2]] }, blitz: { hock: 0.4, t: [['body', 0, 0.05, 0.05, 10], ['head', 0, 0.1, 0, 9]] }, frost: { m: 0.5, t: [['head', -0.35, 0, 0, 0], ['body', 0, 0, 0.04, 9]] },
+  kraft: { hock: 0.5, y: [2, 1], t: [['head', 0.25, 0, 0, 2], ['body', 0.1, 0, 0, 2]] }, gift: { m: 0.6, t: [['head', 0.1, 0.35, 0.2, 2], ['body', 0, 0.1, 0, 2]] }, erde: { hock: 0.6, t: [['head', 0.3, 0, 0, 3], ['body', 0, 0, 0.05, 4]] }, wind: { y: [5, 1], flug: 0.8, t: [['head', -0.2, 0, 0.15, 1]] }, psyche: { y: [3, 1], t: [['head', -0.15, 0, 0.3, 1]] }, chitin: { t: [['head', 0, 0.15, 0, 7], ['body', 0.08, 0, 0, 5]] },
+  fels: { hock: 0.7, t: [['head', 0.35, 0, 0, 1], ['body', 0, 0, 0.03, 5]] }, spuk: { dreh: 1, y: [3, 1], t: [['head', 0, 0, 0.35, 1]] }, drache: { m: 1, auf: 0.5, flug: 1, t: [['head', -0.35, 0.1, 0, 2]] }, schatten: { hock: 0.5, m: 0.4, t: [['head', 0.25, 0.45, 0, 1]] }, metall: { t: [['head', 0, 0.8, 0, 1], ['body', 0, 0.2, 0, 1]] }, licht: { y: [4, 1], dreh: 1, t: [['head', -0.35, 0, 0, 0]] },
+};
+/** Womit der Körperbau spricht */
+const PG: Record<string, Tr> = {
+  quad: [['legFL', -0.6, 0, 0, 1], ['kneeFL', 0.6, 0, 0, 0], ['tail0', 0, 0.4, 0, 3], ['ear*', 0, 0, 0.2, 3]], biped: [['arm*', -1.2, 0, 0.4, 0], ['elbow*', -0.6, 0, 0, 2]], bird: [['neck', -0.25, 0, 0, 0], ['tail0', -0.3, 0, 0, 2]], fish: [['tail0', 0, 0.5, 0, 3], ['tail1', 0, 0.4, 0, 3], ['fin*', 0, 0.4, 0.3, 2]], serpent: [['spine0', 0, 0.15, 0, 1], ['spine1', 0, 0.2, 0, 1], ['spine2', 0, 0.2, 0, 1], ['tail3', 0, 0, 0.3, 4]], insect: [['ear*', 0.4, 0, 0.3, 4], ['mand*', 0, 0.4, 0, 3], ['chest', -0.2, 0, 0, 0]],
+  moth: [['wing*', 0, 0, 0.5, 4], ['ear*', 0.3, 0, 0, 3]], blob: [['ear*', 0, 0, 0.4, 3], ['t0_0', 0.4, 0, 0, 2], ['t4_0', -0.4, 0, 0, 2]], plant: [['chest', 0, 0, 0.15, 2], ['arm*', -0.4, 0, 0.6, 1]], spirit: [['arm*', -0.6, 0, 0.6, 1], ['elbow*', -0.6, 0, 0, 2], ['tail0', 0.3, 0.3, 0, 2]], shell: [['neck', -0.35, 0.2, 0, 1], ['arm*', -0.6, 0, 0.2, 2], ['claw*', 0, 0, -0.5, 4], ['legFL', -0.4, 0, 0, 1]], object: [['arm*', -0.8, 0, 0.4, 2], ['gear0', 0, 0, 3.14, 0], ['elbow*', -0.5, 0, 0, 2]],
+};
+/** Abzweigende Entwicklungen tragen zusätzlich ein Merkmal ihres neuen Elements */
+const ZWEIG: Record<string, string> = { neutral: 'schoesse:B:1', flora: 'blaetter:K:.9:7', glut: 'flammen:X:1:6', flut: 'segel:I:1:5', blitz: 'blitze:G:1:6', frost: 'kristalle:I:1:6', kraft: 'gurt:R:1.1', gift: 'risse:X:1:6', erde: 'steine:N:1:6', wind: 'schwingen:W:.9', psyche: 'ring:P:1', chitin: 'platten:D:1', fels: 'steine:S:1.1:6 hoerner:S:1.1', spuk: 'schleier:P:1', drache: 'hoerner:G:1.2', schatten: 'mond:P:.9', metall: 'platten:S:1.1', licht: 'strahlen:G:1:11' };
+const cache = new Map<number, Eigen | undefined>();
+/** Entwurf einer Art: Starter und Legenden einzeln, alle übrigen über ihre Familie und Stufe */
+export function entwurf(s: { id: number; name: string; from?: number | null; types: string[]; seed: number; evos: { to: number }[] }, plan: string, von: (id: number) => typeof s): Eigen | undefined {
+  if (E[s.name]) return E[s.name]; if (cache.has(s.id)) return cache.get(s.id); const kette = [s]; while (kette[0].from) kette.unshift(von(kette[0].from)); const f = FAMILIEN[kette[0].name]; let r: Eigen | undefined;
+  if (f) { const L = T(f), i = kette.length - 1, end = !s.evos.length, k = kette.length === 1 && end ? 1 : i === 0 ? 0.68 : end ? 1.08 : 0.86, n = end ? L.length : Math.min(L.length, i + 1); const vor = kette[i - 1], neu = vor ? s.types.find(t => !vor.types.includes(t)) : undefined, nebenast = !!vor && vor.evos.findIndex(e => e.to === s.id) > 0; const t = L.slice(0, n).map(x => ({ ...x, s: x.s * k, n: x.n ? Math.max(3, Math.round(x.n * (0.55 + k * 0.45))) : 0 })); if (vor && (nebenast || vor.evos.length === 1 && kette.length > 3)) t.push(...T(ZWEIG[neu ?? s.types[s.types.length - 1]])); const g = TG[s.types[0]], v = (q: number) => 0.8 + (((s.seed >>> q) & 15) / 15) * 0.45; r = { t, g: { d: 1.3 + ((s.seed >>> 3) % 8) * 0.12, m: g.m, y: g.y && [g.y[0] * v(2), g.y[1]], dreh: g.dreh, hock: g.hock, auf: plan === 'quad' ? g.auf : undefined, flug: g.flug, t: [...g.t, ...PG[plan]].map(([b, x, y, z, w], j) => [b, x * v(j), y * v(j + 5), z * v(j + 9), w]) } }; }
+  cache.set(s.id, r); return r;
+}
+/** Regional- und Alternativformen tragen zusätzlich ein Merkmal ihres Elements */
+export const mitElement = (x: Eigen, typ: string): Eigen => ({ ...x, t: [...x.t, ...T(ZWEIG[typ])] });

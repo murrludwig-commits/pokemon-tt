@@ -45,7 +45,7 @@
   {
    "pruefung": "18 Kampfplätze nacheinander: Speicher wird freigegeben",
    "ok": true,
-   "wert": "danach 27 Netze, 25 Texturen; Aufbau im Mittel 132 ms, höchstens 706 ms "
+   "wert": "danach 27 Netze, 25 Texturen; Aufbau im Mittel 133 ms, höchstens 636 ms "
   },
   {
    "pruefung": "… und lässt sich zu Ende spielen",
