@@ -23,5 +23,8 @@ for (const R of REGIONS) {
 }
 NULL_REGION.maps.forEach((n, i) => { AREAS['r6m' + i] = { id: 'r6m' + i, name: n, region: 6, biome: 'null', kind: 'null', edges: [], lv: 88 + i * 2, floor: i, floors: 5, wx: i * 1.5, wy: 2 + (i % 2), children: [], parent: i ? 'r6m' + (i - 1) : 'r5s', music: 'null' }; });
 AREAS.r6z = { id: 'r6z', name: 'Azur-Atoll · Kampfzone', region: 6, biome: 'kueste', kind: 'zone', edges: [], lv: 90, floor: 0, floors: 1, wx: 2, wy: 0, children: [], music: 'stadt' };
+/** Verklungene Stadt der Tonsetzer: neues Gebiet nach der Hauptgeschichte */
+export const STADT = ['Verklungene Stadt · Tor', 'Verklungene Stadt · Chorhallen', 'Verklungene Stadt · Resonator'];
+STADT.forEach((n, i) => { const id = i ? `r6vb${i}` : 'r6v'; AREAS[id] = { id, name: n, region: 6, biome: 'null', kind: 'ruine', edges: [], lv: 92 + i * 2, floor: i, floors: 3, special: { key: 'v', name: 'Verklungene Stadt', kind: 'ruine', route: 0, floors: 3, biome: 'null' }, wx: 3 + i * 1.2, wy: -0.4, children: [], parent: i ? (i > 1 ? 'r6vb1' : 'r6v') : 'r6z', music: 'geheim' }; });
 export const areaOf = (map: string): Area => AREAS[map.split(':')[0]];
 export const AREA_LIST = Object.values(AREAS);

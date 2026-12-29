@@ -31,6 +31,9 @@ for (let reg = 1; reg <= 5; reg++) {
 { // Nullraum: seltene Arten aller Regionen
   const r = rngOf('nullraum'), rare = FAMILIES.filter(f => { const s = speciesOf(f[0]); return s.rarity >= 2 && s.rarity < 4 && !s.tags.includes('fossil'); }); for (let i = 0; i < 5; i++) for (const f of r.shuffle([...rare]).slice(0, 14)) TABLES['r6m' + i].push({ sp: f[0], w: 10, m: 'gras' });
 }
+{ // Verklungene Stadt: Klang-, Licht- und Geisterwesen aller Regionen
+  const r = rngOf('klangstadt'), L = FAMILIES.filter(f => { const s = speciesOf(f[0]); return s.rarity >= 1 && s.rarity < 4 && !s.tags.length && s.types.some(t => ['licht', 'spuk', 'psyche', 'metall', 'neutral'].includes(t)); }); for (const id of ['r6v', 'r6vb1', 'r6vb2']) for (const f of r.shuffle([...L]).slice(0, 12)) TABLES[id].push({ sp: f[0], w: RW[speciesOf(f[0]).rarity] + 6, m: 'gras' });
+}
 for (const [area, t] of Object.entries(TABLES)) for (const s of t) (PLACES[s.sp] ??= []).push({ area, m: s.m, time: s.time, weather: s.weather });
 /** Wilde Wesen erscheinen auf hohem Level bereits entwickelt. */
 export function matured(sp: number, lv: number, r: Rng): number {

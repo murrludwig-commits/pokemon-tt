@@ -7,15 +7,17 @@ import type { Hall } from '../battle3d/arena';
 import { BattleScene, learnMove, eggSprite } from './battle-scene';
 import { Battle, Cfg } from '../battle/engine';
 import { Trainer, champTrainer, eliteTrainer } from '../data/trainers';
-import { S, stat, isNight, settings } from '../systems/state';
-import { afterBattle, addMon, addItem, battleCfg, trainerCfg, foeTrainer, healAll, stage, advanceStory, fillName, weather, champion, checkAch, earn, legendMon } from '../systems/game';
+import { S, stat, isNight, settings, dayOf } from '../systems/state';
+import { afterBattle, addMon, addItem, battleCfg, trainerCfg, foeTrainer, healAll, stage, advanceStory, fillName, weather, champion, checkAch, earn, legendMon, echoMon, geheimTrainer } from '../systems/game';
 import { findEvolution, evolve, condText } from '../systems/evolution';
 import { Mon, makeMon, monName, monTypes, abilityOf, natureText, NATURES } from '../systems/creature';
-import { speciesOf, Evo } from '../data/species';
+import { speciesOf, SPECIES, Evo } from '../data/species';
 import { ABILITIES } from '../data/abilities';
 import { ITEMS } from '../data/items';
 import { CAST, Line, Stage } from '../data/story';
 import { STARTERS } from '../data/legends';
+import { Kapitel, ORGA } from '../data/orden';
+import { ECHO, Geheim } from '../data/geheim';
 import { REGIONS } from '../data/regions';
 import { areaOf } from '../world/world';
 import { getMap } from '../world/mapgen';
@@ -25,14 +27,14 @@ import { white } from './battle-scene';
 import { audio } from '../audio/audio';
 import { bus, fmt } from '../core/util';
 import { say, ask, askText, fade, wait, h, ui, openWin, copyCanvas, typ, registerLayer, toast, yes } from '../ui/dom';
-export interface FightOpt { trainer?: Trainer; loseOk?: boolean; keepMusic?: boolean; color?: string; noMoney?: boolean; stay?: boolean }
+export interface FightOpt { echo?: string; trainer?: Trainer; loseOk?: boolean; keepMusic?: boolean; color?: string; noMoney?: boolean; stay?: boolean }
 /** Kompletter Kampf: Übergang, Szene, Abrechnung, Fang, Entwicklung, Niederlage. */
 export async function fight(cfg: Cfg, o: FightOpt = {}): Promise<Battle> {
   const m = getMap(S.map), lv = new Map(S.party.map(p => [p.uid, p.lv])), biome = m.indoor ? 'stadt' : S.surf && m.biome !== 'wasser' ? 'kueste' : m.biome;
   const col = o.color ?? (m.style === 'gym' ? { neutral: '#8a7a5a' }[REGIONS[m.area.region - 1]?.gyms[(m.area.town ?? 1) - 1]?.type as 'neutral'] ?? '#5a6a9a' : '#6a5a9a');
   const st = m.style, gymT = st === 'gym' ? REGIONS[m.area.region - 1]?.gyms[(m.area.town ?? 1) - 1]?.type : undefined, hall: Hall = cfg.kind === 'liga' ? 'liga' : cfg.kind === 'arena' || st === 'gym' ? 'arena' : cfg.kind === 'turnier' ? 'stadion' : st === 'versteck' ? 'versteck' : m.indoor ? 'haus' : '';
   audio.sfx('ausruf'); const tr = new Transition(cfg.kind === 'boss' ? 'boss' : hall === 'arena' || hall === 'liga' ? 'arena' : o.trainer ? 'trainer' : 'wild', cfg.kind === 'boss' ? '#3a0c30' : '#241b3a'); await tr.cover();
-  const sc = new BattleScene(cfg, { biome, indoor: m.indoor || m.style === 'versteck', trainer: o.trainer, color: col, region: m.area.region, hall, type: gymT ?? (o.trainer && cfg.kind === 'arena' ? speciesOf(cfg.foe.party[0].sp).types[0] : undefined), seed: S.map }); app.battle = sc; sc.resize(app.W, app.H); await sc.prepare(); void tr.reveal();
+  const sc = new BattleScene(cfg, { biome, indoor: m.indoor || m.style === 'versteck', trainer: o.trainer, color: col, region: m.area.region, hall, echo: o.echo, type: gymT ?? (o.trainer && (cfg.kind === 'arena' || cfg.kind === 'liga') ? speciesOf(cfg.foe.party[cfg.foe.party.length - 1].sp).types[0] : undefined), seed: cfg.kind === 'liga' && o.trainer ? o.trainer.id : S.map }); app.battle = sc; sc.resize(app.W, app.H); await sc.prepare(); void tr.reveal();
   const b = await sc.run(); const money = S.money, res = afterBattle(b, o.trainer);
   if (o.loseOk && res.lost) { S.money = money; res.lines = []; }
   if (o.trainer && b.over === 'win') { S.beaten[o.trainer.id] = Math.max(1, Math.round(S.clock)); bus.emit('trainerBeaten', { id: o.trainer.id, cls: o.trainer.cls, map: S.map }); }
@@ -87,6 +89,10 @@ async function starter() {
   S.flags.starter = i; const m = makeMon(i * 3 + 1, 5, { ivMin: 12, map: 'r1t0', shinyMul: 4 }); m.fr = 120; m.fav = true; addMon(m); const sp = speciesOf(m.sp); audio.sfx('fang'); audio.cry(m.sp, sp.seed, 1); await say(`Du und ${sp.name} seid jetzt ein Team!`, '', creatureSprite(m.sp, { shiny: m.shiny })); if (await yes(`Möchtest du ${sp.name} einen Spitznamen geben?`, 'Ja', 'Nein')) { const n = await askText('Spitzname', sp.name); if (n && n !== sp.name) m.nick = n; } app.world?.resetFollower();
 }
 const typName = (k: number) => ['Flora', 'Glut', 'Flut'][k];
+/* ===== Kapitel, Titanen, geheime Champions ===== */
+export async function playKapitel(k: Kapitel) { if (!(await lines(k.script ?? [], k.id))) return; S.flags['kap:' + k.id] = 1; stat('kapitel'); if (k.money) { earn(k.money); await say(`Du erhältst ${fmt(k.money)} Taler!`); } const o = ORGA[k.org]; toast(`Kapitel abgeschlossen: ${k.title}`, '★'); if (k.nr === 4 && k.org !== 'stille') await say([`Die Geschichte von „${o.name}“ ist erzählt.`, 'Du findest sie jederzeit in der Chronik.']); app.world?.placeStory(); checkAch(); app.autosave('Kapitel'); await progress(); }
+export async function echoFight(id: string) { const e = ECHO[id], sp = SPECIES.find(s => s.name === e.name)!; audio.play('legende'); await say([e.text, `Ein ${e.name}, das seine Titanform nie wieder verloren hat. Es lässt sich nicht fangen, nur besänftigen.`], `Titan ${e.name}`, creatureSprite(sp.id, { form: 'titan' })); if (!(await yes(`Dich dem Titanen stellen? (Level ${e.lv})`, 'Ich bin bereit', 'Lieber nicht'))) { app.world?.refreshMusic(); return; } app.autosave('vor Titan'); const b = await fight(battleCfg('boss', { party: [echoMon(e.name, e.lv)], name: `Titan ${e.name}`, ai: 4 }, { rules: { noCatch: true } }), { echo: id }); if (b.over !== 'win') return; S.flags['echo:' + id] = 1; stat('titanen'); app.world?.hideLegend('echo:' + id); await say([`Der Titan ${e.name} atmet tief aus. Mit jedem Atemzug wird er kleiner, bis er nur noch ein Lumi ist, das dich freundlich anblinzelt.`, 'Dann trottet es davon. Es hat etwas zurückgelassen.']); for (const [i, n] of e.preis) await getItem(i, n); checkAch(); }
+export async function geheimFight(g: Geheim) { const P = portrait(g.look), erst = !S.flags['geheim:' + g.id]; await say(erst ? g.intro : [g.intro[g.intro.length - 1]], g.name, P); if (!(await yes(`${g.titel} fordert dich heraus. Regel: „${g.rule.name}“. Annehmen?`, 'Annehmen', 'Noch nicht'))) return; app.autosave('geheimer Kampf'); healAll(); const t = geheimTrainer(g), b = await fight(trainerCfg(t, 'liga'), { trainer: t, stay: true }); healAll(); S.flags['geheimTag:' + g.id] = dayOf(); if (b.over !== 'win') { await say(g.lose, g.name, P); app.world?.placeStory(); return; } if (erst) { S.flags['geheim:' + g.id] = 1; stat('geheime'); audio.sfx('orden'); await say(g.win, g.name, P); for (const [i, n] of g.preis) await getItem(i, n); toast(`Geheimer Champion bezwungen: ${g.name}`, '♛'); } else await getItem('kometensplitter'); app.world?.placeStory(); checkAch(); app.autosave('geheimer Sieg'); }
 /* ===== Liga ===== */
 export async function league(r: number) {
   const R = REGIONS[r - 1], again = S.flags['ruhm' + r] ?? 0, bonus = Math.min(30, again * 6); if (!(await yes(`Vier Kämpfe gegen die Top Vier, dann wartet ${R.champ.name}. Zwischen den Kämpfen kannst du dein Team versorgen, aber nicht umkehren. ${again ? `(Stärke +${bonus})` : ''} Bist du bereit?`, 'Ich bin bereit!', 'Noch nicht'))) return;

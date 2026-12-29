@@ -38,3 +38,22 @@ describe('Legendäre Bosse', () => {
   it('alle Bosskämpfe laufen durch beide Phasen und enden', () => { for (const l of LEGENDS) { const sp = byName[l.name], boss = makeMon(sp.id, 60, { form: 'boss', boss: true, shiny: false, rng: new Rng(3) }); const team = buildParty(new Rng(sp.id), 6, 78, null, 5, 3), b = mk(team, [boss], { kind: 'boss' }); expect(play(b), l.name).toBeTruthy(); if (b.over === 'win') expect(b.units(1).length + b.sides[1].active.length).toBeGreaterThan(0); } });
 });
 it('Titanenschläge gibt es für alle Typen', () => { expect(Object.keys(TITAN).sort()).toEqual([...TYPES].sort()); expect(new Set(Object.values(TITAN).map(x => x.name)).size).toBe(TYPES.length); void ({} as T); void statsOf; });
+
+import { ECHOS, GEHEIME } from '../src/data/geheim';
+import { KAPITEL, ORGAS, FOLGEN } from '../src/data/orden';
+import { CUPS, naechste, gegner } from '../src/data/cups';
+import { FIGUR } from '../src/data/figuren';
+import { REGIONS } from '../src/data/regions';
+import { getMap } from '../src/world/mapgen';
+import { AREAS } from '../src/world/world';
+import { ITEMS } from '../src/data/items';
+import { leitmotiv } from '../src/audio/leitmotiv';
+import { gymTrainer, eliteTrainer, champTrainer } from '../src/data/trainers';
+describe('Abenteuerinhalte', () => {
+  it('Titanen haben eigene Orte ohne dauerhafte Legende', () => { for (const e of ECHOS) { expect(AREAS[e.map], e.name).toBeDefined(); expect(byName[e.name].evos.length).toBe(0); const l = LEGENDS.filter(x => x.at === e.map); expect(l.every(x => ['storm', 'night'].includes(x.req)), `${e.name} auf ${e.map}`).toBe(true); for (const [i] of e.preis) expect(ITEMS[i], i).toBeDefined(); } });
+  it('Kapitel: Orte, Gegenstände und Reihenfolge stimmen', () => { for (const o of ORGAS) { const L = KAPITEL.filter(k => k.org === o.id); expect(L.map(k => k.nr)).toEqual([1, 2, 3, 4]); expect(AREAS[o.sitz]).toBeDefined(); } for (const k of KAPITEL) { expect(() => getMap(k.map), k.id).not.toThrow(); const gifts = JSON.stringify(k.script).match(/"give":\["([a-z_0-9]+)"/g) ?? []; for (const g of gifts) expect(ITEMS[g.slice(9, -1)], `${k.id} ${g}`).toBeDefined(); } const sets = JSON.stringify(KAPITEL); for (const f of FOLGEN) expect(sets).toContain(`"set":"${f.set}"`); });
+  it('Wettbewerbe und geheime Champions vergeben nur echte Preise', () => { for (const c of [...CUPS, ...GEHEIME]) for (const [i] of c.preis) expect(ITEMS[i], i).toBeDefined(); for (const g of GEHEIME) expect(() => getMap(g.map)).not.toThrow(); });
+  it('Turnierbaum: Der Spieler trifft in drei Runden auf drei verschiedene Gegner', () => { let f = [0, 1, 2, 3, 4, 5, 6, 7]; const seen = new Set<number>(); for (let i = 0; i < 3; i++) { seen.add(gegner(f)); f = naechste(f, true, (a, b) => Math.max(a, b)); } expect(f).toEqual([0]); expect(seen.size).toBe(3); });
+  it('65 Figuren mit einzigartiger Regel, Kleidung und eigener Musik', () => { const N = REGIONS.flatMap(r => [...r.gyms, ...r.e4, r.champ]); expect(new Set(N.map(n => { const { name, ...r } = FIGUR[n.name].rule; return JSON.stringify(r) + (name ? '' : ''); })).size).toBe(65); const M = N.map(n => { const t = leitmotiv(`motiv|leiter|${n.name}|${n.type}`); return [t.bpm, t.root, t.prog.join(), t.lead, t.seed].join('|'); }); expect(new Set(M).size).toBe(65); const L = N.map((n, i) => JSON.stringify((i % 13 < 8 ? gymTrainer(Math.floor(i / 13) + 1, (i % 13) + 1) : i % 13 < 12 ? eliteTrainer(Math.floor(i / 13) + 1, (i % 13) - 8) : champTrainer(Math.floor(i / 13) + 1)).look)); expect(new Set(L).size).toBe(65); });
+  it('Stärke steigt: Arena < Top Vier < Champion, Rückkämpfe sind stärker', () => { for (const r of REGIONS) { const m = (t: { party: Mon[] }) => Math.max(...t.party.map(x => x.lv)); expect(m(eliteTrainer(r.id, 0))).toBeGreaterThanOrEqual(m(gymTrainer(r.id, 8))); expect(m(champTrainer(r.id))).toBeGreaterThanOrEqual(m(eliteTrainer(r.id, 3))); expect(m(gymTrainer(r.id, 3, 10))).toBeGreaterThan(m(gymTrainer(r.id, 3))); } });
+});

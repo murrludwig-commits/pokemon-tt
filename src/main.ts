@@ -4,6 +4,9 @@ import { World } from './scenes/overworld';
 import { CREDITS, fight } from './scenes/flow';
 import { allMapIds, getMap } from './world/mapgen';
 import { makeMon, healMon, maxHp, expFor, Mon } from './systems/creature';
+import { KAPITEL } from './data/orden';
+import { ECHOS, GEHEIME } from './data/geheim';
+import { CUPS } from './data/cups';
 import { STORY } from './data/story';
 import { ITEMS } from './data/items';
 import { MOVE_LIST } from './data/moves';
@@ -32,7 +35,7 @@ function drawHud() { const vis = app.playing && !app.battle; if (!hud) { hud = h
 /* ---------- Spielmenü ---------- */
 const menuShown = () => !!document.querySelector('.menue');
 app.openMenu = () => { if (menuShown() || app.busy || app.battle || windowsOpen()) return; audio.sfx('ok'); let un = () => {}; const close = () => un(); const go = (t: string, f: () => unknown) => h('button', { click: async () => { await f(); if (!el.isConnected) return; (el.querySelector('button') as HTMLElement)?.focus(); } }, t);
-  const el = h('div', { cls: 'menue', role: 'menu', 'aria-label': 'Spielmenü' }, go('Team', () => teamMenu()), S.flags.starter !== undefined ? go('Lumidex', () => dexMenu()) : null, go('Tasche', () => bagMenu()), go('Karte', () => mapMenu()), go('Missionen', () => questMenu()), go('Trainerkarte', () => cardMenu()), go('Sammlungen', () => collectMenu()), go('Erfolge', () => achMenu()), go('Einstellungen', () => settingsMenu()), go('Hilfe', () => helpMenu()), go('Speichern', () => savesMenu(false)), h('button', { click: async () => { if (await yes('Speichern und zum Hauptmenü zurückkehren?', 'Zum Hauptmenü', 'Weiterspielen')) { await save(S); close(); app.toTitle(); } } }, 'Hauptmenü'), h('button', { cls: 'haupt', click: close }, 'Weiterspielen')); ui().append(el); un = registerLayer(el, close); (el.querySelector('button') as HTMLElement).focus(); };
+  const el = h('div', { cls: 'menue', role: 'menu', 'aria-label': 'Spielmenü' }, go('Team', () => teamMenu()), S.flags.starter !== undefined ? go('Lumidex', () => dexMenu()) : null, go('Tasche', () => bagMenu()), go('Karte', () => mapMenu()), go('Missionen', () => questMenu()), S.badges.length ? go('Chronik', async () => (await import('./ui/chronik')).chronik()) : null, go('Trainerkarte', () => cardMenu()), go('Sammlungen', () => collectMenu()), go('Erfolge', () => achMenu()), go('Einstellungen', () => settingsMenu()), go('Hilfe', () => helpMenu()), go('Speichern', () => savesMenu(false)), h('button', { click: async () => { if (await yes('Speichern und zum Hauptmenü zurückkehren?', 'Zum Hauptmenü', 'Weiterspielen')) { await save(S); close(); app.toTitle(); } } }, 'Hauptmenü'), h('button', { cls: 'haupt', click: close }, 'Weiterspielen')); ui().append(el); un = registerLayer(el, close); (el.querySelector('button') as HTMLElement).focus(); };
 app.openMap = () => { if (app.busy || app.battle || windowsOpen()) return; void mapMenu(); };
 /* ---------- Speichern ---------- */
 let lastSave = 0, saving = false;
@@ -62,4 +65,4 @@ setUiMode(() => !app.playing || !!app.battle || !!app.busy); loadSettings(); ini
 void title();
 requestAnimationFrame(frame);
 /** Prüfzugang für automatische Tests */
-(window as any).lumoria = { app, held, get settings() { return settings; }, get S(): State { return S; }, run, save: () => save(S), maps: allMapIds, getMap, battle: fight, make: makeMon, story: STORY, moves: MOVE_LIST, types: (id: number) => SPECIES[id - 1].types, battleCfg, addMon, items: Object.keys(ITEMS), fix: (m: Mon) => healMon(m), maxHp, expFor: (sp: number, lv: number) => expFor(SPECIES[sp - 1], lv) };
+(window as any).lumoria = { app, held, get settings() { return settings; }, get S(): State { return S; }, run, save: () => save(S), maps: allMapIds, getMap, battle: fight, make: makeMon, story: STORY, moves: MOVE_LIST, types: (id: number) => SPECIES[id - 1].types, name: (id: number) => SPECIES[id - 1].name, battleCfg, addMon, items: Object.keys(ITEMS), fix: (m: Mon) => healMon(m), maxHp, kapitel: KAPITEL, titanen: ECHOS, geheime: GEHEIME, cups: CUPS, cup: async (id: string) => (await import('./ui/cups')).cupRun(CUPS.find(c => c.id === id)!, (l, o) => say(l, 'Leitung', null, o)), expFor: (sp: number, lv: number) => expFor(SPECIES[sp - 1], lv) };
