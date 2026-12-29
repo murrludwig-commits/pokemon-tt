@@ -1,16 +1,16 @@
 {
- "gesamt": 6,
- "bestanden": 2,
+ "gesamt": 13,
+ "bestanden": 13,
  "pruefungen": [
   {
-   "pruefung": "Prüfung abgebrochen",
-   "ok": false,
-   "wert": "page.evaluate: TypeError: Failed to fetch dynamically imported module: http://localhost:5199/src/battle3d/stage.ts\n    at lab (/home/user/pokemon-tt/tools/grafik.mjs:9:181)\n    at async file:///home/user/pokemon-tt/tools/grafik.mjs:18:18\n    at async file:///home/user/pokemon-tt/tools/grafik.mjs:27:1"
+   "pruefung": "In der 2D-Welt gibt es keine 3D-Leinwand und kein 3D-Modul wurde geladen",
+   "ok": true,
+   "wert": "0 Anfragen"
   },
   {
-   "pruefung": "Prüfung abgebrochen",
-   "ok": false,
-   "wert": "page.evaluate: TypeError: Failed to fetch dynamically imported module: http://localhost:5199/src/battle3d/stage.ts\n    at lab (/home/user/pokemon-tt/tools/grafik.mjs:9:181)\n    at async file:///home/user/pokemon-tt/tools/grafik.mjs:15:18\n    at async file:///home/user/pokemon-tt/tools/grafik.mjs:27:1"
+   "pruefung": "Übergangsblende deckt den Wechsel in den Kampf",
+   "ok": true,
+   "wert": ""
   },
   {
    "pruefung": "Modelle Teil 2: alle Arten bewegen sich fehlerfrei",
@@ -23,14 +23,49 @@
    "wert": "522 Arten, 1850 Bewegungen, 0 ungültige Werte"
   },
   {
-   "pruefung": "Prüfung abgebrochen",
-   "ok": false,
-   "wert": "page.click: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('text=Abenteuer beginnen')\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"haupt\">Abenteuer beginnen</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not stable\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b"
+   "pruefung": "Im Kampf läuft die 3D-Bühne",
+   "ok": true,
+   "wert": "11 nachgeladene Module"
   },
   {
-   "pruefung": "Prüfung abgebrochen",
-   "ok": false,
-   "wert": "page.click: Timeout 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#kommando button:has-text(\"Kampf\")')\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"haupt\">Kampf</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22"
+   "pruefung": "Gerät ohne WebGL: Kampf läuft vollständig in 2D",
+   "ok": true,
+   "wert": ""
+  },
+  {
+   "pruefung": "Nach dem Kampf: 3D beendet, gleiche Stelle in der 2D-Welt",
+   "ok": true,
+   "wert": "r1t0:heim,5,5"
+  },
+  {
+   "pruefung": "18 Kampfplätze nacheinander: Speicher wird freigegeben",
+   "ok": true,
+   "wert": "danach 27 Netze, 25 Texturen; Aufbau im Mittel 105 ms, höchstens 494 ms "
+  },
+  {
+   "pruefung": "Grafikkontext verloren: Kampf geht in 2D weiter",
+   "ok": true,
+   "wert": ""
+  },
+  {
+   "pruefung": "… und lässt sich zu Ende spielen",
+   "ok": true,
+   "wert": ""
+  },
+  {
+   "pruefung": "Keine Laufzeitfehler im Spielablauf",
+   "ok": true,
+   "wert": ""
+  },
+  {
+   "pruefung": "Alle Attacken laufen vollständig ab",
+   "ok": true,
+   "wert": "289 Attacken, längste bis Einschlag 1600 ms  "
+  },
+  {
+   "pruefung": "Nach allen Attacken bleiben keine Wirkungen hängen",
+   "ok": true,
+   "wert": "0 Abläufe, 0 Netze"
   }
  ]
 }
