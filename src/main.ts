@@ -1,3 +1,4 @@
+import { leistung } from './core/leistung';
 import './ui/style.css';
 import { app, run } from './scenes/ctx';
 import { World } from './scenes/overworld';
@@ -52,8 +53,8 @@ function drawTitle(dt: number) { tt += dt; const { W, H } = app; cx.drawImage(hi
 /* ---------- Hauptschleife ---------- */
 let last = performance.now(), acc = 0, fr = 0, ft = 0;
 function frame(now: number) {
-  requestAnimationFrame(frame); const dt = Math.min(100, now - last); last = now; try {
-    if (app.battle) { app.battle.update(dt); app.battle.draw(cx); } else if (app.world && app.playing) { app.world.update(dt); if (app.world) { app.world.draw(cx, app.W, app.H); } } else drawTitle(dt);
+  requestAnimationFrame(frame); const roh = now - last, dt = Math.min(100, roh); last = now; try {
+    if (app.battle) { const t0 = performance.now(); app.battle.update(dt); app.battle.draw(cx); leistung.bild(roh, performance.now() - t0); } else if (app.world && app.playing) { app.world.update(dt); if (app.world) { app.world.draw(cx, app.W, app.H); } } else drawTitle(dt);
     if (app.playing && S) { acc += dt; S.playtime += dt / 1000; if (!app.battle && !windowsOpen()) S.clock += dt / 1000; if (acc > 1000) { acc = 0; refreshTimed(); if (!app.battle && !app.busy) { checkAch(); if (now - lastSave > 60000) app.autosave('Zeit'); } } } if (fr % 6 === 0) drawHud(); fr++; if (settings.fps) { ft += dt; if (!fps.isConnected) ui().append(fps); if (fr % 30 === 0) { fps.textContent = `${Math.round(30000 / ft)} B/s · ${app.W}×${app.H}`; ft = 0; } } else if (fps.isConnected) fps.remove();
   } catch (e) { if (errs++ < 5) logError('Bild', e); }
 }

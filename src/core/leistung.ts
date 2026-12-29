@@ -1,0 +1,17 @@
+/** Leistungsmessung im Kampf: merkt sich Bildrate, lange Bilder und was dabei gerade passierte. Bleibt auf dem Gerät. */
+export interface Bericht { zeit: number; was: string; bilder: number; bps: number; p95: number; max: number; rechnen: number; haenger: { wo: string; n: number; max: number; rechnen: number }[]; grafik: string; stufe: number; stil: string; schaerfe: number; schirm: string; stufenwechsel: number }
+interface Lauf { was: string; dt: number[]; js: number[]; h: Map<string, { n: number; max: number; js: number }>; info: Partial<Bericht>; w: number; t: number }
+const KEY = 'lumoria_leistung'; let L: Lauf | null = null, wo = 'Kampfbeginn';
+/** Ab dieser Bilddauer (ms) sieht man ein Stocken */
+export const HAENGER = 50;
+export const leistung = {
+  start(was: string, info: Partial<Bericht> = {}) { L = { was, dt: [], js: [], h: new Map(), info, w: 0, t: 0 }; wo = 'Kampfbeginn'; },
+  /** Was passiert gerade? Zum Beispiel „Attacke Flammenlanze“ */
+  phase(p: string) { wo = p; },
+  bild(dt: number, js: number) { if (!L || document.hidden) return; L.t += dt; if (dt > 1500) return; L.dt.push(dt); L.js.push(js); if (L.dt.length > 20000) { L.dt.shift(); L.js.shift(); } if (dt >= HAENGER) { const e = L.h.get(wo) ?? { n: 0, max: 0, js: 0 }; e.n++; if (dt > e.max) { e.max = dt; e.js = js; } L.h.set(wo, e); } },
+  wechsel() { if (L) L.w++; },
+  ende(info: Partial<Bericht> = {}): Bericht | null { const l = L; L = null; if (!l || l.dt.length < 30) return null; const s = [...l.dt].sort((a, b) => a - b), sum = s.reduce((a, b) => a + b, 0), b: Bericht = { zeit: Date.now(), was: l.was, bilder: s.length, bps: Math.round((s.length / sum) * 1000), p95: Math.round(s[Math.floor(s.length * 0.95)]), max: Math.round(s[s.length - 1]), rechnen: +(l.js.reduce((a, x) => a + x, 0) / l.js.length).toFixed(1), haenger: [...l.h].map(([w, e]) => ({ wo: w, n: e.n, max: Math.round(e.max), rechnen: Math.round(e.js) })).sort((a, c) => c.max - a.max).slice(0, 6), grafik: '', stufe: 0, stil: '', schaerfe: 1, schirm: `${innerWidth}×${innerHeight} ×${devicePixelRatio}`, stufenwechsel: l.w, ...l.info, ...info }; try { localStorage.setItem(KEY, JSON.stringify([b, ...berichte()].slice(0, 5))); } catch { /* ohne Speicher nur Anzeige */ } return b; },
+};
+export function berichte(): Bericht[] { try { const x = JSON.parse(localStorage.getItem(KEY) ?? '[]'); return Array.isArray(x) ? x : []; } catch { return []; } }
+export function urteil(b: Bericht): string { const h = b.haenger.reduce((a, x) => a + x.n, 0), top = b.haenger[0]; if (b.bps >= 50 && h <= 2) return 'Läuft flüssig.'; if (b.bps >= 28 && h > 2) return `Meist flüssig, aber ${h} Aussetzer. Am längsten bei: ${top.wo} (${top.max} ms).`; if (b.bps < 28) return b.rechnen > 12 ? 'Zu langsam: Die Berechnung bremst.' : 'Zu langsam: Die Grafik überfordert das Gerät.'; return top ? `Leichte Aussetzer bei: ${top.wo}.` : 'Ordentlich, aber nicht ganz flüssig.'; }
+export const alsText = (b: Bericht): string => [`Lumoria-Leistung · ${new Date(b.zeit).toLocaleString('de-DE')} · ${b.was}`, `${b.bps} Bilder/s, 95 % schneller als ${b.p95} ms, längstes Bild ${b.max} ms, Berechnung ${b.rechnen} ms`, `Stil ${b.stil}, Stufe ${b.stufe}, Schärfe ${Math.round(b.schaerfe * 100)} %, ${b.stufenwechsel} Wechsel, Bildschirm ${b.schirm}`, `Grafik: ${b.grafik}`, ...b.haenger.map(x => `Aussetzer ${x.wo}: ${x.n}×, bis ${x.max} ms (davon Berechnung ${x.rechnen} ms)`), urteil(b)].join('\n');

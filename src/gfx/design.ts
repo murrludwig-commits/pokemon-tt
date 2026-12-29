@@ -3,6 +3,7 @@ import { speciesOf, typesOf, formOf } from '../data/species';
 import { ARCHE, Plan } from '../data/archetypes';
 import { T } from '../data/types';
 import { Rng, hash } from '../core/rng';
+import { EIGEN, Eigen } from './einzel';
 import { hex, toHsl, fromHsl, RGB } from './pixel';
 /** Je Typ drei Farbklänge: Haupt, Bauch, Akzent */
 export const PAL: Record<T, [string, string, string][]> = {
@@ -13,7 +14,7 @@ export const EXTRAS = ['stirnmal', 'wangen', 'brauen', 'bart', 'kamm', 'schulter
 export type Extra = (typeof EXTRAS)[number];
 export interface Prop { head: number; body: number; leg: number; ear: number; tail: number; slim: number }
 export type Surface = 'fell' | 'schuppen' | 'feder' | 'stein' | 'metall' | 'chitin' | 'blatt' | 'schleim' | 'geist' | 'haut' | 'kristall';
-export interface Design {
+export interface Design { /** Einzelentwurf für Starter und Legenden */ eigen?: Eigen;
   id: number; arche: string; plan: Plan; L: Record<string, number>; st: number; stage: number; types: T[]; leg: boolean; kind: string; shiny: boolean;
   base: { M: string; B: string; A: string; X: string }; hue: { M: number; B: number; A: number; X: number };
   prop: Prop; extras: Extra[]; shape: number; pat: number; patF: number; patG: number; mood: number; r: Rng; seed: number; surface: Surface; height: number; weight: number;
@@ -25,7 +26,7 @@ const shade = (c: string, t: number) => '#' + [1, 3, 5].map(i => { const v = par
 const EAR: Record<number, number[]> = { 1: [1, 1, 2], 2: [2, 2, 1, 3], 3: [3, 3, 2], 4: [4, 4, 1] }, TAIL: Record<number, number[]> = { 1: [1, 1, 2, 4], 2: [2, 2, 3], 3: [3, 3, 2], 4: [4, 4, 1] };
 export function design(id: number, o: DesignOpt = {}): Design {
   const s = speciesOf(id), ar = ARCHE[s.arche], types = typesOf(id, o.form), f = formOf(id, o.form), r = new Rng(s.seed), leg = s.rarity >= 4, fr = new Rng(hash('bau' + s.fam)), kind = f?.kind ?? '';
-  let [m, b, a] = PAL[types[0]][Math.floor(r.next() * 3)]; const pure = kind === 'kristall' || kind === 'geheim', hue = pure ? (r.next() * 0) : (r.next() - 0.5) * 26 + (o.shiny ? 140 + new Rng(s.seed ^ 77).next() * 80 : 0) + (kind === 'alternativ' ? 55 : 0), t2 = types[1] ?? types[0], x = types[1] ? PAL[t2][s.fam % 3][0] : a;
+  let [m, b, a] = PAL[types[0]][Math.floor(r.next() * 3)]; const pure = kind === 'kristall' || kind === 'geheim', hue = pure ? (r.next() * 0) : (r.next() - 0.5) * 26 + (o.shiny ? 140 + new Rng(s.seed ^ 77).next() * 80 : 0) + (kind === 'alternativ' ? 55 : 0), t2 = types[1] ?? types[0], x = types[1] ? PAL[t2][s.fam % 3][0] : a; let hueE = hue;
   if (kind === 'titan') { m = shade(m, -0.12); a = '#f0502a'; } if (kind === 'kristall') { const P = PAL[types[0]][0]; m = shade(P[0], 0.18); b = shade(P[0], 0.62); a = shade(P[0], 0.4); } if (kind === 'geheim') { m = '#f0d890'; b = '#fffbe8'; a = '#5a4aa0'; }
   if (kind === 'zeit') { m = '#4a4668'; b = '#8a86b8'; } if (o.female && s.female > 0 && s.fam % 4 === 0) a = PAL[types[0]][(s.fam + 1) % 3][2];
   const L: Record<string, number> = { ...ar.look }, fixed = leg || s.tags.includes('starter');
@@ -37,7 +38,8 @@ export function design(id: number, o: DesignOpt = {}): Design {
   if (kind === 'titan') { prop.body *= 1.12; prop.leg *= 1.12; prop.head *= 0.9; prop.tail *= 1.1; prop.slim *= 1.08; }
   const st = leg ? 3 : s.maxStage === 1 ? 2 : s.maxStage === 2 && s.stage === 2 ? 3 : s.stage; for (let i = ex.length - 1; i > 0; i--) { const j = Math.floor(xr.next() * (i + 1)); [ex[i], ex[j]] = [ex[j], ex[i]]; }
   const mood = r.int(0, 3), pat = r.int(0, 6);
-  return { id, arche: s.arche, plan: ar.plan, L, st, stage: s.stage, types, leg, kind, shiny: !!o.shiny, base: { M: m, B: b, A: a, X: x }, hue: { M: hue, B: hue * 0.5, A: hue, X: hue * 0.6 }, prop, extras: ex.slice(0, st), shape: xr.int(0, 2), pat, patF: 0.55 + r.next() * 0.35, patG: r.next() * 6, mood, r, seed: s.seed, surface: kind === 'kristall' ? 'kristall' : SURF[s.arche] ?? 'fell', height: s.height, weight: s.weight };
+  const ei: Eigen | undefined = EIGEN[s.name]; if (ei) { if (ei.L) for (const [k, v] of Object.entries(ei.L)) { if (v || k === 'ear' || k === 'tail') L[k] = v; else delete L[k]; } if (ei.P) for (const k of Object.keys(prop) as (keyof Prop)[]) prop[k] = (ei.P[k] ?? 1) * (kind === 'titan' ? (k === 'head' ? 0.92 : 1.1) : 1); ex.length = 0; if (ei.f && !['titan', 'kristall', 'geheim', 'zeit', 'regional', 'alternativ'].includes(kind) && types[0] === s.types[0]) { [m, b, a] = ei.f; hueE = o.shiny ? hue : 0; } }
+  return { id, eigen: ei, arche: s.arche, plan: ar.plan, L, st, stage: s.stage, types, leg, kind, shiny: !!o.shiny, base: { M: m, B: b, A: a, X: hueE !== hue || (ei?.f && m === ei.f[0]) ? ei!.f![3] ?? x : x }, hue: { M: hueE, B: hueE * 0.5, A: hueE, X: hueE * 0.6 }, prop, extras: ex.slice(0, st), shape: xr.int(0, 2), pat: ei?.pat ?? pat, patF: 0.55 + r.next() * 0.35, patG: r.next() * 6, mood: ei?.mood ?? mood, r, seed: s.seed, surface: kind === 'kristall' ? 'kristall' : SURF[s.arche] ?? 'fell', height: s.height, weight: s.weight };
 }
 /** Fertige Farbe eines Farbplatzes einschließlich Farbverschiebung (Schillern, Formen, Einzelton) */
 export function tint(d: Design, k: 'M' | 'B' | 'A' | 'X'): RGB { const [h, s, l] = toHsl(hex(d.base[k])); return fromHsl(h + d.hue[k], s, l); }
