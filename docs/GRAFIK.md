@@ -40,6 +40,15 @@ Ohne WebGL oder bei verlorenem Grafikkontext läuft der Kampf in 2D weiter.
 - Die Auflösung folgt der gemessenen Bildzeit und wird für den nächsten Kampf gemerkt.
 - Vergleich in Softwaregrafik bei gleicher Auflösung: Wiese 775 → 287 ms, Arena 872 → 372 ms je Bild. Werte auf echter Hardware wurden nicht gemessen.
 
+## Einzelentwürfe
+- `src/gfx/einzel.ts` beschreibt 45 Starter und 30 Legenden einzeln: Proportionen, Farben, Augen, Körperbau, Merkmale und eine eigene Geste.
+- `src/gfx/merkmale.ts` beschreibt jedes Merkmal einmal räumlich. Ein 2D-Stift (`creature-sprite.ts`) und ein 3D-Stift (`models.ts`) setzen es um, deshalb passen Weltbild und Kampfmodell zusammen.
+- Die Körper entstehen weiterhin rechnerisch aus Bauplänen; sie sind nicht von Hand modelliert.
+- Alle Lumis mit Unterkiefer haben eine echte Maulspalte mit Rachen (`mesh.ts`, `maul`).
+
+## Trainer in 3D
+`src/battle3d/human3d.ts`: Schädel, Kiefer, Nase, Lippen, Lider, Brauen und einzelne Finger. Mimik (ruhig, fröhlich, streng, traurig, rufend) und Blinzeln laufen über Gesichtsknochen.
+
 ## Realistischer Stil
 - Wählbar unter Einstellungen → Darstellung → 3D-Stil; automatisch nur bei hoher Kampfgrafik.
 - Fell aus 7 bis 12 Hüllen mit einzelnen Haaren, Relief für Schuppen, Haut, Fels und Kleidung, Spiegelung des Himmels, Lichtdurchlass, Rasen aus Halmen, Bäume aus einzelnen Blättern.

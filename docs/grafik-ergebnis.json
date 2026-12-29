@@ -13,14 +13,14 @@
    "wert": ""
   },
   {
-   "pruefung": "Modelle Teil 2: alle Arten bewegen sich fehlerfrei",
-   "ok": true,
-   "wert": "522 Arten, 1881 Bewegungen, 0 ungültige Werte"
-  },
-  {
    "pruefung": "Modelle Teil 1: alle Arten bewegen sich fehlerfrei",
    "ok": true,
    "wert": "522 Arten, 1850 Bewegungen, 0 ungültige Werte"
+  },
+  {
+   "pruefung": "Modelle Teil 2: alle Arten bewegen sich fehlerfrei",
+   "ok": true,
+   "wert": "522 Arten, 1881 Bewegungen, 0 ungültige Werte"
   },
   {
    "pruefung": "Im Kampf läuft die 3D-Bühne",
@@ -38,14 +38,14 @@
    "wert": "r1t0:heim,5,5"
   },
   {
-   "pruefung": "18 Kampfplätze nacheinander: Speicher wird freigegeben",
-   "ok": true,
-   "wert": "danach 27 Netze, 25 Texturen; Aufbau im Mittel 105 ms, höchstens 494 ms "
-  },
-  {
    "pruefung": "Grafikkontext verloren: Kampf geht in 2D weiter",
    "ok": true,
    "wert": ""
+  },
+  {
+   "pruefung": "18 Kampfplätze nacheinander: Speicher wird freigegeben",
+   "ok": true,
+   "wert": "danach 27 Netze, 25 Texturen; Aufbau im Mittel 132 ms, höchstens 706 ms "
   },
   {
    "pruefung": "… und lässt sich zu Ende spielen",

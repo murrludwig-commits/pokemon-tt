@@ -94,7 +94,7 @@ export class BattleScene {
   }
   /** 3D-Darstellung eines Ereignisses. Liefert true, wenn es vollständig gezeigt wurde. */
   private async play3(g: Stage3D, e: Ev, evs: Ev[], i: number): Promise<boolean> {
-    leistung.phase(e.t === 'move' ? 'Attacke ' + MOVES[e.move].name : ({ in: 'Einwechseln', out: 'Auswechseln', faint: 'Rückruf', form: 'Verwandlung', ball: 'Fangwurf', combo: 'Element-Kombination', cue: 'Reaktion', weather: 'Wetter', terrain: 'Boden' } as Record<string, string>)[e.t] ?? 'Treffer');
+    leistung.phase(e.t === 'move' ? 'Attacke ' + (MOVES[e.move]?.name ?? 'der Spezialform') : ({ in: 'Einwechseln', out: 'Auswechseln', faint: 'Rückruf', form: 'Verwandlung', ball: 'Fangwurf', combo: 'Element-Kombination', cue: 'Reaktion', weather: 'Wetter', terrain: 'Boden' } as Record<string, string>)[e.t] ?? 'Treffer');
     switch (e.t) {
       case 'in': { this.vis[e.s][e.p]?.el.remove(); const [x, y] = this.pos(e.s, e.p), v: Vis = { snap: e.snap, x, y, bx: x, by: y, ox: 0, oy: 0, a: 1, sc: 1, flash: 0, tint: '#fff', el: this.card(e.snap, e.s), alive: true, blink: 0 }; this.vis[e.s][e.p] = v; this.lastCmd = -1; this.layout(); await g.enter(e.s, e.p, e.snap, e.s === 1 && !this.o.trainer); return true; }
       case 'out': { const v = this.vis[e.s][e.p]; await g.leave(e.s, e.p); v?.el.remove(); this.vis[e.s][e.p] = null; return true; }

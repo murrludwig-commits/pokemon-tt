@@ -54,3 +54,10 @@ describe('Jahresfeste', () => {
   it('Feste überschneiden sich nicht', () => { for (let d = 0; d < 365; d++) { const t = new Date(2027, 0, 1 + d, 12), n = (t.getMonth() + 1) * 100 + t.getDate(), L = FESTE.filter(f => { const a = f.von[0] * 100 + f.von[1], z = f.bis[0] * 100 + f.bis[1]; return a <= z ? n >= a && n <= z : n >= a || n <= z; }); expect(L.length).toBeLessThan(2); } });
   it('Kaufen und Wiederverkaufen lohnt sich auch beim Sonnenbasar nie', () => { for (const it of Object.values(ITEMS)) if (it.price) expect(Math.round(it.price * 0.6)).toBeGreaterThanOrEqual(Math.floor(it.price / 2)); });
 });
+import { BERUFE, berufVon, phase, fussweg, spielVon, medaille, SPIELE } from '../src/systems/leben';
+describe('Leben in der Stadt', () => {
+  it('jede Stunde hat eine Tageszeit, jeder Beruf Orte und Sätze dafür', () => { for (let i = 0; i < 24; i++) for (const b of BERUFE) { expect(b.ort[phase(i)]).toBeTruthy(); expect(b.sagt[phase(i)].length).toBeGreaterThan(3); } });
+  it('kein Beruf doppelt unter den Bewohnern eines Ortes', () => { for (let t = 0; t < 40; t++) { const L = [2, 3, 4, 5, 6, 7].map(k => berufVon(`r1t${t}/b${k}`).n); expect(new Set(L).size).toBe(6); } });
+  it('Fußweg umgeht Hindernisse', () => { const w = fussweg(9, 9, { x: 2, y: 4 }, { x: 6, y: 4 }, (x, y) => !(x === 4 && y < 7)); let x = 2, y = 4; for (const d of w) { x += [0, -1, 0, 1][d]; y += [1, 0, -1, 0][d]; expect(x === 4 && y < 7).toBe(false); } expect([x, y]).toEqual([6, 4]); });
+  it('alle vier Minispiele je Region, Medaillen steigen', () => { expect(new Set([0, 1, 2, 3].map(k => spielVon('dorf', k))).size).toBe(4); for (const id of Object.keys(SPIELE) as (keyof typeof SPIELE)[]) expect(SPIELE[id].m.map(p => medaille(id, p))).toEqual([1, 2, 3]); });
+});

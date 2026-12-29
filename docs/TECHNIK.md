@@ -49,3 +49,9 @@ Aufbau, Ablauf und Qualitätsstufen der 2D- und 3D-Grafik stehen in [GRAFIK.md](
 - `tools/balance.ts`: simuliert eine durchschnittliche Reise für die Schwierigkeit.
 
 `window.lumoria` ist der Zugang für diese Tests. Er erlaubt auch Schummeln; im Einzelspieler ist das unkritisch.
+
+## Leistungsmessung
+`src/core/leistung.ts` misst jeden 3D-Kampf: Bilder je Sekunde, lange Bilder und was dabei gerade geschah. Die letzten fünf Berichte liegen nur im Browser des Geräts (Einstellungen → Leistung). Der Leistungstest (`src/ui/leistungstest.ts`) spielt feste Szenen in beiden Stilen und schlägt eine Einstellung vor.
+
+## Leben in der Stadt
+`src/systems/leben.ts` gibt Bewohnern Berufe mit Orten für Früh, Tag, Abend und Nacht. Beim Wechsel suchen sie per Breitensuche ihren Weg, nachts verschwinden viele im Haus. Auftraggeber bleiben immer erreichbar. `src/ui/minispiele.ts` enthält Angeln, Rennen, Chor und Beerenregen auf einer gemeinsamen Bühne; die Spielleitung steht in jeder Stadt.

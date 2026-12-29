@@ -1,4 +1,4 @@
-import { leistung } from './core/leistung';
+import { leistung, berichte } from './core/leistung';
 import './ui/style.css';
 import { app, run } from './scenes/ctx';
 import { World } from './scenes/overworld';
@@ -66,4 +66,4 @@ setUiMode(() => !app.playing || !!app.battle || !!app.busy); loadSettings(); ini
 void title();
 requestAnimationFrame(frame);
 /** Prüfzugang für automatische Tests */
-(window as any).lumoria = { app, held, get settings() { return settings; }, get S(): State { return S; }, run, save: () => save(S), maps: allMapIds, getMap, battle: fight, make: makeMon, story: STORY, moves: MOVE_LIST, types: (id: number) => SPECIES[id - 1].types, name: (id: number) => SPECIES[id - 1].name, battleCfg, addMon, items: Object.keys(ITEMS), fix: (m: Mon) => healMon(m), maxHp, kapitel: KAPITEL, titanen: ECHOS, geheime: GEHEIME, cups: CUPS, cup: async (id: string) => (await import('./ui/cups')).cupRun(CUPS.find(c => c.id === id)!, (l, o) => say(l, 'Leitung', null, o)), expFor: (sp: number, lv: number) => expFor(SPECIES[sp - 1], lv) };
+(window as any).lumoria = { spielen: async (id: string) => (await import('./ui/minispiele')).spielen(id as never), leistung: { berichte, test: async () => (await import('./ui/leistungstest')).leistungstest() }, app, held, get settings() { return settings; }, get S(): State { return S; }, run, save: () => save(S), maps: allMapIds, getMap, battle: fight, make: makeMon, story: STORY, moves: MOVE_LIST, types: (id: number) => SPECIES[id - 1].types, name: (id: number) => SPECIES[id - 1].name, battleCfg, addMon, items: Object.keys(ITEMS), fix: (m: Mon) => healMon(m), maxHp, kapitel: KAPITEL, titanen: ECHOS, geheime: GEHEIME, cups: CUPS, cup: async (id: string) => (await import('./ui/cups')).cupRun(CUPS.find(c => c.id === id)!, (l, o) => say(l, 'Leitung', null, o)), expFor: (sp: number, lv: number) => expFor(SPECIES[sp - 1], lv) };
