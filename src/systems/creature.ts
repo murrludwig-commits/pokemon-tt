@@ -15,6 +15,7 @@ export const natureText = (n: number) => { const L = ['Angriff', 'Verteidigung',
 export const expFor = (sp: Species, lv: number) => (lv <= 1 ? 0 : Math.floor(sp.growth * 0.8 * lv ** 3));
 export function statsOf(m: Mon, form = m.form): number[] {
   const b = baseOf(m.sp, form), out = b.map((x, i) => { const core = Math.floor(((2 * x + m.iv[i] + Math.floor(m.ev[i] / 4)) * m.lv) / 100); return i === 0 ? core + m.lv + 10 : Math.floor((core + 5) * natureMod(m.nat, i)); });
+  if (form?.startsWith('titan')) out[0] = Math.round(out[0] * 1.4);
   if (m.boss) out[0] = Math.round(out[0] * 1.5);
   return out;
 }

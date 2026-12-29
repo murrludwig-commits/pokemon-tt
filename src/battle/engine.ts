@@ -1,44 +1,45 @@
 import { MOVES, STRUGGLE, Move, StatKey, Status, Weather, Terrain, STAT_NAME, STATUS_NAME, WEATHER_NAME, TERRAIN_NAME } from '../data/moves';
 import { ABILITIES, AbFx } from '../data/abilities';
 import { ITEMS } from '../data/items';
-import { effectiveness, REGION_TYPE_BOOST, T } from '../data/types';
+import { effectiveness, REGION_TYPE_BOOST, T, TYPE_NAME } from '../data/types';
 import { speciesOf, formOf, nameOf } from '../data/species';
 import { Mon, statsOf, maxHp, abilityOf, monName, monTypes, gainExp, addEv, maxPp } from '../systems/creature';
 import { Rng } from '../core/rng';
 import { throwBall, CatchCtx } from './capture';
 import { chooseActions, chooseReplacement } from './ai';
+import { ArenaRule, ruleText, BOSSES, Combo, comboOf, Mech, TITAN, Trans, TRANS } from './rules';
 
 export type Kind = 'wild' | 'trainer' | 'arena' | 'liga' | 'boss' | 'turnier' | 'spezial';
-export type Action = { k: 'move'; i: number; target?: [number, number]; mega?: boolean } | { k: 'switch'; to: number } | { k: 'item'; id: string; to: number } | { k: 'ball'; id: string } | { k: 'run' } | { k: 'none' };
+export type Action = { k: 'move'; i: number; target?: [number, number]; mega?: boolean; trans?: Trans } | { k: 'switch'; to: number } | { k: 'item'; id: string; to: number } | { k: 'ball'; id: string } | { k: 'run' } | { k: 'none' };
 export interface Snap { name: string; lv: number; hp: number; max: number; st: Status | null; sp: number; form?: string; shiny: boolean; g: string; exp: number; boss?: boolean; idx: number }
 export type Ev =
   | { t: 'msg'; text: string; tone?: 'good' | 'bad' | 'info' } | { t: 'hp'; s: number; p: number; hp: number; max: number; kind?: string } | { t: 'move'; s: number; p: number; move: string; targets: [number, number][]; type: T; anim: string }
   | { t: 'hit'; s: number; p: number; eff: number; crit: boolean; dmg: number } | { t: 'faint'; s: number; p: number } | { t: 'in'; s: number; p: number; snap: Snap } | { t: 'out'; s: number; p: number } | { t: 'status'; s: number; p: number; st: Status | null }
   | { t: 'stat'; s: number; p: number; n: number } | { t: 'weather'; w: Weather | null } | { t: 'terrain'; w: Terrain | null } | { t: 'ball'; id: string; p: number; shakes: number; caught: boolean } | { t: 'form'; s: number; p: number; snap: Snap }
-  | { t: 'exp'; idx: number; n: number; levels: number[]; learn: string[] } | { t: 'end'; r: Result } | { t: 'cue'; s: number; p: number; k: Cue };
+  | { t: 'exp'; idx: number; n: number; levels: number[]; learn: string[] } | { t: 'end'; r: Result } | { t: 'cue'; s: number; p: number; k: Cue } | { t: 'combo'; s: number; p: number; id: string; name: string; a: T; b: T } | { t: 'bebt' };
 /** Regiehinweise für die Darstellung; sie verändern keine Regel. */
 export type Cue = 'faehigkeit' | 'rast' | 'schreck' | 'schlaf' | 'eis' | 'gelaehmt' | 'verwirrt' | 'klar' | 'ladung' | 'blocken' | 'ausweichen' | 'phase' | 'schutz' | 'wall' | 'fessel' | 'saat' | 'item' | 'flucht';
 export type Result = 'win' | 'lose' | 'run' | 'caught';
-export interface Rules { noItems?: boolean; noRun?: boolean; noExp?: boolean; noSwitch?: boolean; levelCap?: number; noCatch?: boolean; start?: { weather?: Weather; terrain?: Terrain } }
-export interface SideCfg { party: Mon[]; name: string; ai?: number; items?: string[]; mega?: boolean }
+export interface Rules { noItems?: boolean; noRun?: boolean; noExp?: boolean; noSwitch?: boolean; levelCap?: number; noCatch?: boolean; arena?: ArenaRule; start?: { weather?: Weather; terrain?: Terrain } }
+export interface SideCfg { party: Mon[]; name: string; ai?: number; items?: string[]; mega?: boolean; /** Verfügbare Verwandlungen; mega bedeutet Resonanz */ trans?: Trans[] }
 export interface Cfg { kind: Kind; seed: number; size?: 1 | 2 | 3; me: SideCfg; foe: SideCfg; weather?: Weather | null; rules?: Rules; region?: number; catchCtx?: Omit<CatchCtx, 'turn' | 'weather' | 'caught' | 'region'> & { dex: (sp: number) => boolean }; expMul?: number }
-interface Vol { cnf: number; flinch: boolean; protect: boolean; protN: number; charge: string | null; recharge: boolean; bind: number; leech: [number, number] | null; boost: number; berry: boolean; sash: boolean; turns: number; acted: boolean; dmgTaken: number }
-const vol = (): Vol => ({ cnf: 0, flinch: false, protect: false, protN: 0, charge: null, recharge: false, bind: 0, leech: null, boost: 1, berry: false, sash: false, turns: 0, acted: false, dmgTaken: 0 });
+interface Vol { cnf: number; flinch: boolean; protect: boolean; protN: number; charge: string | null; recharge: boolean; bind: number; leech: [number, number] | null; boost: number; berry: boolean; sash: boolean; turns: number; acted: boolean; dmgTaken: number; mark: [T, number] | null; fresh: boolean; curse: number; heart: boolean }
+const vol = (): Vol => ({ cnf: 0, flinch: false, protect: false, protN: 0, charge: null, recharge: false, bind: 0, leech: null, boost: 1, berry: false, sash: false, turns: 0, acted: false, dmgTaken: 0, mark: null, fresh: true, curse: 0, heart: false });
 export class Unit {
-  st: Record<StatKey, number> = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, acc: 0, eva: 0 }; v = vol(); mega = false; phase = 0;
+  st: Record<StatKey, number> = { atk: 0, def: 0, spa: 0, spd: 0, spe: 0, acc: 0, eva: 0 }; v = vol(); mega = false; phase = 0; /** Verwandlung mit Restrunden und Ausgangsform */ trans: Trans | null = null; left = 0; orig?: string; core: T | null = null; /** Boss: Schild und Typwechsel */ shield = 0; ov: T[] | null = null;
   constructor(public m: Mon, public s: number, public p: number, public idx: number) {}
-  get types() { return monTypes(this.m); } get ab(): AbFx { return ABILITIES[abilityOf(this.m)].fx; } get abName() { return ABILITIES[abilityOf(this.m)].name; } get alive() { return this.m.hp > 0; } get max() { return maxHp(this.m); }
+  get types() { return this.ov ?? monTypes(this.m); } get ab(): AbFx { return ABILITIES[abilityOf(this.m)].fx; } get abName() { return ABILITIES[abilityOf(this.m)].name; } get alive() { return this.m.hp > 0; } get max() { return maxHp(this.m); }
 }
-export interface Side { cfg: SideCfg; active: (Unit | null)[]; haz: Set<string>; scr: { p: number; s: number }; megaUsed: boolean; items: string[]; used: Set<number> }
+export interface Side { cfg: SideCfg; active: (Unit | null)[]; haz: Set<string>; scr: { p: number; s: number }; megaUsed: boolean; itemN: number; items: string[]; used: Set<number> }
 const mul = (n: number) => (n >= 0 ? (2 + n) / 2 : 2 / (2 - n)), mulA = (n: number) => (n >= 0 ? (3 + n) / 3 : 3 / (3 - n));
 const WTYPE: Partial<Record<Weather, [T, T | null]>> = { sonne: ['glut', 'flut'], regen: ['flut', 'glut'], gewitter: ['blitz', 'glut'], schnee: ['frost', null], nebel: ['spuk', null], sandsturm: ['fels', null], sternenregen: ['licht', 'schatten'] };
 const TTYPE: Record<Terrain, T> = { blumen: 'flora', strom: 'blitz', traum: 'psyche', geister: 'spuk' };
 
 export class Battle {
-  rng: Rng; sides: [Side, Side]; weather: Weather | null; wT = 0; terrain: Terrain | null = null; tT = 0; turnNo = 0; ev: Ev[] = []; over: Result | null = null; size: number; log: string[] = []; runs = 0; caughtMon: Mon | null = null; perma: Weather | null; escaped = false;
+  rng: Rng; sides: [Side, Side]; weather: Weather | null; wT = 0; terrain: Terrain | null = null; tT = 0; turnNo = 0; ev: Ev[] = []; over: Result | null = null; size: number; log: string[] = []; runs = 0; caughtMon: Mon | null = null; perma: Weather | null; escaped = false; rule: ArenaRule | undefined; flip = 0;
   constructor(public cfg: Cfg) {
-    this.rng = new Rng(cfg.seed); this.size = cfg.size ?? 1; this.weather = this.perma = cfg.rules?.start?.weather ?? cfg.weather ?? null; if (cfg.rules?.start?.terrain) { this.terrain = cfg.rules.start.terrain; this.tT = 99; }
-    const mk = (c: SideCfg): Side => ({ cfg: c, active: [], haz: new Set(), scr: { p: 0, s: 0 }, megaUsed: false, items: [...(c.items ?? [])], used: new Set() }); this.sides = [mk(cfg.me), mk(cfg.foe)];
+    this.rng = new Rng(cfg.seed); this.size = cfg.size ?? 1; this.rule = cfg.rules?.arena; this.weather = this.perma = this.rule?.weather ?? cfg.rules?.start?.weather ?? cfg.weather ?? null; const tr = this.rule?.terrain ?? cfg.rules?.start?.terrain; if (tr) { this.terrain = tr; this.tT = 999; }
+    const mk = (c: SideCfg): Side => ({ cfg: c, active: [], haz: new Set(), scr: { p: 0, s: 0 }, megaUsed: false, itemN: 0, items: [...(c.items ?? [])], used: new Set() }); this.sides = [mk(cfg.me), mk(cfg.foe)];
   }
   private e(x: Ev) { this.ev.push(x); if (x.t === 'msg') this.log.push(x.text); }
   private cue(k: Cue, u: Unit) { this.e({ t: 'cue', s: u.s, p: u.p, k }); }
@@ -50,6 +51,7 @@ export class Battle {
   drain(): Ev[] { const e = this.ev; this.ev = []; return e; }
   start(): Ev[] {
     for (const s of [1, 0]) { const b = this.bench(s); for (let p = 0; p < this.size; p++) { this.sides[s].active[p] = null; if (b[p] !== undefined) this.place(s, p, b[p], true); } }
+    if (this.rule) this.msg(`Arenaregel „${this.rule.name}“: ${ruleText(this.rule)}`, 'info');
     if (this.weather) { this.e({ t: 'weather', w: this.weather }); this.msg(`${WEATHER_NAME[this.weather]} beeinflusst den Kampf.`, 'info'); } if (this.terrain) this.e({ t: 'terrain', w: this.terrain });
     this.byspeed(this.units()).forEach(u => this.onEnter(u)); return this.drain();
   }
@@ -65,20 +67,20 @@ export class Battle {
     if (!u.alive) return this.faintCheck(); const a = u.ab, foes = this.units(1 - u.s);
     if (a.weather && this.weather !== a.weather) { this.cue('faehigkeit', u); this.msg(`${this.nm(u)}: ${u.abName}!`, 'info'); this.setWeather(a.weather); }
     if (a.terrain && this.terrain !== a.terrain) { this.cue('faehigkeit', u); this.msg(`${this.nm(u)}: ${u.abName}!`, 'info'); this.setTerrain(a.terrain); }
-    if (a.entryFoe) { this.cue('faehigkeit', u); this.msg(`${this.nm(u)}: ${u.abName}!`, 'info'); foes.forEach(f => this.stat(f, a.entryFoe![0], a.entryFoe![1], u)); } if (a.entrySelf) this.stat(u, a.entrySelf[0], a.entrySelf[1], u);
+    if (a.entryFoe) { this.cue('faehigkeit', u); this.msg(`${this.nm(u)}: ${u.abName}!`, 'info'); foes.forEach(f => this.stat(f, a.entryFoe![0], a.entryFoe![1], u)); } if (a.entrySelf) this.stat(u, a.entrySelf[0], a.entrySelf[1], u); if (this.rule?.entry) this.stat(u, this.rule.entry[0], this.rule.entry[1], u);
     this.weatherForm(u);
   }
   private weatherForm(u: Unit) { const f = speciesOf(u.m.sp).forms.find(x => x.kind === 'wetter'); if (!f || u.mega) return; const on = 'wetter_' + this.weather === f.id || (this.weather === 'gewitter' && f.id === 'wetter_regen'); if (on !== (u.m.form === f.id)) { if (!on && u.m.form !== f.id) return; this.chForm(u, on ? f.id : undefined); this.msg(`${this.nm(u)} verändert seine Form!`, 'info'); } }
   private chForm(u: Unit, form?: string) { const o = u.max; u.m.form = form; u.m.hp = Math.max(1, Math.round((u.m.hp / o) * u.max)); this.e({ t: 'form', s: u.s, p: u.p, snap: this.snap(u) }); }
-  setWeather(w: Weather | null, t = 5) { this.weather = w; this.wT = w ? t : 0; this.e({ t: 'weather', w }); if (w) this.msg(`Das Wetter schlägt um: ${WEATHER_NAME[w]}!`, 'info'); this.units().forEach(u => this.weatherForm(u)); }
-  setTerrain(w: Terrain | null, t = 5) { this.terrain = w; this.tT = w ? t : 0; this.e({ t: 'terrain', w }); if (w) this.msg(`Der Boden verwandelt sich: ${TERRAIN_NAME[w]}!`, 'info'); }
+  setWeather(w: Weather | null, t = 5) { if (this.rule?.weather && w !== this.rule.weather) return this.msg('Die Regeln dieses Kampfplatzes halten das Wetter fest.'); this.weather = w; this.wT = w ? t : 0; this.e({ t: 'weather', w }); if (w) this.msg(`Das Wetter schlägt um: ${WEATHER_NAME[w]}!`, 'info'); this.units().forEach(u => this.weatherForm(u)); }
+  setTerrain(w: Terrain | null, t = 5) { if (this.rule?.terrain && w !== this.rule.terrain) return this.msg('Der Boden dieses Kampfplatzes lässt sich nicht verändern.'); this.terrain = w; this.tT = w ? t : 0; this.e({ t: 'terrain', w }); if (w) this.msg(`Der Boden verwandelt sich: ${TERRAIN_NAME[w]}!`, 'info'); }
   speed(u: Unit) { let s = statsOf(u.m)[5] * mul(u.st.spe); if (u.m.st === 'par') s *= 0.5; const a = u.ab; if (a.speedIn && (a.speedIn === this.weather || (a.speedIn === 'regen' && this.weather === 'gewitter'))) s *= 2; if (u.m.item === 'laufschuhe') s *= 1.2; return s; }
   private byspeed(l: Unit[]) { return l.map(u => ({ u, k: this.speed(u) + this.rng.next() * 0.5 })).sort((a, b) => b.k - a.k).map(x => x.u); }
   /* ---- Zustandsänderungen ---- */
   hurt(u: Unit, n: number, text?: string, kind = 'dmg') { n = Math.max(1, Math.floor(n)); u.m.hp = Math.max(0, u.m.hp - n); if (text) this.msg(text.replace('{n}', this.nm(u))); this.e({ t: 'hp', s: u.s, p: u.p, hp: u.m.hp, max: u.max, kind }); }
-  heal(u: Unit, n: number, text?: string) { const o = u.m.hp; if (!u.alive || o >= u.max) return false; u.m.hp = Math.min(u.max, o + Math.max(1, Math.floor(n))); if (text) this.msg(text.replace('{n}', this.nm(u)), 'good'); this.e({ t: 'hp', s: u.s, p: u.p, hp: u.m.hp, max: u.max, kind: 'heal' }); return true; }
+  heal(u: Unit, n: number, text?: string) { const o = u.m.hp; if (!u.alive || o >= u.max) return false; u.m.hp = Math.min(u.max, o + Math.max(1, Math.floor(n * (this.rule?.healMul ?? 1)))); if (text) this.msg(text.replace('{n}', this.nm(u)), 'good'); this.e({ t: 'hp', s: u.s, p: u.p, hp: u.m.hp, max: u.max, kind: 'heal' }); return true; }
   canStatus(u: Unit, st: Status): boolean {
-    const t = u.types; if (u.m.st || !u.alive || u.ab.noStatus?.includes(st)) return false; if ((st === 'psn' || st === 'tox') && (t.includes('gift') || t.includes('metall'))) return false; if (st === 'brn' && t.includes('glut')) return false; if (st === 'frz' && (t.includes('frost') || this.weather === 'sonne')) return false; if (st === 'par' && t.includes('blitz')) return false;
+    const t = u.types; if (u.m.st || !u.alive || u.ab.noStatus?.includes(st) || this.rule?.clean) return false; if ((st === 'psn' || st === 'tox') && (t.includes('gift') || t.includes('metall'))) return false; if (st === 'brn' && t.includes('glut')) return false; if (st === 'frz' && (t.includes('frost') || this.weather === 'sonne')) return false; if (st === 'par' && t.includes('blitz')) return false;
     if (this.terrain === 'strom' && st === 'slp') return false; if (this.terrain === 'blumen' && u.types.includes('flora')) return false; return true;
   }
   setStatus(u: Unit, st: Status, by: Unit | null, loud = false) {
@@ -104,11 +106,11 @@ export class Battle {
     let x = Math.floor((((2 * a.m.lv) / 5 + 2) * pow * atk) / Math.max(1, def) / 50) + 2;
     const w = this.weather && WTYPE[this.weather]; if (w) { if (mv.type === w[0]) x *= this.weather === 'nebel' || this.weather === 'schnee' || this.weather === 'sandsturm' ? 1.2 : 1.5; else if (mv.type === w[1]) x *= 0.5; } if (this.weather === 'gewitter' && mv.type === 'flut') x *= 1.2;
     if (this.terrain && TTYPE[this.terrain] === mv.type) x *= 1.3; if (this.cfg.region && REGION_TYPE_BOOST[this.cfg.region]?.includes(mv.type)) x *= 1.1;
-    if (a.types.includes(mv.type)) x *= A.stab ? 2 : 1.5; x *= e; if (o.crit) x *= 1.5; if (o.spread) x *= 0.75; if (D.full && d.m.hp === d.max) x *= 0.5; if (D.superDown && e > 1) x *= D.superDown;
+    if (this.rule?.mul?.[mv.type]) x *= this.rule.mul[mv.type]!; if (a.core === mv.type) x *= monTypes({ ...a.m, form: a.orig } as Mon).includes(mv.type) ? 1.9 : 1.5; else if (a.types.includes(mv.type) || (a.core && monTypes({ ...a.m, form: a.orig } as Mon).includes(mv.type))) x *= A.stab ? 2 : 1.5; const cb = d.v.mark && comboOf(d.v.mark[0], mv.type); if (cb) x *= this.rule?.combo ? 1 + (cb.mul - 1) * 2 : cb.mul; if (d.shield > 0) x *= 0.5; if (this.rule?.guard && d.v.fresh) x *= 0.5; x *= e; if (o.crit) x *= 1.5; if (o.spread) x *= 0.75; if (D.full && d.m.hp === d.max) x *= 0.5; if (D.superDown && e > 1) x *= D.superDown;
     if (!o.crit && this.sides[d.s].scr[mv.cat as 'p' | 's'] > 0) x *= this.size > 1 ? 0.67 : 0.5; for (const al of this.units(a.s)) if (al !== a && al.ab.allyUp) x *= al.ab.allyUp; x *= a.v.boost;
     return Math.max(1, Math.floor(x * (o.r ?? 1)));
   }
-  accuracy(a: Unit, d: Unit, mv: Move) { if (!mv.acc || (mv.fx.wx && (mv.fx.wx === this.weather || (mv.fx.wx === 'regen' && this.weather === 'gewitter')))) return 1; let p = (mv.acc / 100) * mulA(a.st.acc) * mulA(-d.st.eva); if (a.ab.acc) p *= a.ab.acc; if (d.ab.evaIn && d.ab.evaIn === this.weather) p *= 0.8; if (this.weather === 'nebel') p *= 0.93; return p; }
+  accuracy(a: Unit, d: Unit, mv: Move) { if (!mv.acc || (mv.fx.wx && (mv.fx.wx === this.weather || (mv.fx.wx === 'regen' && this.weather === 'gewitter')))) return 1; let p = (this.rule?.acc ?? 1) * (mv.acc / 100) * mulA(a.st.acc) * mulA(-d.st.eva); if (a.ab.acc) p *= a.ab.acc; if (d.ab.evaIn && d.ab.evaIn === this.weather) p *= 0.8; if (this.weather === 'nebel') p *= 0.93; return p; }
   usable(u: Unit) { return u.m.moves.map((m, i) => ({ m, i })).filter(x => x.m.pp > 0); }
   targetsOf(u: Unit, mv: Move, t?: [number, number]): Unit[] {
     if (mv.fx.adj) return this.units().filter(x => x !== u); if (mv.fx.all) return this.units(1 - u.s); const foes = this.units(1 - u.s); if (!foes.length) return []; const c = t && this.sides[t[0]].active[t[1]]; if (c && c.alive && c !== u) return [c]; return [foes.find(f => f.p === u.p) ?? foes[0]];
@@ -121,14 +123,26 @@ export class Battle {
       let pr = a.k === 'move' ? 0 : a.k === 'none' ? 0 : 10; if (a.k === 'move') { const mv = this.moveOf(u, a.i); pr = mv.fx.pr ?? 0; if (mv.cat === 'x' && u.ab.statusPrio) pr++; if (u.m.item === 'flinkklaue' && this.rng.chance(0.2)) { pr += 0.5; } }
       list.push({ u, a, pr, sp: 0 });
     }
-    for (const x of list) if (x.a.k === 'move' && x.a.mega) this.mega(x.u); for (const x of list) x.sp = this.speed(x.u) + this.rng.next() * 0.5;
-    list.sort((a, b) => b.pr - a.pr || b.sp - a.sp);
+    for (const x of list) if (x.a.k === 'move' && (x.a.trans || x.a.mega)) this.transform(x.u, x.a.trans ?? 'resonanz'); for (const x of list) x.sp = this.speed(x.u) + this.rng.next() * 0.5;
+    const rev = (this.rule?.slow ? 1 : 0) !== (this.flip > 0 ? 1 : 0) ? -1 : 1; list.sort((a, b) => b.pr - a.pr || (b.sp - a.sp) * rev);
     for (const { u, a } of list) { if (this.over) break; if (!u.alive || this.sides[u.s].active[u.p] !== u) continue; this.act(u, a); this.faintCheck(); }
     if (!this.over) this.endTurn(); if (!this.over) this.autoReplace(); return this.drain();
   }
-  moveOf(u: Unit, i: number): Move { if (i < 0 && u.v.charge) return MOVES[u.v.charge]; const s = u.m.moves[i]; return s && s.pp > 0 ? MOVES[s.id] : STRUGGLE; }
-  canMega(u: Unit) { const s = this.sides[u.s]; return !!s.cfg.mega && !s.megaUsed && !u.mega && speciesOf(u.m.sp).forms.some(f => f.id === 'resonanz') && (!u.m.form || u.m.form === 'nacht'); }
-  private mega(u: Unit) { if (!this.canMega(u)) return; this.sides[u.s].megaUsed = true; this.msg(`${this.nm(u)} tritt in Resonanz mit seinem Trainer!`, 'info'); u.mega = true; this.chForm(u, 'resonanz'); const a = u.ab; if (a.weather) this.setWeather(a.weather); }
+  moveOf(u: Unit, i: number): Move { if (i < 0 && u.v.charge) return MOVES[u.v.charge]; const s = u.m.moves[i], m = s && s.pp > 0 ? MOVES[s.id] : STRUGGLE; return u.trans === 'titan' ? titanMove(m) : m; }
+  canMega(u: Unit) { return this.canTrans(u, 'resonanz'); }
+  /** Je Seite und Kampf eine Verwandlung; Bosse nutzen stattdessen ihre Phasen. */
+  canTrans(u: Unit, k: Trans): boolean {
+    const s = this.sides[u.s], f = u.m.form, own = k === 'resonanz' && s.cfg.mega; if ((!own && !s.cfg.trans?.includes(k)) || s.megaUsed || u.mega || u.m.boss || !u.alive) return false; const sp = speciesOf(u.m.sp), plain = !f || f === 'nacht' || f === 'alt' || f.startsWith('region') || f.startsWith('element_') || f.startsWith('wetter_');
+    if (k === 'resonanz') return sp.forms.some(q => q.id === 'resonanz') && (!f || f === 'nacht'); if (k === 'titan') return plain && !sp.evos.length; if (k === 'kristall') return plain && u.m.lv >= 30 && !!this.coreOf(u); return sp.forms.some(q => q.id === 'einklang') && ['Aurelion', 'Nihilith'].every(n => s.cfg.party.some(m => m.egg === undefined && speciesOf(m.sp).name === n));
+  }
+  transOf(u: Unit): Trans[] { return (['resonanz', 'titan', 'kristall', 'einklang'] as Trans[]).filter(k => this.canTrans(u, k)); }
+  coreOf(u: Unit): T | null { const m = u.m.moves.find(x => MOVES[x.id].cat !== 'x'); return m ? MOVES[m.id].type : null; }
+  private transform(u: Unit, k: Trans) {
+    if (!this.canTrans(u, k)) return; this.sides[u.s].megaUsed = true; const core = this.coreOf(u), o = u.m.form?.startsWith('wetter_') ? undefined : u.m.form, at = o ? '@' + o : ''; this.msg({ resonanz: `${this.nm(u)} tritt in Resonanz mit seinem Trainer!`, titan: `Das Titanensiegel glüht. ${this.nm(u)} wächst über sich hinaus!`, kristall: `Kristalle umhüllen ${this.nm(u)} und singen im Ton des Elements!`, einklang: `Licht und Stille reichen sich die Hand!` }[k], 'info');
+    u.orig = o; u.mega = true; u.trans = k; u.left = TRANS[k].turns; if (k === 'kristall') u.core = core; u.v.charge = null; this.chForm(u, k === 'titan' ? 'titan' + at : k === 'kristall' ? `kristall_${core}${at}` : k); const a = u.ab; if (a.weather && this.weather !== a.weather) this.setWeather(a.weather); if (k === 'titan') this.msg(`${this.nm(u)} ragt wie ein Berg über den Kampfplatz!`);
+  }
+  /** Rückverwandlung; KP-Anteil bleibt erhalten */
+  private revert(u: Unit, quiet = false) { if (!u.trans) return; const k = u.trans; u.trans = null; u.mega = false; u.core = null; u.left = 0; if (quiet) { const o = u.max; u.m.form = u.orig; if (u.m.hp > 0) u.m.hp = Math.max(1, Math.round((u.m.hp / o) * maxHp(u.m))); return; } this.chForm(u, u.orig); this.msg(k === 'titan' ? `${this.nm(u)} schrumpft auf seine normale Größe zurück.` : `${this.nm(u)} nimmt wieder seine alte Gestalt an.`); if (k === 'titan') this.stat(u, 'spe', -1, u); }
   private act(u: Unit, a: Action) {
     const sd = this.sides[u.s]; u.v.acted = true;
     if (a.k === 'none') { if (u.v.recharge) { u.v.recharge = false; this.cue('rast', u); this.msg(`${this.nm(u)} muss sich ausruhen.`); } return; }
@@ -157,12 +171,13 @@ export class Battle {
       const e = this.effOn(mv, u, d); if (!e) { this.e({ t: 'hit', s: d.s, p: d.p, eff: 0, crit: false, dmg: 0 }); this.msg(`Es hat keine Wirkung auf ${this.nm(d)} ...`); continue; }
       const n = f.hits ? (u.ab.maxHits ? f.hits[1] : f.hits[0] === f.hits[1] ? f.hits[0] : this.rng.weighted([2, 3, 4, 5], k => [35, 35, 15, 15][k - 2])) : 1; let hits = 0;
       for (let i = 0; i < n && d.alive && u.alive; i++) {
-        const cr = (f.hi ? 1 : 0) + (u.ab.critUp ?? 0) + (u.m.item === 'scharflinse' ? 1 : 0), crit = !d.ab.noCrit && this.rng.chance([1 / 24, 1 / 8, 1 / 2, 1][Math.min(3, cr)]);
-        let dmg = this.damage(u, d, mv, { crit, r: 0.85 + this.rng.next() * 0.15, spread }); const before = d.m.hp;
+        const cr = (this.rule?.crit ? 1 : 0) + (f.hi ? 1 : 0) + (u.ab.critUp ?? 0) + (u.m.item === 'scharflinse' ? 1 : 0), crit = !d.ab.noCrit && this.rng.chance([1 / 24, 1 / 8, 1 / 2, 1][Math.min(3, cr)]);
+        let dmg = this.damage(u, d, mv, { crit, r: 0.85 + this.rng.next() * 0.15, spread }); const before = d.m.hp, cb = i === 0 && d.v.mark ? comboOf(d.v.mark[0], mv.type) : undefined;
         // Boss-Schild: Schaden stoppt an Phasengrenzen
         if (d.m.boss && d.phase < 2) { const lim = Math.ceil(d.max * (d.phase === 0 ? 0.6 : 0.25)); if (before - dmg < lim) dmg = Math.max(1, before - lim); }
         if (dmg >= before) { if (before === d.max && d.ab.sturdy) { dmg = before - 1; this.cue('faehigkeit', d); this.msg(`${this.nm(d)} hält dank ${d.abName} stand!`, 'info'); } else if (before === d.max && d.m.item === 'fokusband' && !d.v.sash && before > 1) { d.v.sash = true; dmg = before - 1; this.msg(`${this.nm(d)} hält dank Fokusband stand!`, 'info'); } }
-        dmg = Math.min(dmg, before); this.e({ t: 'hit', s: d.s, p: d.p, eff: e, crit, dmg }); if (dmg > 0) this.hurt(d, dmg); if (crit) this.msg('Ein Volltreffer!', 'info'); dealt += dmg; d.v.dmgTaken += dmg; hits++; hitAny = true;
+        if (dmg >= before && d.s === 0 && !d.v.heart && before > 1 && d.m.fr >= 220 && this.rng.chance(0.12)) { d.v.heart = true; dmg = before - 1; this.cue('faehigkeit', d); this.msg(`${this.nm(d)} hält durch, weil es dich nicht enttäuschen will!`, 'info'); }
+        if (cb) this.e({ t: 'combo', s: d.s, p: d.p, id: cb.id, name: cb.name, a: d.v.mark![0], b: mv.type }); dmg = Math.min(dmg, before); this.e({ t: 'hit', s: d.s, p: d.p, eff: e, crit, dmg }); if (dmg > 0) this.hurt(d, dmg); if (crit) this.msg('Ein Volltreffer!', 'info'); if (cb && d.alive) this.combo(u, d, cb); else if (cb) d.v.mark = null; if (i === 0 && !cb) d.v.mark = [mv.type, this.turnNo]; d.v.fresh = false; if (d.shield > 0 && (e > 1 || crit)) { d.shield--; this.cue('wall', d); this.msg(d.shield ? `Der Schild von ${this.nm(d)} bekommt Risse!` : `Der Schild von ${this.nm(d)} zerbricht!`, 'good'); } dealt += dmg; d.v.dmgTaken += dmg; hits++; hitAny = true;
         if (d.m.st === 'frz' && mv.type === 'glut') this.cure(d, '{n} ist aufgetaut!'); if (d.m.st === 'slp' && i === 0 && this.rng.chance(0.25)) this.cure(d, '{n} wird wachgerüttelt!'); if (d.alive && d.ab.onHit) this.stat(d, d.ab.onHit[0], d.ab.onHit[1], d); if (d.alive) this.bossPhase(d);
         if (mv.contact && u.alive) { if (d.ab.contact && this.rng.chance(d.ab.contact[1] / 100)) this.setStatus(u, d.ab.contact[0], d); if (d.ab.contactDmg) this.hurt(u, u.max / d.ab.contactDmg, '{n} verletzt sich an Dornen!'); if (d.m.item === 'beulenhelm' && u.alive) this.hurt(u, u.max / 6, '{n} stößt sich am Stachelhelm!'); }
       }
@@ -173,13 +188,24 @@ export class Battle {
       if (f.dr) this.heal(u, (dealt * f.dr) / 100, '{n} entzieht Energie!'); if (f.rec && !u.ab.noRecoil) this.hurt(u, (dealt * f.rec) / 100, '{n} erleidet Rückstoß!', 'recoil'); if (u.m.item === 'lebensorb' && u.alive) this.hurt(u, u.max / 10, 'Der Opferstein zehrt an {n}.', 'recoil');
       if (f.self && u.alive && this.rng.chance(((f.selfP ?? 100) / 100) * (u.ab.sideUp && f.selfP! < 100 ? 2 : 1))) f.self.forEach(([k, n]) => this.stat(u, k, n, u)); if (f.rch) u.v.recharge = true; this.berry(u);
     }
-    u.v.boost = 1; if (f.pivot && hitAny && u.alive) { const b = this.bench(u.s); if (b.length && !this.sideDown(1 - u.s)) this.switchOut(u, u.s === 1 || this.cfg.me.ai !== undefined ? chooseReplacement(this, u.s) : b[0]); }
+    if (u.trans === 'titan' && dealt > 0) this.titanFx(u, ts[0], mv.type); u.v.boost = 1; if (f.pivot && hitAny && u.alive) { const b = this.bench(u.s); if (b.length && !this.sideDown(1 - u.s)) this.switchOut(u, u.s === 1 || this.cfg.me.ai !== undefined ? chooseReplacement(this, u.s) : b[0]); }
   }
   private bossPhase(d: Unit) {
     if (!d.m.boss || d.phase >= 2 || d.m.hp > Math.ceil(d.max * (d.phase === 0 ? 0.6 : 0.25))) return; d.phase++; this.cue('phase', d); this.msg(`${this.nm(d)} entfesselt seine Urkraft! (Phase ${d.phase + 1})`, 'bad'); if (d.m.st) this.cure(d, '{n} schüttelt jede Schwäche ab!');
-    (Object.keys(d.st) as StatKey[]).forEach(k => { if (d.st[k] < 0) d.st[k] = 0; }); const t = d.types, w: Partial<Record<T, Weather>> = { glut: 'sonne', flut: 'regen', blitz: 'gewitter', frost: 'schnee', fels: 'sandsturm', erde: 'sandsturm', licht: 'sternenregen', spuk: 'nebel' }; const tr: Partial<Record<T, Terrain>> = { flora: 'blumen', psyche: 'traum', metall: 'strom', schatten: 'geister', gift: 'geister', drache: 'traum', wind: 'strom' };
+    (Object.keys(d.st) as StatKey[]).forEach(k => { if (d.st[k] < 0) d.st[k] = 0; }); const bd = BOSSES[speciesOf(d.m.sp).name]; if (bd) { this.msg(d.phase === 1 ? bd.t1 : bd.t2, 'bad'); d.ov = null; for (const m of d.phase === 1 ? bd.p1 : bd.p2) this.mech(d, m); return; } const t = d.types, w: Partial<Record<T, Weather>> = { glut: 'sonne', flut: 'regen', blitz: 'gewitter', frost: 'schnee', fels: 'sandsturm', erde: 'sandsturm', licht: 'sternenregen', spuk: 'nebel' }; const tr: Partial<Record<T, Terrain>> = { flora: 'blumen', psyche: 'traum', metall: 'strom', schatten: 'geister', gift: 'geister', drache: 'traum', wind: 'strom' };
     if (d.phase === 1) { const ww = t.map(x => w[x]).find(Boolean); if (ww) this.setWeather(ww, 8); else { const q = t.map(x => tr[x]).find(Boolean); if (q) this.setTerrain(q, 8); } this.stat(d, statsOf(d.m)[1] > statsOf(d.m)[3] ? 'atk' : 'spa', 1, d); } else { this.stat(d, 'spe', 1, d); this.stat(d, 'def', 1, d); this.stat(d, 'spd', 1, d); }
   }
+  private mech(d: Unit, m: Mech) {
+    const foes = this.units(1 - d.s); switch (m.k) {
+      case 'schild': d.shield = m.n; this.cue('schutz', d); this.msg(`Ein Schild umgibt ${this.nm(d)}. ${m.n === 1 ? 'Ein sehr effektiver Treffer oder Volltreffer zerbricht' : `${m.n} sehr effektive Treffer oder Volltreffer zerbrechen`} ihn!`, 'info'); break; case 'typ': d.ov = [m.t]; this.msg(`${this.nm(d)} ist jetzt reiner ${TYPE_NAME[m.t]}-Typ!`, 'info'); break; case 'heil': this.heal(d, d.max * m.n, '{n} schöpft neue Kraft!'); break;
+      case 'welle': foes.forEach(f => this.setStatus(f, m.st, d)); break; case 'wetter': if (this.weather !== m.w) this.setWeather(m.w, 8); break; case 'boden': if (this.terrain !== m.t) this.setTerrain(m.t, 8); break; case 'wert': m.s.forEach(([k, n]) => this.stat(d, k, n, d)); break; case 'senken': foes.forEach(f => this.stat(f, m.s[0], m.s[1], d)); break;
+      case 'falle': this.sides[1 - d.s].haz.add(m.h); this.msg(m.h === 'splitter' ? 'Spitze Splitter schweben um dein Team!' : 'Giftdornen liegen vor deinem Team!', 'bad'); break; case 'umkehr': this.flip = 5; this.msg('Die Zeit läuft verkehrt herum: Fünf Runden lang handeln die Langsamen zuerst!', 'info'); break; case 'fluch': foes.forEach(f => { f.v.curse = 4; this.cue('saat', f); }); this.msg('Ein Fluch zehrt vier Runden lang an deinem Lumi.', 'bad'); break;
+      case 'spiegel': foes.forEach(f => (Object.keys(f.st) as StatKey[]).forEach(k => { if (f.st[k] > d.st[k]) d.st[k] = f.st[k]; })); this.msg(`${this.nm(d)} spiegelt alle Wertsteigerungen!`, 'info'); break; case 'wirr': foes.forEach(f => this.confuse(f)); break;
+    }
+  }
+  /** Element-Kombination: Zusatzwirkung; der Schadensbonus steckt in damage() */
+  private combo(u: Unit, d: Unit, c: Combo) { d.v.mark = null; this.msg(`${c.name}! ${c.text}`, 'info'); if (c.st) this.setStatus(d, c.st, u); if (c.stat) this.stat(d, c.stat[0], c.stat[1], u); if (c.cnf) this.confuse(d); }
+  private titanFx(u: Unit, d: Unit, t: T) { const q = TITAN[t]; if (this.over) return; if (q.w && this.weather !== q.w && !this.rule?.weather) this.setWeather(q.w); if (q.t && this.terrain !== q.t && !this.rule?.terrain) this.setTerrain(q.t); if (q.foe && d.alive) this.stat(d, q.foe[0], q.foe[1], u); if (q.self && u.alive) this.stat(u, q.self[0], q.self[1], u); if (q.heal) this.heal(u, u.max / q.heal, '{n} badet im Morgenlicht.'); if (q.haz && !this.sides[1 - u.s].haz.has(q.haz)) { this.sides[1 - u.s].haz.add(q.haz); this.msg('Spitze Splitter schweben um das getroffene Team!'); } }
   private berry(u: Unit) { if (u.alive && u.m.item === 'sinnbeere' && u.m.hp <= u.max / 3) { u.m.item = undefined; this.heal(u, u.max / 4, '{n} isst seine Sinnbeere!'); } }
   private secondary(u: Unit, d: Unit, mv: Move) {
     const f = mv.fx, k = u.ab.sideUp ? 2 : 1; if (f.st && this.rng.chance((f.st[1] * k) / 100)) this.setStatus(d, f.st[0], u); if (f.cnf && this.rng.chance((f.cnf * k) / 100)) this.confuse(d); if (f.fl && !d.v.acted && !d.ab.noFlinch && this.rng.chance((f.fl * k) / 100)) d.v.flinch = true;
@@ -206,14 +232,16 @@ export class Battle {
     }
   }
   /* ---- Wechsel, Items, Fang, Flucht ---- */
-  private leave(u: Unit) { if (u.mega || u.m.form === 'resonanz' || u.m.form?.startsWith('wetter_')) { const o = u.max; u.m.form = undefined; if (u.m.hp > 0) u.m.hp = Math.max(1, Math.round((u.m.hp / o) * maxHp(u.m))); } if (u.ab.regen && u.alive) u.m.hp = Math.min(u.max, u.m.hp + Math.floor(u.max / 3)); }
+  private leave(u: Unit) { u.v.mark = null; if (u.trans) this.revert(u, true); else if (u.m.form === 'resonanz' || u.m.form?.startsWith('wetter_')) { const o = u.max; u.m.form = undefined; if (u.m.hp > 0) u.m.hp = Math.max(1, Math.round((u.m.hp / o) * maxHp(u.m))); } if (u.ab.regen && u.alive) u.m.hp = Math.min(u.max, u.m.hp + Math.floor(u.max / 3)); }
   private switchOut(u: Unit, to: number) { this.msg(u.s ? `${this.cfg.foe.name} ruft ${monName(u.m)} zurück!` : `Komm zurück, ${monName(u.m)}!`); this.leave(u); this.e({ t: 'out', s: u.s, p: u.p }); this.onEnter(this.place(u.s, u.p, to)); }
   needReplace(s = 0): number[] { if (this.over) return []; const b = this.bench(s).length; return this.sides[s].active.map((u, p) => (u && u.alive ? -1 : p)).filter(p => p >= 0 && p < this.size).slice(0, b); }
   replace(p: number, idx: number, s = 0): Ev[] { if (this.bench(s).includes(idx)) this.onEnter(this.place(s, p, idx)); this.faintCheck(); return this.drain(); }
   private autoReplace() { for (const s of [1, 0]) { if (s === 0 && this.cfg.me.ai === undefined) continue; let g = 0; while (!this.over && this.needReplace(s).length && g++ < 12) { const p = this.needReplace(s)[0]; this.onEnter(this.place(s, p, chooseReplacement(this, s))); this.faintCheck(); } } }
   private tryRun(u: Unit) { if (this.cfg.rules?.noRun || (this.cfg.kind !== 'wild' && this.cfg.kind !== 'boss')) return this.msg('Aus diesem Kampf kannst du nicht fliehen!', 'bad'); const f = this.units(1)[0]; const ok = u.ab.flee || u.m.item === 'rauchball' || !f || this.rng.chance(Math.min(1, (this.speed(u) / this.speed(f)) * 0.5 + 0.25 + this.runs++ * 0.2)); if (ok) { this.cue('flucht', u); this.msg('Du bist entkommen!'); this.finish('run'); } else this.msg('Die Flucht misslingt!', 'bad'); }
+  /** Dürfen noch Gegenstände benutzt werden? */
+  itemsLeft(s: number) { return this.rule?.items === undefined || this.sides[s].itemN < this.rule.items; }
   private useItem(u: Unit, id: string, to: number) {
-    const it = ITEMS[id], sd = this.sides[u.s], m = sd.cfg.party[to] ?? u.m, au = sd.active.find(x => x && x.idx === to) ?? null; if (au) this.cue('item', au); this.msg(`${u.s ? this.cfg.foe.name : "Du"} ${u.s ? "setzt" : "setzt"} ${it.name} ein.`.replace("Du setzt", "Du benutzt").replace(/^(Du benutzt .*) ein\.$/, "$1.")); if (u.s) { const k = sd.items.indexOf(id); if (k >= 0) sd.items.splice(k, 1); }
+    if (!this.itemsLeft(u.s)) return this.msg('Mehr Gegenstände erlaubt die Regel dieses Kampfes nicht.', 'bad'); const it = ITEMS[id], sd = this.sides[u.s], m = sd.cfg.party[to] ?? u.m, au = sd.active.find(x => x && x.idx === to) ?? null; sd.itemN++; if (au) this.cue('item', au); this.msg(`${u.s ? this.cfg.foe.name : "Du"} ${u.s ? "setzt" : "setzt"} ${it.name} ein.`.replace("Du setzt", "Du benutzt").replace(/^(Du benutzt .*) ein\.$/, "$1.")); if (u.s) { const k = sd.items.indexOf(id); if (k >= 0) sd.items.splice(k, 1); }
     if (it.xstat && au) return this.stat(au, it.xstat as StatKey, 2, au);
     if (it.revive && m.hp <= 0) { m.hp = Math.max(1, Math.floor(maxHp(m) * it.revive)); m.st = null; return this.msg(`${monName(m)} ist wieder bei Kräften!`, 'good'); }
     if (it.heal && m.hp > 0) { if (au) this.heal(au, it.heal, '{n} erholt sich!'); else m.hp = Math.min(maxHp(m), m.hp + it.heal); }
@@ -238,6 +266,11 @@ export class Battle {
     party.forEach((m, i) => { if (m.hp <= 0 || m.egg !== undefined) return; const part = act.includes(i), ratio = ((2 * d.m.lv + 10) / (d.m.lv + m.lv + 10)) ** (m.lv > d.m.lv ? 7 : 1.8); let n = ((sp.exp * d.m.lv) / 6) * (this.cfg.kind === 'wild' ? 1 : 1.5) * ratio * (part ? 1 : 0.6) * lead * k * (this.cfg.expMul ?? 1); if (m.item === 'glueckssei') n *= 1.5; if (d.m.boss) n *= 1.5; n = Math.max(1, Math.floor(n)); if (m.lv >= 100) return; addEv(m, hi, part ? 2 : 1); const g = gainExp(m, n); this.ev.push({ t: 'exp', idx: i, n, levels: g.levels, learn: g.learn }); this.log.push(`${monName(m)} erhält ${n} Erfahrung.`); if (g.levels.length) this.msg(`${monName(m)} erreicht Level ${m.lv}!`, 'good'); });
   }
   private endTurn() {
+    if (this.flip > 0 && --this.flip === 0) this.msg('Die Zeit läuft wieder richtig herum.', 'info'); const R = this.rule; if (R) {
+      if (R.quake && this.turnNo % R.quake === 0) { this.e({ t: 'bebt' }); this.msg('Der Boden bebt!', 'info'); for (const u of this.units()) if (!u.types.includes('wind')) this.hurt(u, u.max / 10, undefined, 'weather'); } if (R.grow && this.turnNo % R.grow[0] === 0) this.units().forEach(u => this.stat(u, R.grow![1], 1, u));
+      for (const u of this.units()) { if (R.heal && u.types.some(t => R.heal!.includes(t))) this.heal(u, u.max / 16, '{n} schöpft Kraft aus diesem Ort.'); if (R.hurt && this.turnNo % 2 === 0 && !u.types.some(t => R.hurt!.includes(t))) this.hurt(u, u.max / 16, 'Der Kampfplatz zehrt an {n}.', 'weather'); } this.faintCheck(); if (this.over) return;
+    }
+    for (const u of this.units()) { if (u.v.mark && this.turnNo - u.v.mark[1] >= 1) u.v.mark = null; if (u.v.curse > 0) { u.v.curse--; this.hurt(u, u.max / 10, 'Der Fluch zehrt an {n}.', 'psn'); } if (u.trans === 'einklang' && u.alive) this.hurt(u, u.max / 20, 'Der Einklang kostet {n} Kraft.', 'recoil'); if (u.alive && u.left > 0 && --u.left === 0) this.revert(u); }
     if (this.weather) { if (this.wT > 0 && --this.wT === 0) { this.msg(`${WEATHER_NAME[this.weather]} lässt nach.`, 'info'); this.weather = this.perma; this.e({ t: 'weather', w: this.weather }); this.units().forEach(u => this.weatherForm(u)); } }
     if (this.terrain && this.tT > 0 && this.tT < 90 && --this.tT === 0) { this.msg(`Das ${TERRAIN_NAME[this.terrain]} verschwindet.`, 'info'); this.setTerrain(null); }
     for (const u of this.byspeed(this.units())) {
@@ -255,4 +288,7 @@ export class Battle {
   }
   private finish(r: Result) { if (this.over) return; this.over = r; for (const s of this.sides) for (const u of s.active) if (u && !this.done.has(u)) this.leave(u); this.e({ t: 'end', r }); }
 }
+const tm = new Map<string, Move>();
+/** Attacke eines Titanen: Schaden wird zum Titanenschlag seines Elements, Statusattacken werden zu Schutz */
+export function titanMove(m: Move): Move { const hit = tm.get(m.id); if (hit) return hit; const r: Move = m.cat === 'x' ? { ...m, name: 'Titanenwall', type: 'neutral', acc: 0, desc: 'Der Titan stemmt sich gegen jeden Angriff dieser Runde.', fx: { protect: true, pr: 4 } } : { ...m, name: TITAN[m.type].name, pow: Math.min(130, Math.max(85, Math.round(((m.fx.hits ? m.pow * 3 : m.pow || 60) * 1.25) / 5) * 5)), acc: 0, contact: false, fx: {} }; tm.set(m.id, r); return r; }
 export { formOf };

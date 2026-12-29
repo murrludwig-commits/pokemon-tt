@@ -9,7 +9,7 @@ import { Rng, hash, rngOf } from '../core/rng';
 export type DayPart = 'morgen' | 'vormittag' | 'mittag' | 'nachmittag' | 'abend' | 'nacht';
 export interface EvoCond { kind: 'level' | 'stein' | 'freundschaft' | 'tausch' | 'tag' | 'nacht' | 'wetter' | 'ort' | 'item' | 'attacke' | 'geschlecht' | 'region' | 'geheim'; lv?: number; item?: string; weather?: Weather; biome?: Biome; move?: string; g?: 'm' | 'w'; region?: number }
 export interface Evo { to: number; c: EvoCond }
-export type FormKind = 'resonanz' | 'regional' | 'alternativ' | 'element' | 'zeit' | 'wetter' | 'boss' | 'legende';
+export type FormKind = 'resonanz' | 'regional' | 'alternativ' | 'element' | 'zeit' | 'wetter' | 'boss' | 'legende' | 'titan' | 'kristall' | 'geheim';
 export interface Form { id: string; name: string; kind: FormKind; types: T[]; base: number[]; ability?: string; cond: string }
 export type Rarity = 0 | 1 | 2 | 3 | 4 | 5; // gewöhnlich, ungewöhnlich, selten, sehr selten, legendär, mythisch/geheim
 export const RARITY_NAME = ['Gewöhnlich', 'Ungewöhnlich', 'Selten', 'Sehr selten', 'Legendär', 'Mythisch'];
@@ -187,10 +187,13 @@ for (let reg = 1; reg <= 5; reg++) {
   pool.slice(0, 16).forEach(sp => sp.forms.push({ id: 'nacht', name: `${sp.name} (Nachtform)`, kind: 'zeit', types: [sp.types[0], sp.types[0] === 'schatten' ? 'spuk' : 'schatten'], base: [sp.base[0], sp.base[1], sp.base[2], sp.base[3], sp.base[4], sp.base[5]].map((x, i) => (i === 5 ? x + 15 : i === 2 ? Math.max(10, x - 10) : x)), cond: 'Verwandelt sich nachts von selbst' }));
   pool.slice(16, 32).forEach((sp, i) => { const w = (['regen', 'schnee', 'sonne', 'sandsturm'] as Weather[])[i % 4], t = (['flut', 'frost', 'glut', 'erde'] as T[])[i % 4]; sp.forms.push({ id: 'wetter_' + w, name: `${sp.name} (${{ regen: 'Regen', schnee: 'Schnee', sonne: 'Sonnen', sandsturm: 'Sand' }[w as 'regen']}form)`, kind: 'wetter', types: sp.types[0] === t ? sp.types : [t, sp.types[0]], base: sp.base.map((x, k) => (k === 3 || k === 1 ? x + 12 : x)), cond: 'Verwandelt sich im Kampf bei passendem Wetter' }); });
   pool.slice(32, 62).forEach(sp => sp.forms.push({ id: 'alt', name: `${sp.name} (Wechselkleid)`, kind: 'alternativ', types: sp.types, base: sp.base, cond: 'Seltene Farb- und Musterspielart, 1 von 20 Begegnungen' }));
+  for (const n of ['Aurelion', 'Nihilith']) { const s = byName[n]; s.forms.push({ id: 'einklang', name: 'Harmonion', kind: 'geheim', types: ['licht', 'spuk'], base: boost(s.base, 130, new Rng(4711)), ability: 'urkraft', cond: 'Band der Ersten, wenn Aurelion und Nihilith im selben Team sind' }); }
   const pr = byName['Primaro']; for (const t of TYPES) if (t !== 'neutral') pr.forms.push({ id: 'element_' + t, name: `Primaro (${t.charAt(0).toUpperCase() + t.slice(1)})`, kind: 'element', types: [t], base: pr.base, cond: `Trägt ein ${t.charAt(0).toUpperCase() + t.slice(1)}-Amulett` });
 }
 export const speciesOf = (id: number): Species => SPECIES[id - 1];
-export const formOf = (id: number, f?: string) => (f ? speciesOf(id).forms.find(x => x.id === f) : undefined);
+/** Titan- und Elementarformen gelten für fast alle Arten und entstehen deshalb erst bei Bedarf. „titan@region1“ = Titanform einer Regionalform. */
+const tmpForms = new Map<string, Form>();
+export const formOf = (id: number, f?: string): Form | undefined => { if (!f) return undefined; if (f[0] !== 't' && f[0] !== 'k') return speciesOf(id).forms.find(x => x.id === f); const k = id + f, hit = tmpForms.get(k); if (hit) return hit; const [head, from] = f.split('@'), s = speciesOf(id), b = from ? s.forms.find(x => x.id === from) : undefined, base = b?.base ?? s.base; let r: Form | undefined; if (head === 'titan') r = { id: f, name: `Titan-${s.name}`, kind: 'titan', types: b?.types ?? s.types, base, ability: b?.ability, cond: 'Im Kampf mit dem Titanensiegel, drei Runden lang' }; else if (head.startsWith('kristall_')) { const t = head.slice(9) as T; r = { id: f, name: `${t.charAt(0).toUpperCase() + t.slice(1)}kristall-${s.name}`, kind: 'kristall', types: [t], base, ability: b?.ability, cond: 'Im Kampf mit dem Elementkristall' }; } if (r) { if (tmpForms.size > 300) tmpForms.clear(); tmpForms.set(k, r); } return r; };
 export const typesOf = (id: number, f?: string): T[] => formOf(id, f)?.types ?? speciesOf(id).types;
 export const baseOf = (id: number, f?: string): number[] => formOf(id, f)?.base ?? speciesOf(id).base;
 export const nameOf = (id: number, f?: string) => formOf(id, f)?.name ?? speciesOf(id).name;
