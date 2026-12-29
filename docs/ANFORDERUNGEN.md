@@ -5,11 +5,11 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **2179 Anforder
 
 | Status | Anzahl |
 |---|---|
-| ✅ Erfolgreich getestet | 2066 |
-| 🟦 Bereits umgesetzt | 102 |
+| ✅ Erfolgreich getestet | 2134 |
+| 🟦 Bereits umgesetzt | 35 |
 | 🟨 In Bearbeitung | 1 |
 | ⬜ Noch offen | 9 |
-| 🟥 Fehlerhaft | 1 |
+| 🟥 Fehlerhaft | 0 |
 
 ## Bereiche
 
@@ -33,15 +33,15 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **2179 Anforder
 | Arenen | 80 | 0 | 0 | 0 | 0 |
 | Liga | 25 | 0 | 0 | 1 | 0 |
 | Arenaleitungen | 160 | 0 | 0 | 0 | 0 |
-| Top Vier | 79 | 0 | 0 | 0 | 1 |
+| Top Vier | 80 | 0 | 0 | 0 | 0 |
 | Champions | 20 | 0 | 0 | 0 | 0 |
 | Arenarätsel | 80 | 0 | 0 | 0 | 0 |
 | Organisationen | 6 | 0 | 0 | 0 | 0 |
-| Kapitel der Organisationen | 9 | 24 | 0 | 0 | 0 |
-| Verborgene Titanen | 0 | 8 | 0 | 0 | 0 |
-| Geheime Champions | 0 | 6 | 0 | 0 | 0 |
-| Turniere | 0 | 13 | 0 | 0 | 0 |
-| Verwandlungen | 18 | 16 | 0 | 0 | 0 |
+| Kapitel der Organisationen | 33 | 0 | 0 | 0 | 0 |
+| Verborgene Titanen | 8 | 0 | 0 | 0 | 0 |
+| Geheime Champions | 6 | 0 | 0 | 0 | 0 |
+| Turniere | 13 | 0 | 0 | 0 | 0 |
+| Verwandlungen | 34 | 0 | 0 | 0 | 0 |
 | Element-Kombinationen | 16 | 0 | 0 | 0 | 0 |
 | Hauptgeschichte | 71 | 0 | 0 | 0 | 0 |
 | Nebenmissionen | 128 | 0 | 0 | 0 | 0 |
@@ -67,7 +67,6 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **2179 Anforder
 
 ## Noch offen, in Bearbeitung oder fehlerhaft
 
-- 🟥 Fehlerhaft: Top Vier – Meister Albrecht: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf (Datenprüfung)
 - ⬜ Noch offen: Grafik: 3D-Kämpfe – Bildrate auf echten Handys und Grafikkarten gemessen (hier stand nur Softwaregrafik zur Verfügung)
 - ⬜ Noch offen: Grafik: 3D-Kämpfe – Jede Kreatur einzeln von Hand modelliert (1044 einmalige Modelle entstehen rechnerisch aus 44 von Hand entworfenen Bauplänen plus Familienmerkmalen)
 - ⬜ Noch offen: Geräte und Bedienung – Test auf echtem iPhone und iPad (Safari) (nur in Chromium mit simuliertem Touch geprüft)
@@ -1424,7 +1423,7 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **2179 Anforder
 | 1249 | Irrlicht-Ina: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
 | 1250 | Meister Albrecht: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
 | 1251 | Meister Albrecht: Kampfregel „Fester Stand“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
-| 1252 | Meister Albrecht: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | 🟥 Fehlerhaft | Datenprüfung |
+| 1252 | Meister Albrecht: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
 | 1253 | Meister Albrecht: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
 | 1254 | Lotsin Mara: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
 | 1255 | Lotsin Mara: Kampfregel „Klippenfahrt“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
@@ -1616,30 +1615,30 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **2179 Anforder
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1424 | „Dornen auf dem Weg“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1425 | „Der wandernde Hain“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1426 | „Eibes Lichtung“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1427 | „Haselgrund“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1428 | „Unsere Sorte Zoll“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1429 | „Zwei Karten, ein Riss“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1430 | „Die Schmugglerbucht“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1431 | „Beute“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1432 | „Goldene Visitenkarten“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1433 | „Das Volk der Tonsetzer“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1434 | „Kraftwerk unter den Königen“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1435 | „Das letzte Solium“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1436 | „Gestern um dieselbe Zeit“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1437 | „Der Kakao des Prinzen“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1438 | „Linas Nachmittag“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1439 | „Vierzehn Uhr einundzwanzig“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1440 | „Ein sehr großer Lautsprecher“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1441 | „Rückkopplung“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1442 | „Linie 0“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1443 | „Der Brief an den Dirigenten“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1444 | „Sechs Stühle“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1445 | „Die Verklungene Stadt“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1446 | „Der falsche Ton“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1447 | „Das Konzert“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1424 | „Dornen auf dem Weg“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1425 | „Der wandernde Hain“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1426 | „Eibes Lichtung“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1427 | „Haselgrund“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1428 | „Unsere Sorte Zoll“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1429 | „Zwei Karten, ein Riss“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1430 | „Die Schmugglerbucht“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1431 | „Beute“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1432 | „Goldene Visitenkarten“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1433 | „Das Volk der Tonsetzer“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1434 | „Kraftwerk unter den Königen“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1435 | „Das letzte Solium“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1436 | „Gestern um dieselbe Zeit“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1437 | „Der Kakao des Prinzen“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1438 | „Linas Nachmittag“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1439 | „Vierzehn Uhr einundzwanzig“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1440 | „Ein sehr großer Lautsprecher“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1441 | „Rückkopplung“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1442 | „Linie 0“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1443 | „Der Brief an den Dirigenten“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1444 | „Sechs Stühle“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1445 | „Die Verklungene Stadt“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1446 | „Der falsche Ton“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1447 | „Das Konzert“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1448 | Folge: Der Wald bekam die alten Straßen zurück: mehr schillernde Lumis in Grünmark. | ✅ Erfolgreich getestet | Datenprüfung |
 | 1449 | Folge: Haselgrund steht wieder: günstigere Preise in Grünmark. | ✅ Erfolgreich getestet | Datenprüfung |
 | 1450 | Folge: Die Beute ging an ihre Besitzer: günstigere Preise in Korallia. | ✅ Erfolgreich getestet | Datenprüfung |
@@ -1654,64 +1653,64 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **2179 Anforder
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1457 | Titan Wipfelhorn erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1458 | Titan Gischtgard erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1459 | Titan Dschungolor erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1460 | Titan Abyssaros erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1461 | Titan Pharaleo erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1462 | Titan Muspelur erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1463 | Titan Magnetaur erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1464 | Titan Hydrodon erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1457 | Titan Wipfelhorn erscheint und ist besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1458 | Titan Gischtgard erscheint und ist besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1459 | Titan Dschungolor erscheint und ist besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1460 | Titan Abyssaros erscheint und ist besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1461 | Titan Pharaleo erscheint und ist besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1462 | Titan Muspelur erscheint und ist besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1463 | Titan Magnetaur erscheint und ist besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1464 | Titan Hydrodon erscheint und ist besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 
 ## Geheime Champions
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1465 | Holm der Erste ist auffindbar und besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1466 | Das Spiegelkind ist auffindbar und besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1467 | Nulla ist auffindbar und besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1468 | Holunder & Varian ist auffindbar und besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1469 | Nummer Null ist auffindbar und besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1470 | Mama ist auffindbar und besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1465 | Holm der Erste ist auffindbar und besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1466 | Das Spiegelkind ist auffindbar und besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1467 | Nulla ist auffindbar und besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1468 | Holunder & Varian ist auffindbar und besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1469 | Nummer Null ist auffindbar und besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1470 | Mama ist auffindbar und besiegbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 
 ## Turniere
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1471 | Teamcup der Region: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1472 | Regelcup: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1473 | Einladung der Orden: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1474 | Kleiner Cup: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1475 | Internationale Meisterschaft: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1476 | Doppel-Weltcup: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1477 | Team-Weltcup: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1478 | Runde der Kronen: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1479 | Einladung ohne Absender: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1480 | Blütenpokal: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1481 | Sonnenpokal: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1482 | Sturmpokal: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1483 | Eispokal: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1471 | Teamcup der Region: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1472 | Regelcup: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1473 | Einladung der Orden: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1474 | Kleiner Cup: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1475 | Internationale Meisterschaft: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1476 | Doppel-Weltcup: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1477 | Team-Weltcup: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1478 | Runde der Kronen: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1479 | Einladung ohne Absender: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1480 | Blütenpokal: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1481 | Sonnenpokal: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1482 | Sturmpokal: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1483 | Eispokal: Turnierbaum bis zum Sieg | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 
 ## Verwandlungen
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1484 | Resonanz: Schaltfläche vorhanden | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1485 | Resonanz: Vor- und Nachteil werden erklärt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1486 | Resonanz: Gestalt wechselt im Kampf | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1487 | Resonanz: danach wieder normale Gestalt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1488 | Titanform: Schaltfläche vorhanden | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1489 | Titanform: Vor- und Nachteil werden erklärt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1490 | Titanform: Gestalt wechselt im Kampf | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1491 | Titanform: danach wieder normale Gestalt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1492 | Elementarform: Schaltfläche vorhanden | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1493 | Elementarform: Vor- und Nachteil werden erklärt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1494 | Elementarform: Gestalt wechselt im Kampf | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1495 | Elementarform: danach wieder normale Gestalt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1496 | Einklang: Schaltfläche vorhanden | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1497 | Einklang: Vor- und Nachteil werden erklärt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1498 | Einklang: Gestalt wechselt im Kampf | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
-| 1499 | Einklang: danach wieder normale Gestalt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1484 | Resonanz: Schaltfläche vorhanden | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1485 | Resonanz: Vor- und Nachteil werden erklärt | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1486 | Resonanz: Gestalt wechselt im Kampf | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1487 | Resonanz: danach wieder normale Gestalt | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1488 | Titanform: Schaltfläche vorhanden | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1489 | Titanform: Vor- und Nachteil werden erklärt | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1490 | Titanform: Gestalt wechselt im Kampf | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1491 | Titanform: danach wieder normale Gestalt | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1492 | Elementarform: Schaltfläche vorhanden | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1493 | Elementarform: Vor- und Nachteil werden erklärt | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1494 | Elementarform: Gestalt wechselt im Kampf | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1495 | Elementarform: danach wieder normale Gestalt | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1496 | Einklang: Schaltfläche vorhanden | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1497 | Einklang: Vor- und Nachteil werden erklärt | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1498 | Einklang: Gestalt wechselt im Kampf | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1499 | Einklang: danach wieder normale Gestalt | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1500 | Titanenschlag „Urgewalt“ (Neutral) | ✅ Erfolgreich getestet | Datenprüfung |
 | 1501 | Titanenschlag „Sonnensturz“ (Glut) | ✅ Erfolgreich getestet | Datenprüfung |
 | 1502 | Titanenschlag „Sintflut“ (Flut) | ✅ Erfolgreich getestet | Datenprüfung |
@@ -2201,28 +2200,28 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **2179 Anforder
 | 1941 | Rolle „auftrag“ (r1t0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1942 | Rolle „heilen“ (r1t0:heal) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1943 | Rolle „prof“ (r1t0:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1944 | Rolle „leiter“ (r1t1:gym) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1945 | Rolle „attackenlehrer“ (r1t1:training) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1946 | Rolle „bahn“ (r1t3:bahnhof) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1947 | Rolle „markt_lehre“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1948 | Rolle „faehre“ (r1t5:hafen) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1949 | Rolle „wettbewerb“ (r1t6:wettbewerb) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1950 | Rolle „bewohner“ (r1t0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1951 | Rolle „tausch“ (r1t0:heal) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1952 | Rolle „fossil“ (r1t0:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1953 | Rolle „arenatipp“ (r1t1:gym) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1954 | Rolle „zucht“ (r1t2:zucht) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1944 | Rolle „bewohner“ (r1t0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1945 | Rolle „leiter“ (r1t1:gym) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1946 | Rolle „tausch“ (r1t0:heal) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1947 | Rolle „attackenlehrer“ (r1t1:training) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1948 | Rolle „fossil“ (r1t0:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1949 | Rolle „bahn“ (r1t3:bahnhof) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1950 | Rolle „arenatipp“ (r1t1:gym) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1951 | Rolle „markt_lehre“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1952 | Rolle „faehre“ (r1t5:hafen) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1953 | Rolle „zucht“ (r1t2:zucht) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1954 | Rolle „wettbewerb“ (r1t6:wettbewerb) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1955 | Rolle „markt_steine“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1956 | Rolle „liga“ (r1t9:liga) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1957 | Rolle „turmladen“ (r6z:kampfturm) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1958 | Rolle „ankauf“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1959 | Rolle „hotel“ (r1t5:hotel) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1960 | Rolle „spezialladen“ (r1t7:spezial) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1961 | Rolle „ruhmeshalle“ (r1t9:liga) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1962 | Rolle „mama“ (r1t0:heim) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1963 | Rolle „laden“ (r1t0:shop) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1964 | Rolle „geschenk“ (r1t0:haus0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1965 | Rolle „training“ (r1t1:training) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1956 | Rolle „ankauf“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1957 | Rolle „hotel“ (r1t5:hotel) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1958 | Rolle „spezialladen“ (r1t7:spezial) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1959 | Rolle „ruhmeshalle“ (r1t9:liga) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1960 | Rolle „mama“ (r1t0:heim) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1961 | Rolle „laden“ (r1t0:shop) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1962 | Rolle „geschenk“ (r1t0:haus0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1963 | Rolle „training“ (r1t1:training) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1964 | Rolle „liga“ (r1t9:liga) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1965 | Rolle „turmladen“ (r6z:kampfturm) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1966 | Rolle „museum“ (r1t3:museum) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1967 | Rolle „markt_halten“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1968 | Rolle „forschung“ (r1t4:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
@@ -2299,9 +2298,9 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **2179 Anforder
 | 2014 | Gerät ohne WebGL: Kampf läuft vollständig in 2D | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
 | 2015 | Nach dem Kampf: 3D beendet, gleiche Stelle in der 2D-Welt | ✅ Erfolgreich getestet | Grafikprüfung im Browser: r1t0:heim,5,5 |
 | 2016 | Grafikkontext verloren: Kampf geht in 2D weiter | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
-| 2017 | … und lässt sich zu Ende spielen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
-| 2018 | Keine Laufzeitfehler im Spielablauf | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
-| 2019 | 18 Kampfplätze nacheinander: Speicher wird freigegeben | ✅ Erfolgreich getestet | Grafikprüfung im Browser: danach 27 Netze, 25 Texturen; Aufbau im Mittel 119 ms, höchstens 685 ms  |
+| 2017 | 18 Kampfplätze nacheinander: Speicher wird freigegeben | ✅ Erfolgreich getestet | Grafikprüfung im Browser: danach 27 Netze, 25 Texturen; Aufbau im Mittel 118 ms, höchstens 675 ms  |
+| 2018 | … und lässt sich zu Ende spielen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
+| 2019 | Keine Laufzeitfehler im Spielablauf | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
 | 2020 | Alle Attacken laufen vollständig ab | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 289 Attacken, längste bis Einschlag 1600 ms   |
 | 2021 | Nach allen Attacken bleiben keine Wirkungen hängen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 0 Abläufe, 0 Netze |
 | 2022 | Vorbei am Gegner: Ausweichen, Treffer, schwerer Treffer, Blocken | 🟦 Bereits umgesetzt | über Bildserien begutachtet; Schönheit ist nicht maschinell bewertbar |

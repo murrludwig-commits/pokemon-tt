@@ -33,6 +33,13 @@ Die Kampfregeln in `src/battle/` kennen die Darstellung nicht. Sie senden Ereign
 
 Ohne WebGL oder bei verlorenem Grafikkontext läuft der Kampf in 2D weiter.
 
+## Darstellung und Tempo
+- Zeichentrick-Schattierung mit weichen Lichtstufen, Glanzpunkt, Randlicht und feiner Kontur (`material.ts`). Das ersetzt die frühere physikalische Beleuchtung und Umgebungsspiegelung.
+- Grafikprogramme der Attacken bleiben dauerhaft geladen (`effectStock`), damit keine Attacke beim ersten Einsatz stockt.
+- Modelle der übrigen Teammitglieder entstehen während des Kampfs in Zeitscheiben (`workModels`).
+- Die Auflösung folgt der gemessenen Bildzeit und wird für den nächsten Kampf gemerkt.
+- Vergleich in Softwaregrafik bei gleicher Auflösung: Wiese 775 → 287 ms, Arena 872 → 372 ms je Bild. Werte auf echter Hardware wurden nicht gemessen.
+
 ## Qualitätsstufen
 
 Einstellungen → Anzeige → 3D-Kampfgrafik: Automatisch, Sparsam, Mittel, Hoch. „Automatisch“ wählt nach Gerät und senkt bei niedriger Bildrate Auflösung und Schatten. „Weniger Bewegung“ schaltet Kamerafahrten und Wackeln ab.
