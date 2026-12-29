@@ -53,13 +53,13 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 2a",
-   "pruefung": "Abschnitt „Orden 3: Riffstadt“ spielbar",
+   "szenario": "Geschichte 1a",
+   "pruefung": "Abschnitt „Orden 3: Glockenau“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Geschichte 1a",
-   "pruefung": "Abschnitt „Orden 3: Glockenau“ spielbar",
+   "szenario": "Geschichte 2a",
+   "pruefung": "Abschnitt „Orden 3: Riffstadt“ spielbar",
    "ok": true
   },
   {
@@ -163,13 +163,13 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 3a",
-   "pruefung": "Abschnitt „Orden 4: Ruinas“ spielbar",
+   "szenario": "Geschichte 2b",
+   "pruefung": "Abschnitt „Orden 8: Perlhafen“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Geschichte 2b",
-   "pruefung": "Abschnitt „Orden 8: Perlhafen“ spielbar",
+   "szenario": "Geschichte 3a",
+   "pruefung": "Abschnitt „Orden 4: Ruinas“ spielbar",
    "ok": true
   },
   {
@@ -179,16 +179,6 @@
   },
   {
    "szenario": "Geschichte 3a",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Welten-Liga",
-   "pruefung": "Fünf Kämpfe in Folge bis zum Champion",
-   "ok": true
-  },
-  {
-   "szenario": "Welten-Liga",
    "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
@@ -213,13 +203,13 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Orden 5: Dampfgrund“ spielbar",
+   "szenario": "Welten-Liga",
+   "pruefung": "Fünf Kämpfe in Folge bis zum Champion",
    "ok": true
   },
   {
-   "szenario": "Geschichte 3b",
-   "pruefung": "Abschnitt „Orden 6: Glasbrand“ spielbar",
+   "szenario": "Welten-Liga",
+   "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
   {
@@ -234,12 +224,7 @@
   },
   {
    "szenario": "Geschichte 3b",
-   "pruefung": "Abschnitt „Orden 7: Sternwarte“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Orden 6: Polarstation 7“ spielbar",
+   "pruefung": "Abschnitt „Orden 6: Glasbrand“ spielbar",
    "ok": true
   },
   {
@@ -259,17 +244,7 @@
   },
   {
    "szenario": "Geschichte 3b",
-   "pruefung": "Abschnitt „Orden 8: Mondsenke“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5a",
-   "pruefung": "Abschnitt „Das Herz der Welt“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Orden 7: Frosthöhl“ spielbar",
+   "pruefung": "Abschnitt „Orden 7: Sternwarte“ spielbar",
    "ok": true
   },
   {
@@ -278,8 +253,13 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Die Orgel im Eis“ spielbar",
+   "szenario": "Geschichte 5a",
+   "pruefung": "Abschnitt „Das Herz der Welt“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 3b",
+   "pruefung": "Abschnitt „Orden 8: Mondsenke“ spielbar",
    "ok": true
   },
   {
@@ -298,23 +278,33 @@
    "ok": true
   },
   {
+   "szenario": "Geschichte 4b",
+   "pruefung": "Abschnitt „Orden 5: Dampfgrund“ spielbar",
+   "ok": true
+  },
+  {
    "szenario": "Geschichte 5a",
    "pruefung": "Abschnitt „Orden 2: Neonia“ spielbar",
    "ok": true
   },
   {
    "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Orden 8: Sturmspitze“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Orden 5: Dampfkessel“ spielbar",
+   "pruefung": "Abschnitt „Orden 6: Polarstation 7“ spielbar",
    "ok": true
   },
   {
    "szenario": "Geschichte 5a",
    "pruefung": "Abschnitt „Orden 3: Kupferfeld“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4b",
+   "pruefung": "Abschnitt „Orden 7: Frosthöhl“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 5b",
+   "pruefung": "Abschnitt „Orden 5: Dampfkessel“ spielbar",
    "ok": true
   },
   {
@@ -330,6 +320,16 @@
   {
    "szenario": "Geschichte 5a",
    "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4b",
+   "pruefung": "Abschnitt „Die Orgel im Eis“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4b",
+   "pruefung": "Abschnitt „Orden 8: Sturmspitze“ spielbar",
    "ok": true
   },
   {
@@ -353,13 +353,23 @@
    "ok": true
   },
   {
+   "szenario": "Kapitel a",
+   "pruefung": "Kapitel „Dornen auf dem Weg“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Im Herzen des Nichts“ spielbar",
+   "ok": true
+  },
+  {
    "szenario": "Geschichte 5b",
    "pruefung": "Abschnitt „Orden 7: Gartenring“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Kapitel a",
-   "pruefung": "Kapitel „Dornen auf dem Weg“ spielbar",
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Heimkehr“ spielbar",
    "ok": true
   },
   {
@@ -383,16 +393,6 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Im Herzen des Nichts“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Heimkehr“ spielbar",
-   "ok": true
-  },
-  {
    "szenario": "Kapitel a",
    "pruefung": "Kapitel „Eibes Lichtung“ spielbar",
    "ok": true
@@ -403,6 +403,11 @@
    "ok": true
   },
   {
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Die Kampfzone ruft“ spielbar",
+   "ok": true
+  },
+  {
    "szenario": "Kapitel a",
    "pruefung": "Wache bei „Unsere Sorte Zoll“ besiegt",
    "ok": true
@@ -410,11 +415,6 @@
   {
    "szenario": "Geschichte 5b",
    "pruefung": "Abschnitt „Orden 8: Himmelsturm“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Die Kampfzone ruft“ spielbar",
    "ok": true
   },
   {
@@ -433,16 +433,6 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 4b",
-   "pruefung": "Abschnitt „Die Eis-Liga“ spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geschichte 4b",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
    "szenario": "Kapitel a",
    "pruefung": "Kapitel „Die Schmugglerbucht“ spielbar",
    "ok": true
@@ -454,6 +444,16 @@
   },
   {
    "szenario": "Kapitel a",
+   "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4b",
+   "pruefung": "Abschnitt „Die Eis-Liga“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 4b",
    "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
@@ -538,23 +538,28 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 6",
-   "pruefung": "Abschnitt „Weltmeisterschaft“ spielbar",
-   "ok": true
-  },
-  {
    "szenario": "Kapitel b",
    "pruefung": "Wache bei „Linas Nachmittag“ besiegt",
    "ok": true
   },
   {
-   "szenario": "Kapitel c",
-   "pruefung": "Kapitel „Die Verklungene Stadt“ spielbar",
+   "szenario": "Geschichte 5b",
+   "pruefung": "Abschnitt „Die Welten-Liga“ spielbar",
    "ok": true
   },
   {
    "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Die Welten-Liga“ spielbar",
+   "pruefung": "Abschnitt „Fünf Siegel“ spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 5b",
+   "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
+   "szenario": "Geschichte 6",
+   "pruefung": "Abschnitt „Weltmeisterschaft“ spielbar",
    "ok": true
   },
   {
@@ -573,13 +578,13 @@
    "ok": true
   },
   {
-   "szenario": "Geschichte 5b",
-   "pruefung": "Abschnitt „Fünf Siegel“ spielbar",
+   "szenario": "Kapitel c",
+   "pruefung": "Kapitel „Die Verklungene Stadt“ spielbar",
    "ok": true
   },
   {
-   "szenario": "Geschichte 5b",
-   "pruefung": "keine Laufzeitfehler",
+   "szenario": "Geheimes",
+   "pruefung": "Titan Wipfelhorn erscheint und ist besiegbar",
    "ok": true
   },
   {
@@ -593,13 +598,13 @@
    "ok": true
   },
   {
-   "szenario": "Kapitel c",
-   "pruefung": "Kapitel „Der falsche Ton“ spielbar",
+   "szenario": "Geheimes",
+   "pruefung": "Titan Gischtgard erscheint und ist besiegbar",
    "ok": true
   },
   {
-   "szenario": "Geheimes",
-   "pruefung": "Titan Wipfelhorn erscheint und ist besiegbar",
+   "szenario": "Kapitel c",
+   "pruefung": "Kapitel „Der falsche Ton“ spielbar",
    "ok": true
   },
   {
@@ -624,11 +629,6 @@
   },
   {
    "szenario": "Geheimes",
-   "pruefung": "Titan Gischtgard erscheint und ist besiegbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geheimes",
    "pruefung": "Titan Dschungolor erscheint und ist besiegbar",
    "ok": true
   },
@@ -648,13 +648,13 @@
    "ok": true
   },
   {
-   "szenario": "Wettbewerbe 1–4",
-   "pruefung": "Teamcup der Region: Turnierbaum bis zum Sieg spielbar",
+   "szenario": "Geheimes",
+   "pruefung": "Titan Magnetaur erscheint und ist besiegbar",
    "ok": true
   },
   {
-   "szenario": "Geheimes",
-   "pruefung": "Titan Magnetaur erscheint und ist besiegbar",
+   "szenario": "Wettbewerbe 1–4",
+   "pruefung": "Teamcup der Region: Turnierbaum bis zum Sieg spielbar",
    "ok": true
   },
   {
@@ -663,13 +663,18 @@
    "ok": true
   },
   {
+   "szenario": "Wettbewerbe 5–9",
+   "pruefung": "Internationale Meisterschaft: Turnierbaum bis zum Sieg spielbar",
+   "ok": true
+  },
+  {
    "szenario": "Wettbewerbe 10–13",
    "pruefung": "Blütenpokal: Turnierbaum bis zum Sieg spielbar",
    "ok": true
   },
   {
-   "szenario": "Wettbewerbe 5–9",
-   "pruefung": "Internationale Meisterschaft: Turnierbaum bis zum Sieg spielbar",
+   "szenario": "Geheimes",
+   "pruefung": "Geheimer Champion Holm der Erste ist besiegbar",
    "ok": true
   },
   {
@@ -679,7 +684,7 @@
   },
   {
    "szenario": "Geheimes",
-   "pruefung": "Geheimer Champion Holm der Erste ist besiegbar",
+   "pruefung": "Geheimer Champion Das Spiegelkind ist besiegbar",
    "ok": true
   },
   {
@@ -688,18 +693,28 @@
    "ok": true
   },
   {
-   "szenario": "Wettbewerbe 1–4",
-   "pruefung": "Einladung der Orden: Turnierbaum bis zum Sieg spielbar",
-   "ok": true
-  },
-  {
    "szenario": "Geheimes",
-   "pruefung": "Geheimer Champion Das Spiegelkind ist besiegbar",
+   "pruefung": "Geheimer Champion Nulla ist besiegbar",
    "ok": true
   },
   {
    "szenario": "Wettbewerbe 5–9",
    "pruefung": "Doppel-Weltcup: Turnierbaum bis zum Sieg spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Wettbewerbe 1–4",
+   "pruefung": "Einladung der Orden: Turnierbaum bis zum Sieg spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Wettbewerbe 10–13",
+   "pruefung": "Sturmpokal: Turnierbaum bis zum Sieg spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geheimes",
+   "pruefung": "Geheimer Champion Holunder & Varian ist besiegbar",
    "ok": true
   },
   {
@@ -718,11 +733,6 @@
    "ok": true
   },
   {
-   "szenario": "Wettbewerbe 10–13",
-   "pruefung": "Sturmpokal: Turnierbaum bis zum Sieg spielbar",
-   "ok": true
-  },
-  {
    "szenario": "Verwandlungen",
    "pruefung": "Resonanz: Schaltfläche vorhanden",
    "ok": true
@@ -735,11 +745,6 @@
   {
    "szenario": "Verwandlungen",
    "pruefung": "Resonanz: Gestalt wechselt im Kampf",
-   "ok": true
-  },
-  {
-   "szenario": "Geheimes",
-   "pruefung": "Geheimer Champion Nulla ist besiegbar",
    "ok": true
   },
   {
@@ -760,6 +765,11 @@
   {
    "szenario": "Verwandlungen",
    "pruefung": "Titanform: Gestalt wechselt im Kampf",
+   "ok": true
+  },
+  {
+   "szenario": "Geheimes",
+   "pruefung": "Geheimer Champion Nummer Null ist besiegbar",
    "ok": true
   },
   {
@@ -828,11 +838,6 @@
    "ok": true
   },
   {
-   "szenario": "Wettbewerbe 5–9",
-   "pruefung": "Team-Weltcup: Turnierbaum bis zum Sieg spielbar",
-   "ok": true
-  },
-  {
    "szenario": "Arenarätsel",
    "pruefung": "suche (1:1) öffnet das Tor",
    "ok": true
@@ -855,11 +860,6 @@
   {
    "szenario": "Arenarätsel",
    "pruefung": "schalter (1:4) öffnet das Tor",
-   "ok": true
-  },
-  {
-   "szenario": "Geheimes",
-   "pruefung": "Geheimer Champion Holunder & Varian ist besiegbar",
    "ok": true
   },
   {
@@ -893,6 +893,16 @@
    "ok": true
   },
   {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „heilen“ (r1t0:heal) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „prof“ (r1t0:labor) bedienbar",
+   "ok": true
+  },
+  {
    "szenario": "Arenarätsel",
    "pruefung": "eis: Feld bewegt die Figur",
    "ok": true
@@ -914,22 +924,22 @@
   },
   {
    "szenario": "Dienste 0",
-   "pruefung": "Rolle „heilen“ (r1t0:heal) bedienbar",
+   "pruefung": "Rolle „leiter“ (r1t1:gym) bedienbar",
    "ok": true
   },
   {
    "szenario": "Dienste 0",
-   "pruefung": "Rolle „prof“ (r1t0:labor) bedienbar",
+   "pruefung": "Rolle „attackenlehrer“ (r1t1:training) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „bahn“ (r1t3:bahnhof) bedienbar",
    "ok": true
   },
   {
    "szenario": "Dienste 1",
    "pruefung": "Rolle „bewohner“ (r1t0) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „leiter“ (r1t1:gym) bedienbar",
    "ok": true
   },
   {
@@ -939,7 +949,7 @@
   },
   {
    "szenario": "Dienste 0",
-   "pruefung": "Rolle „attackenlehrer“ (r1t1:training) bedienbar",
+   "pruefung": "Rolle „markt_lehre“ (r1t3:markt) bedienbar",
    "ok": true
   },
   {
@@ -949,12 +959,7 @@
   },
   {
    "szenario": "Dienste 0",
-   "pruefung": "Rolle „bahn“ (r1t3:bahnhof) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geheimes",
-   "pruefung": "Geheimer Champion Nummer Null ist besiegbar",
+   "pruefung": "Rolle „faehre“ (r1t5:hafen) bedienbar",
    "ok": true
   },
   {
@@ -964,22 +969,22 @@
   },
   {
    "szenario": "Dienste 0",
-   "pruefung": "Rolle „markt_lehre“ (r1t3:markt) bedienbar",
+   "pruefung": "Rolle „wettbewerb“ (r1t6:wettbewerb) bedienbar",
    "ok": true
   },
   {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „faehre“ (r1t5:hafen) bedienbar",
+   "szenario": "Geheimes",
+   "pruefung": "Geheimer Champion Mama ist besiegbar",
+   "ok": true
+  },
+  {
+   "szenario": "Geheimes",
+   "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
   {
    "szenario": "Dienste 1",
    "pruefung": "Rolle „zucht“ (r1t2:zucht) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „wettbewerb“ (r1t6:wettbewerb) bedienbar",
    "ok": true
   },
   {
@@ -998,6 +1003,11 @@
    "ok": true
   },
   {
+   "szenario": "Dienste 2",
+   "pruefung": "Rolle „mama“ (r1t0:heim) bedienbar",
+   "ok": true
+  },
+  {
    "szenario": "Dienste 1",
    "pruefung": "Rolle „spezialladen“ (r1t7:spezial) bedienbar",
    "ok": true
@@ -1005,26 +1015,6 @@
   {
    "szenario": "Dienste 1",
    "pruefung": "Rolle „ruhmeshalle“ (r1t9:liga) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Wettbewerbe 5–9",
-   "pruefung": "Runde der Kronen: Turnierbaum bis zum Sieg spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geheimes",
-   "pruefung": "Geheimer Champion Mama ist besiegbar",
-   "ok": true
-  },
-  {
-   "szenario": "Geheimes",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „mama“ (r1t0:heim) bedienbar",
    "ok": true
   },
   {
@@ -1043,16 +1033,6 @@
    "ok": true
   },
   {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „liga“ (r1t9:liga) bedienbar",
-   "ok": true
-  },
-  {
-   "szenario": "Dienste 0",
-   "pruefung": "Rolle „turmladen“ (r6z:kampfturm) bedienbar",
-   "ok": true
-  },
-  {
    "szenario": "Dienste 2",
    "pruefung": "Rolle „museum“ (r1t3:museum) bedienbar",
    "ok": true
@@ -1060,6 +1040,11 @@
   {
    "szenario": "Dienste 2",
    "pruefung": "Rolle „markt_halten“ (r1t3:markt) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Wettbewerbe 5–9",
+   "pruefung": "Team-Weltcup: Turnierbaum bis zum Sieg spielbar",
    "ok": true
   },
   {
@@ -1073,53 +1058,43 @@
    "ok": true
   },
   {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „liga“ (r1t9:liga) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 0",
+   "pruefung": "Rolle „turmladen“ (r6z:kampfturm) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 2",
+   "pruefung": "Rolle „kampfarena“ (r1t8:kampfarena) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Dienste 2",
+   "pruefung": "Rolle „kampfturm“ (r6z:kampfturm) bedienbar",
+   "ok": true
+  },
+  {
+   "szenario": "Wettbewerbe 5–9",
+   "pruefung": "Runde der Kronen: Turnierbaum bis zum Sieg spielbar",
+   "ok": true
+  },
+  {
    "szenario": "Kämpfe",
    "pruefung": "wild 1er bei regen läuft bis zum Ende",
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei sonne läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Wettbewerbe 5–9",
-   "pruefung": "Einladung ohne Absender: Turnierbaum bis zum Sieg spielbar",
-   "ok": true
-  },
-  {
-   "szenario": "Wettbewerbe 5–9",
-   "pruefung": "Siege und Punkte gespeichert",
-   "ok": true
-  },
-  {
-   "szenario": "Wettbewerbe 5–9",
-   "pruefung": "keine Laufzeitfehler",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei sandsturm läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei schnee läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei nebel läuft bis zum Ende",
-   "ok": true
-  },
-  {
-   "szenario": "Kämpfe",
-   "pruefung": "wild 1er bei gewitter läuft bis zum Ende",
-   "ok": true
-  },
-  {
    "szenario": "Entwicklung",
    "pruefung": "Entwicklungsfrage erscheint (Ja)",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei sonne läuft bis zum Ende",
    "ok": true
   },
   {
@@ -1129,7 +1104,7 @@
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "wild 2er bei regen läuft bis zum Ende",
+   "pruefung": "wild 1er bei sandsturm läuft bis zum Ende",
    "ok": true
   },
   {
@@ -1149,12 +1124,17 @@
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "wild 3er bei regen läuft bis zum Ende",
+   "pruefung": "wild 1er bei schnee läuft bis zum Ende",
    "ok": true
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "trainer 2er läuft bis zum Ende",
+   "pruefung": "wild 1er bei nebel läuft bis zum Ende",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "wild 1er bei gewitter läuft bis zum Ende",
    "ok": true
   },
   {
@@ -1169,7 +1149,7 @@
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "arena 1er läuft bis zum Ende",
+   "pruefung": "wild 2er bei regen läuft bis zum Ende",
    "ok": true
   },
   {
@@ -1178,23 +1158,18 @@
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "liga 1er läuft bis zum Ende",
-   "ok": true
-  },
-  {
    "szenario": "Menüs",
    "pruefung": "Menüpunkt Karte hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Missionen hat Inhalt und reagiert (60 Bedienungen)",
+   "szenario": "Kämpfe",
+   "pruefung": "wild 3er bei regen läuft bis zum Ende",
    "ok": true
   },
   {
-   "szenario": "Kämpfe",
-   "pruefung": "turnier 2er läuft bis zum Ende",
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Missionen hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
@@ -1209,7 +1184,7 @@
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "boss 1er läuft bis zum Ende",
+   "pruefung": "trainer 2er läuft bis zum Ende",
    "ok": true
   },
   {
@@ -1218,8 +1193,8 @@
    "ok": true
   },
   {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „kampfarena“ (r1t8:kampfarena) bedienbar",
+   "szenario": "Kämpfe",
+   "pruefung": "arena 1er läuft bis zum Ende",
    "ok": true
   },
   {
@@ -1228,18 +1203,13 @@
    "ok": true
   },
   {
-   "szenario": "Dienste 2",
-   "pruefung": "Rolle „kampfturm“ (r6z:kampfturm) bedienbar",
+   "szenario": "Menüs",
+   "pruefung": "Menüpunkt Speichern hat Inhalt und reagiert (60 Bedienungen)",
    "ok": true
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "Fang über die Tasche landet im Team",
-   "ok": true
-  },
-  {
-   "szenario": "Menüs",
-   "pruefung": "Menüpunkt Speichern hat Inhalt und reagiert (60 Bedienungen)",
+   "pruefung": "liga 1er läuft bis zum Ende",
    "ok": true
   },
   {
@@ -1249,12 +1219,12 @@
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "Flucht beendet den Kampf",
+   "pruefung": "turnier 2er läuft bis zum Ende",
    "ok": true
   },
   {
    "szenario": "Kämpfe",
-   "pruefung": "keine Laufzeitfehler",
+   "pruefung": "boss 1er läuft bis zum Ende",
    "ok": true
   },
   {
@@ -1273,8 +1243,38 @@
    "ok": true
   },
   {
+   "szenario": "Kämpfe",
+   "pruefung": "Fang über die Tasche landet im Team",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "Flucht beendet den Kampf",
+   "ok": true
+  },
+  {
+   "szenario": "Wettbewerbe 5–9",
+   "pruefung": "Einladung ohne Absender: Turnierbaum bis zum Sieg spielbar",
+   "ok": true
+  },
+  {
+   "szenario": "Wettbewerbe 5–9",
+   "pruefung": "Siege und Punkte gespeichert",
+   "ok": true
+  },
+  {
+   "szenario": "Wettbewerbe 5–9",
+   "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
    "szenario": "Touch Hochformat",
    "pruefung": "Steuerkreuz sichtbar",
+   "ok": true
+  },
+  {
+   "szenario": "Kämpfe",
+   "pruefung": "keine Laufzeitfehler",
    "ok": true
   },
   {
@@ -1298,11 +1298,6 @@
    "ok": true
   },
   {
-   "szenario": "Touch Querformat",
-   "pruefung": "Steuerkreuz sichtbar",
-   "ok": true
-  },
-  {
    "szenario": "Touch Hochformat",
    "pruefung": "Tasche passt in die Breite",
    "ok": true
@@ -1310,6 +1305,121 @@
   {
    "szenario": "Touch Hochformat",
    "pruefung": "Karte passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Trainerkarte passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Steuerkreuz sichtbar",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Einstellungen passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Team passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Steuerkreuz bewegt die Figur",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Tablet",
+   "pruefung": "Steuerkreuz sichtbar",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Steuerkreuz: rechts daneben tippen läuft auch nach rechts",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Richtungswechsel im Laufen kommt schnell an",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Tablet",
+   "pruefung": "Steuerkreuz bewegt die Figur",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Hochformat",
+   "pruefung": "Attacken liegen im Bild",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Lumidex passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Tablet",
+   "pruefung": "Steuerkreuz: rechts daneben tippen läuft auch nach rechts",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Tablet",
+   "pruefung": "Richtungswechsel im Laufen kommt schnell an",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Tasche passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Karte passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Trainerkarte passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Tablet",
+   "pruefung": "Lumidex passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Einstellungen passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Tablet",
+   "pruefung": "Tasche passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Querformat",
+   "pruefung": "Team passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Tablet",
+   "pruefung": "Karte passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Tablet",
+   "pruefung": "Trainerkarte passt in die Breite",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Tablet",
+   "pruefung": "Einstellungen passt in die Breite",
    "ok": true
   },
   {
@@ -1318,127 +1428,12 @@
    "ok": true
   },
   {
-   "szenario": "Touch Querformat",
-   "pruefung": "Steuerkreuz bewegt die Figur",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Trainerkarte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Einstellungen passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Steuerkreuz sichtbar",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Team passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Steuerkreuz: rechts daneben tippen läuft auch nach rechts",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Richtungswechsel im Laufen kommt schnell an",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Steuerkreuz bewegt die Figur",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Lumidex passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Tasche passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Steuerkreuz: rechts daneben tippen läuft auch nach rechts",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Karte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Richtungswechsel im Laufen kommt schnell an",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Hochformat",
-   "pruefung": "Attacken liegen im Bild",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Trainerkarte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Einstellungen passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Lumidex passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Team passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Tasche passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Karte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Trainerkarte passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Tablet",
-   "pruefung": "Einstellungen passt in die Breite",
-   "ok": true
-  },
-  {
-   "szenario": "Touch Querformat",
-   "pruefung": "Attacken liegen im Bild",
-   "ok": true
-  },
-  {
    "szenario": "Touch Tablet",
    "pruefung": "Team passt in die Breite",
    "ok": true
   },
   {
-   "szenario": "Touch Tablet",
+   "szenario": "Touch Querformat",
    "pruefung": "Attacken liegen im Bild",
    "ok": true
   },
@@ -1450,6 +1445,11 @@
   {
    "szenario": "Touch Hochformat",
    "pruefung": "keine Laufzeitfehler",
+   "ok": true
+  },
+  {
+   "szenario": "Touch Tablet",
+   "pruefung": "Attacken liegen im Bild",
    "ok": true
   },
   {
