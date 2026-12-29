@@ -2202,24 +2202,24 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **2180 Anforder
 | 1944 | Rolle „leiter“ (r1t1:gym) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1945 | Rolle „attackenlehrer“ (r1t1:training) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1946 | Rolle „bahn“ (r1t3:bahnhof) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1947 | Rolle „bewohner“ (r1t0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1948 | Rolle „tausch“ (r1t0:heal) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1949 | Rolle „markt_lehre“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1950 | Rolle „fossil“ (r1t0:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1951 | Rolle „faehre“ (r1t5:hafen) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1952 | Rolle „arenatipp“ (r1t1:gym) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1953 | Rolle „wettbewerb“ (r1t6:wettbewerb) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1947 | Rolle „markt_lehre“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1948 | Rolle „bewohner“ (r1t0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1949 | Rolle „faehre“ (r1t5:hafen) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1950 | Rolle „tausch“ (r1t0:heal) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1951 | Rolle „wettbewerb“ (r1t6:wettbewerb) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1952 | Rolle „fossil“ (r1t0:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1953 | Rolle „arenatipp“ (r1t1:gym) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1954 | Rolle „zucht“ (r1t2:zucht) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1955 | Rolle „markt_steine“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1956 | Rolle „ankauf“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1957 | Rolle „hotel“ (r1t5:hotel) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1958 | Rolle „mama“ (r1t0:heim) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1959 | Rolle „spezialladen“ (r1t7:spezial) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1960 | Rolle „ruhmeshalle“ (r1t9:liga) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1961 | Rolle „laden“ (r1t0:shop) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1962 | Rolle „geschenk“ (r1t0:haus0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1963 | Rolle „training“ (r1t1:training) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1964 | Rolle „museum“ (r1t3:museum) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1955 | Rolle „mama“ (r1t0:heim) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1956 | Rolle „markt_steine“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1957 | Rolle „laden“ (r1t0:shop) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1958 | Rolle „geschenk“ (r1t0:haus0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1959 | Rolle „ankauf“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1960 | Rolle „hotel“ (r1t5:hotel) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1961 | Rolle „training“ (r1t1:training) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1962 | Rolle „museum“ (r1t3:museum) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1963 | Rolle „spezialladen“ (r1t7:spezial) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1964 | Rolle „ruhmeshalle“ (r1t9:liga) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1965 | Rolle „markt_halten“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1966 | Rolle „forschung“ (r1t4:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 | 1967 | Rolle „bibliothek“ (r1t6:bibliothek) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
@@ -2291,15 +2291,15 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **2180 Anforder
 |---|---|---|---|
 | 2009 | In der 2D-Welt gibt es keine 3D-Leinwand und kein 3D-Modul wurde geladen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 0 Anfragen |
 | 2010 | Übergangsblende deckt den Wechsel in den Kampf | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
-| 2011 | Modelle Teil 1: alle Arten bewegen sich fehlerfrei | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 522 Arten, 1850 Bewegungen, 0 ungültige Werte |
-| 2012 | Modelle Teil 2: alle Arten bewegen sich fehlerfrei | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 522 Arten, 1881 Bewegungen, 0 ungültige Werte |
+| 2011 | Modelle Teil 2: alle Arten bewegen sich fehlerfrei | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 522 Arten, 1881 Bewegungen, 0 ungültige Werte |
+| 2012 | Modelle Teil 1: alle Arten bewegen sich fehlerfrei | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 522 Arten, 1850 Bewegungen, 0 ungültige Werte |
 | 2013 | Im Kampf läuft die 3D-Bühne | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 11 nachgeladene Module |
 | 2014 | Gerät ohne WebGL: Kampf läuft vollständig in 2D | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
 | 2015 | Nach dem Kampf: 3D beendet, gleiche Stelle in der 2D-Welt | ✅ Erfolgreich getestet | Grafikprüfung im Browser: r1t0:heim,5,5 |
 | 2016 | Grafikkontext verloren: Kampf geht in 2D weiter | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
-| 2017 | … und lässt sich zu Ende spielen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
-| 2018 | Keine Laufzeitfehler im Spielablauf | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
-| 2019 | 18 Kampfplätze nacheinander: Speicher wird freigegeben | ✅ Erfolgreich getestet | Grafikprüfung im Browser: danach 27 Netze, 25 Texturen; Aufbau im Mittel 99 ms, höchstens 537 ms  |
+| 2017 | 18 Kampfplätze nacheinander: Speicher wird freigegeben | ✅ Erfolgreich getestet | Grafikprüfung im Browser: danach 27 Netze, 25 Texturen; Aufbau im Mittel 94 ms, höchstens 451 ms  |
+| 2018 | … und lässt sich zu Ende spielen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
+| 2019 | Keine Laufzeitfehler im Spielablauf | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
 | 2020 | Alle Attacken laufen vollständig ab | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 289 Attacken, längste bis Einschlag 1600 ms   |
 | 2021 | Nach allen Attacken bleiben keine Wirkungen hängen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 0 Abläufe, 0 Netze |
 | 2022 | Vorbei am Gegner: Ausweichen, Treffer, schwerer Treffer, Blocken | 🟦 Bereits umgesetzt | über Bildserien begutachtet; Schönheit ist nicht maschinell bewertbar |

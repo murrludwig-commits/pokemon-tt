@@ -40,3 +40,6 @@ describe('Personen', () => {
   it('Weltfiguren verschiedener Klassen unterscheiden sich auch ohne Farbe', () => { const L = trainersForTest(); expect(new Set(L).size).toBeGreaterThan(L.length * 0.9); });
   it('alte Spielstände ohne Kleidungsangabe bekommen eine gültige Figur', () => { const p = person({ skin: 1, hair: 0, hairStyle: 1, top: '#c33', pants: '#339', hat: null }); expect(p.outfit).toBeTruthy(); expect(p.eye).toMatch(/^#/); expect(p.shoe).toMatch(/^#/); });
 });
+
+import { modelSteps } from '../src/battle3d/models';
+it('Modelle entstehen in kleinen Zeitscheiben statt am Stück', () => { for (const id of [3, 200, 450, 820]) { let n = 0; const g = modelSteps(id, {}, 42); while (!g.next().done) n++; expect(n, String(id)).toBeGreaterThan(60); } });

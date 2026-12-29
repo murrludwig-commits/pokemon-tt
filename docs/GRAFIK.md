@@ -40,6 +40,14 @@ Ohne WebGL oder bei verlorenem Grafikkontext läuft der Kampf in 2D weiter.
 - Die Auflösung folgt der gemessenen Bildzeit und wird für den nächsten Kampf gemerkt.
 - Vergleich in Softwaregrafik bei gleicher Auflösung: Wiese 775 → 287 ms, Arena 872 → 372 ms je Bild. Werte auf echter Hardware wurden nicht gemessen.
 
+## Realistischer Stil
+- Wählbar unter Einstellungen → Darstellung → 3D-Stil; automatisch nur bei hoher Kampfgrafik.
+- Fell aus 7 bis 12 Hüllen mit einzelnen Haaren, Relief für Schuppen, Haut, Fels und Kleidung, Spiegelung des Himmels, Lichtdurchlass, Rasen aus Halmen, Bäume aus einzelnen Blättern.
+- Preis in Softwaregrafik: rund 40 % mehr Zeit je Bild als Zeichentrick auf hoher Stufe.
+
+## Aussetzer
+Gemessen mit viermal verlangsamtem Prozessor: längster Hänger 240 → 34 ms. Ursachen waren Modellbau am Stück, Neuübersetzen von Grafikprogrammen je Kampf (11 → 2) und häufige Auflösungswechsel. `tests/graphics.test.ts` prüft die Zeitscheiben.
+
 ## Qualitätsstufen
 
 Einstellungen → Anzeige → 3D-Kampfgrafik: Automatisch, Sparsam, Mittel, Hoch. „Automatisch“ wählt nach Gerät und senkt bei niedriger Bildrate Auflösung und Schatten. „Weniger Bewegung“ schaltet Kamerafahrten und Wackeln ab.
