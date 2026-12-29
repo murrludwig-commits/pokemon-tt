@@ -32,4 +32,6 @@ Sechs geheime Champions und acht verborgene Titanen. Hinweise stehen in der Chro
 ## Grenzen
 - Die Simulation prüft Stärkeverhältnisse, ersetzt aber keine Testspieler.
 - Musik entsteht nach Regeln im Browser. Ob sie gefällt, lässt sich nicht automatisch prüfen.
-- Die Kreaturenmodelle entstehen rechnerisch aus 44 Bauplänen. Der Stil ist Zeichentrick-3D, nicht fotorealistisch.
+- Die Kreaturenmodelle entstehen rechnerisch: 44 Baupläne, darauf je Familie und Art eigene Merkmale und ein eigener Körperbau. Kleinster Umrissunterschied zweier Arten 1,4 % der Größe, im Mittel 5,6 % (`tools/formen.ts`).
+- Zwei 3D-Stile: Zeichentrick (leicht) und Realistisch (Fell, Relief, Spiegelung). Fotorealismus auf Filmniveau ist im Browser mit selbst erzeugten Modellen nicht erreicht.
+- Weltmeisterschaft, gemessen mit `tools/wm.ts` (160 Läufe, Level-100-Teams, Computerspieler): 39 % Titel mit ordentlich, 49 % mit sehr gut trainiertem Team; nach vier Titeln rund 10 %.

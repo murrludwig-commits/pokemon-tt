@@ -57,3 +57,11 @@ describe('Abenteuerinhalte', () => {
   it('65 Figuren mit einzigartiger Regel, Kleidung und eigener Musik', () => { const N = REGIONS.flatMap(r => [...r.gyms, ...r.e4, r.champ]); expect(new Set(N.map(n => { const { name, ...r } = FIGUR[n.name].rule; return JSON.stringify(r) + (name ? '' : ''); })).size).toBe(65); const M = N.map(n => { const t = leitmotiv(`motiv|leiter|${n.name}|${n.type}`); return [t.bpm, t.root, t.prog.join(), t.lead, t.seed].join('|'); }); expect(new Set(M).size).toBe(65); const L = N.map((n, i) => JSON.stringify((i % 13 < 8 ? gymTrainer(Math.floor(i / 13) + 1, (i % 13) + 1) : i % 13 < 12 ? eliteTrainer(Math.floor(i / 13) + 1, (i % 13) - 8) : champTrainer(Math.floor(i / 13) + 1)).look)); expect(new Set(L).size).toBe(65); });
   it('Stärke steigt: Arena < Top Vier < Champion, Rückkämpfe sind stärker', () => { for (const r of REGIONS) { const m = (t: { party: Mon[] }) => Math.max(...t.party.map(x => x.lv)); expect(m(eliteTrainer(r.id, 0))).toBeGreaterThanOrEqual(m(gymTrainer(r.id, 8))); expect(m(champTrainer(r.id))).toBeGreaterThanOrEqual(m(eliteTrainer(r.id, 3))); expect(m(gymTrainer(r.id, 3, 10))).toBeGreaterThan(m(gymTrainer(r.id, 3))); } });
 });
+
+import { kampf, spieler } from '../tools/wm';
+import { messen } from '../tools/formen';
+import { wmGegner } from '../src/data/trainers';
+describe('Gemessene Qualität', () => {
+  it('Weltmeisterschaft: schaffbar, aber anspruchsvoll, und mit jedem Titel schwerer', () => { const lauf = (titel: number) => { let w = 0; for (let i = 0; i < 60; i++) { const p = spieler(i, 100, 4), T = wmGegner(titel); if (T.every((t, k) => kampf(p, t, i * 7 + k, 4))) w++; } return w / 60; }; const a = lauf(0), b = lauf(4); expect(a).toBeGreaterThan(0.3); expect(a).toBeLessThan(0.7); expect(b).toBeLessThan(a); }, 60000);
+  it('alle 1.044 Körper unterscheiden sich auch ohne Farbe', () => { const N = messen(); expect(N.length).toBe(1044); expect(N[0].d).toBeGreaterThan(0.01); expect(N[Math.floor(N.length / 2)].d).toBeGreaterThan(0.045); }, 60000);
+});

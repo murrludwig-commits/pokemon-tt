@@ -1,0 +1,13 @@
+/** Balance-Messung der Weltmeisterschaft: verschiedene Teams auf Level 100, drei Heilgegenstände je Kampf, Heilung zwischen den Runden. Aufruf: npx vite-node tools/wm.ts [Läufe] [Bonus] */
+import { Battle } from '../src/battle/engine';
+import { chooseActions, chooseReplacement } from '../src/battle/ai';
+import { buildParty, champTrainer, eliteTrainer, gymTrainer, shape, wmGegner, Trainer } from '../src/data/trainers';
+import { REGIONS } from '../src/data/regions';
+import { healMon, Mon } from '../src/systems/creature';
+import { Rng } from '../src/core/rng';
+export function kampf(team: Mon[], t: Trainer, seed: number, ai: number): boolean { team.forEach(healMon); t.party.forEach(healMon); const b = new Battle({ kind: 'liga', seed, me: { party: team, name: 'Ich', ai, items: ['toptrank', 'toptrank', 'toptrank'], mega: true, trans: ['titan', 'kristall'] }, foe: { party: t.party, name: t.name, ai: t.ai, items: t.items, mega: t.mega, trans: t.trans }, rules: { noExp: true, arena: t.rule } }); b.start(); for (let n = 0; !b.over && n < 300; n++) { b.turn(chooseActions(b, 0), chooseActions(b, 1)); for (let g = 0; g < 8 && !b.over; g++) { const p = b.needReplace(0); if (!p.length) break; b.replace(p[0], chooseReplacement(b, 0)); } } return b.over === 'win'; }
+/** Spielerteam: tier 3 = ordentlich trainiert, 4 = sehr gut trainiert */
+export const spieler = (i: number, lv: number, tier: number) => { const r = new Rng(9000 + i), p = buildParty(r, 6, lv, null, 5, tier); shape(p, (['sturm', 'aufbau', 'mauer', 'kombi', 'volltreffer'] as const)[i % 5], undefined, r, tier); return p; };
+export const wm = wmGegner;
+const main = process.argv[1]?.includes('vite-node') || process.argv[1]?.includes('wm'); if (main) { const N = +(process.argv[2] ?? 200), bonus = +(process.argv[3] ?? 0); for (const tier of [3, 4]) { const rd = [0, 0, 0, 0, 0]; let w = 0; for (let i = 0; i < N; i++) { const p = spieler(i, 100, tier); let ok = true; const T = wm(bonus); for (let k = 0; k < 5 && ok; k++) { ok = kampf(p, T[k], i * 7 + k, tier); if (ok) rd[k]++; } if (ok) w++; } console.log(`Training ${tier}: Titel ${((w / N) * 100).toFixed(1)} % · Überstanden je Runde ${rd.map((x, k) => `${k + 1}: ${(x / (k ? rd[k - 1] || 1 : N) * 100).toFixed(0)} %`).join(' ')}`); }
+  for (const [n, f] of [['Arena 8', (r: number) => gymTrainer(r, 8)], ['Top Vier 1', (r: number) => eliteTrainer(r, 0)], ['Champion', (r: number) => champTrainer(r)]] as const) console.log(n, REGIONS.map(R => { const t0 = f(R.id), lv = Math.max(...t0.party.map(m => m.lv)); let w = 0; for (let i = 0; i < 100; i++) if (kampf(spieler(i, Math.min(100, lv), 3).slice(0, Math.max(4, t0.party.length)), f(R.id), i * 3 + R.id, 3)) w++; return `${R.name} ${w} %`; }).join(' · ')); }
