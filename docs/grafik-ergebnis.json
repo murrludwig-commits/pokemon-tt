@@ -13,14 +13,14 @@
    "wert": ""
   },
   {
-   "pruefung": "Modelle Teil 1: alle Arten bewegen sich fehlerfrei",
-   "ok": true,
-   "wert": "522 Arten, 1850 Bewegungen, 0 ungültige Werte"
-  },
-  {
    "pruefung": "Modelle Teil 2: alle Arten bewegen sich fehlerfrei",
    "ok": true,
    "wert": "522 Arten, 1881 Bewegungen, 0 ungültige Werte"
+  },
+  {
+   "pruefung": "Modelle Teil 1: alle Arten bewegen sich fehlerfrei",
+   "ok": true,
+   "wert": "522 Arten, 1850 Bewegungen, 0 ungültige Werte"
   },
   {
    "pruefung": "Im Kampf läuft die 3D-Bühne",
@@ -53,6 +53,11 @@
    "wert": ""
   },
   {
+   "pruefung": "18 Kampfplätze nacheinander: Speicher wird freigegeben",
+   "ok": true,
+   "wert": "danach 27 Netze, 25 Texturen; Aufbau im Mittel 119 ms, höchstens 685 ms "
+  },
+  {
    "pruefung": "Alle Attacken laufen vollständig ab",
    "ok": true,
    "wert": "289 Attacken, längste bis Einschlag 1600 ms  "
@@ -61,11 +66,6 @@
    "pruefung": "Nach allen Attacken bleiben keine Wirkungen hängen",
    "ok": true,
    "wert": "0 Abläufe, 0 Netze"
-  },
-  {
-   "pruefung": "18 Kampfplätze nacheinander: Speicher wird freigegeben",
-   "ok": true,
-   "wert": "danach 16 Netze, 24 Texturen; Aufbau im Mittel 226 ms, höchstens 962 ms "
   }
  ]
 }

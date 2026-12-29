@@ -63,3 +63,4 @@ body:has(.fenster) #toasts{top:auto;bottom:12px}
 #joy .r2{left:32.5%;top:0;border-bottom:0;border-radius:12px 12px 0 0}#joy .r0{left:32.5%;bottom:0;border-top:0;border-radius:0 0 12px 12px}#joy .r0::after{rotate:180deg;translate:-50% -28%}
 #joy .r1,#joy .r3{width:36%;height:35%;top:32.5%}#joy .r1{left:0;border-right:0;border-radius:12px 0 0 12px}#joy .r3{right:0;border-left:0;border-radius:0 12px 12px 0}#joy .r1::after{rotate:-90deg;translate:-72% -50%}#joy .r3::after{rotate:90deg;translate:-28% -50%}
 #joy .arm.an{background:#e2574a;filter:brightness(1.1)}
+@media(max-width:699px){.wetter{left:auto!important;right:8px!important;top:14px!important;transform:none!important;translate:none!important;font-size:.85em}}

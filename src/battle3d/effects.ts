@@ -22,6 +22,9 @@ export type Mode = 'strahl' | 'schild' | 'wirbel' | 'welle' | 'ring' | 'kugel' |
 const MODES: Mode[] = ['strahl', 'schild', 'wirbel', 'welle', 'ring', 'kugel', 'hieb', 'rune', 'fleck', 'risse'];
 export interface Host { shake(a: number): void; flash(c: number, a: number): void; light(p: THREE.Vector3, c: number, i: number, ms: number): void; sfx(n: string): void }
 interface Task { t: number; d: number; f: (k: number, t: number) => void; ok: () => void }
+/** Je ein Muster jedes Effektmaterials bleibt für immer erhalten. Sonst löscht der Grafiktreiber das Programm nach jeder Attacke und übersetzt es bei der nächsten neu – das war der große Ruckler. */
+let stock: THREE.Group | null = null;
+export function effectStock(fx: Effects): THREE.Group { if (stock) return stock; stock = new THREE.Group(); stock.visible = false; const g = new THREE.BoxGeometry(0.01, 0.01, 0.01); for (const m of [fx.energy('strahl', 0, 0), fx.energy('schild', 0, 0), fx.solid(0xffffff), fx.solid(0xffffff, { transparent: true }), new THREE.MeshBasicMaterial({ color: 0xffffff }), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false })]) { fx.forget(m); stock.add(new THREE.Mesh(g, m)); } return stock; }
 export class Effects {
   tasks: Task[] = []; t = 0; root = new THREE.Group(); private geo: Record<string, THREE.BufferGeometry>; private mats = new Set<THREE.Material>(); rate = 1; /** Am hellen Tag weniger aufhellen, damit Farben satt bleiben */ bright = 1;
   constructor(public p: Particles, public host: Host) {
@@ -34,8 +37,9 @@ export class Effects {
   update(dt: number) { this.t += dt / 1000; for (const m of this.mats) if ((m as any).uniforms?.uT) (m as any).uniforms.uT.value = this.t; const d = dt * this.rate; for (const k of [...this.tasks]) { k.t += d; const q = Math.min(1, k.t / k.d); k.f(q, k.t); if (q >= 1) { this.tasks.splice(this.tasks.indexOf(k), 1); k.ok(); } } this.p.update(dt * Math.min(2, this.rate)); }
   dispose() { for (const k of this.tasks) k.ok(); this.tasks = []; for (const g of Object.values(this.geo)) g.dispose(); for (const m of this.mats) m.dispose(); this.root.removeFromParent(); this.p.dispose(); }
   /* ---- Bausteine ---- */
+  forget(m: THREE.Material) { this.mats.delete(m); }
   energy(mode: Mode, c1: number, c2: number, add = 0.8): THREE.ShaderMaterial { const m = new THREE.ShaderMaterial({ vertexShader: EV, fragmentShader: EF, uniforms: { uT: { value: this.t }, uMode: { value: MODES.indexOf(mode) }, uA: { value: 1 }, uAdd: { value: add * this.bright }, c1: { value: new THREE.Color().setHex(c1).convertLinearToSRGB() }, c2: { value: new THREE.Color().setHex(c2).convertLinearToSRGB() } }, transparent: true, depthWrite: false, side: mode === 'strahl' || mode === 'kugel' ? THREE.FrontSide : THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); this.mats.add(m); return m; }
-  solid(c: number, o: THREE.MeshStandardMaterialParameters = {}) { const m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.75, flatShading: true, ...o }); this.mats.add(m); return m; }
+  solid(c: number, o: THREE.MeshStandardMaterialParameters = {}) { const { roughness, metalness, ...p } = o as any; void roughness; void metalness; const m = new THREE.MeshLambertMaterial({ color: c, flatShading: true, ...p }); this.mats.add(m); return m; }
   mesh(g: string, m: THREE.Material, p: THREE.Vector3, s: number | [number, number, number] = 1): THREE.Mesh { const x = new THREE.Mesh(this.geo[g], m); x.position.copy(p); Array.isArray(s) ? x.scale.set(...s) : x.scale.setScalar(s); if (!(m as any).transparent) x.castShadow = true; this.root.add(x); return x; }
   kill(x: THREE.Mesh) { x.removeFromParent(); const m = x.material as THREE.Material; this.mats.delete(m); m.dispose(); }
   /** Netz zeigen, Verlauf berechnen, aufräumen */
