@@ -24,6 +24,8 @@ export function unpack(r: SaveRec): State { if (hash(r.data) !== r.sum) throw ne
 export function migrate(s: State): State {
   const d = newState(s.slot ?? 0, s.name ?? 'Reisende', s.look, s.rival ?? 'Juna', s.seed); for (const k of Object.keys(d) as (keyof State)[]) if (s[k] === undefined || s[k] === null && k !== 'eggReady') (s as any)[k] = d[k]; while (s.boxes.length < 12) s.boxes.push(newBox(s.boxes.length));
   const fix = (m: Mon | null): Mon | null => { if (!m || !SPECIES[m.sp - 1]) return null; m.moves = (m.moves ?? []).filter(x => MOVES[x.id]); if (!m.moves.length) m.moves = movesAt(m.sp, m.lv); if (m.item && !ITEMS[m.item]) m.item = undefined; m.lv = Math.min(100, Math.max(1, m.lv)); const mx = maxHp(m); if (!(m.hp >= 0)) m.hp = mx; m.hp = Math.min(m.hp, mx); return m; };
+  // Nachträgliche Schlüsselgegenstände: Orden, die vor der Erweiterung gewonnen wurden
+  for (const [b, i] of [['2:4', 'titanensiegel'], ['3:4', 'elementkristall']]) if (s.badges?.includes(b) && !s.bag[i]) s.bag[i] = 1; if (s.flags?.einklang && !s.bag.urband) s.bag.urband = 1;
   s.party = s.party.map(fix).filter((m): m is Mon => !!m).slice(0, 6); s.boxes.forEach(b => { b.slots = b.slots.map(fix); }); s.daycare = s.daycare.map(fix); for (const k of Object.keys(s.bag)) if (!ITEMS[k] || !(s.bag[k] > 0)) delete s.bag[k]; s.v = VERSION; return s;
 }
 let chain: Promise<unknown> = Promise.resolve();

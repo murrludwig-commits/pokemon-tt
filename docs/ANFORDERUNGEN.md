@@ -1,15 +1,15 @@
 # Entwicklungs-Checkliste
 
-Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **1646 Anforderungen** am echten Spielinhalt.
+Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **2179 Anforderungen** am echten Spielinhalt.
 „Erfolgreich getestet“ heißt: Eine automatische Prüfung lief gerade fehlerfrei. „Bereits umgesetzt“ heißt: eingebaut, aber ohne eigenen automatischen Nachweis.
 
 | Status | Anzahl |
 |---|---|
-| ✅ Erfolgreich getestet | 1601 |
-| 🟦 Bereits umgesetzt | 35 |
+| ✅ Erfolgreich getestet | 2066 |
+| 🟦 Bereits umgesetzt | 102 |
 | 🟨 In Bearbeitung | 1 |
 | ⬜ Noch offen | 9 |
-| 🟥 Fehlerhaft | 0 |
+| 🟥 Fehlerhaft | 1 |
 
 ## Bereiche
 
@@ -18,23 +18,34 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **1646 Anforder
 | Welt und Regionen | 80 | 1 | 0 | 0 | 0 |
 | Städte und Orte | 214 | 0 | 0 | 0 | 0 |
 | Routen | 108 | 0 | 0 | 0 | 0 |
-| Höhlen, Tiefen und Geheimgebiete | 56 | 0 | 0 | 0 | 0 |
+| Höhlen, Tiefen und Geheimgebiete | 59 | 0 | 0 | 0 | 0 |
 | Kreaturen | 51 | 0 | 0 | 0 | 0 |
 | Typen | 37 | 0 | 0 | 0 | 0 |
 | Attacken | 90 | 0 | 0 | 0 | 0 |
 | Fähigkeiten | 108 | 0 | 0 | 0 | 0 |
 | Entwicklungen | 18 | 0 | 0 | 0 | 0 |
 | Formen | 13 | 0 | 0 | 0 | 0 |
-| Legendäre Lumis | 60 | 0 | 0 | 0 | 0 |
+| Legendäre Lumis | 120 | 0 | 0 | 0 | 0 |
 | Fangsystem | 24 | 0 | 0 | 0 | 0 |
 | Inventar | 12 | 0 | 0 | 0 | 0 |
 | Wirtschaft | 12 | 0 | 0 | 0 | 0 |
 | Trainer | 24 | 0 | 0 | 0 | 0 |
 | Arenen | 80 | 0 | 0 | 0 | 0 |
 | Liga | 25 | 0 | 0 | 1 | 0 |
+| Arenaleitungen | 160 | 0 | 0 | 0 | 0 |
+| Top Vier | 79 | 0 | 0 | 0 | 1 |
+| Champions | 20 | 0 | 0 | 0 | 0 |
+| Arenarätsel | 80 | 0 | 0 | 0 | 0 |
+| Organisationen | 6 | 0 | 0 | 0 | 0 |
+| Kapitel der Organisationen | 9 | 24 | 0 | 0 | 0 |
+| Verborgene Titanen | 0 | 8 | 0 | 0 | 0 |
+| Geheime Champions | 0 | 6 | 0 | 0 | 0 |
+| Turniere | 0 | 13 | 0 | 0 | 0 |
+| Verwandlungen | 18 | 16 | 0 | 0 | 0 |
+| Element-Kombinationen | 16 | 0 | 0 | 0 | 0 |
 | Hauptgeschichte | 71 | 0 | 0 | 0 | 0 |
 | Nebenmissionen | 128 | 0 | 0 | 0 | 0 |
-| Erfolge und Sammlungen | 108 | 0 | 0 | 0 | 0 |
+| Erfolge und Sammlungen | 122 | 0 | 0 | 0 | 0 |
 | Musik und Klang | 29 | 7 | 0 | 0 | 0 |
 | Kampfsystem | 29 | 3 | 0 | 0 | 0 |
 | Speichern | 7 | 0 | 0 | 0 | 0 |
@@ -56,6 +67,7 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **1646 Anforder
 
 ## Noch offen, in Bearbeitung oder fehlerhaft
 
+- 🟥 Fehlerhaft: Top Vier – Meister Albrecht: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf (Datenprüfung)
 - ⬜ Noch offen: Grafik: 3D-Kämpfe – Bildrate auf echten Handys und Grafikkarten gemessen (hier stand nur Softwaregrafik zur Verfügung)
 - ⬜ Noch offen: Grafik: 3D-Kämpfe – Jede Kreatur einzeln von Hand modelliert (1044 einmalige Modelle entstehen rechnerisch aus 44 von Hand entworfenen Bauplänen plus Familienmerkmalen)
 - ⬜ Noch offen: Geräte und Bedienung – Test auf echtem iPhone und iPad (Safari) (nur in Chromium mit simuliertem Touch geprüft)
@@ -545,1360 +557,1948 @@ Diese Datei wird mit `npm run anforderungen` erzeugt. Sie prüft **1646 Anforder
 | 457 | Umgekehrter Wald (r6m2): Karte begehbar, alle Übergänge erreichbar | ✅ Erfolgreich getestet | Wegsuche |
 | 458 | Uhrwerk der Stille (r6m3): Karte begehbar, alle Übergänge erreichbar | ✅ Erfolgreich getestet | Wegsuche |
 | 459 | Herz des Nichts (r6m4): Karte begehbar, alle Übergänge erreichbar | ✅ Erfolgreich getestet | Wegsuche |
+| 460 | Verklungene Stadt · Tor (r6v): Karte begehbar, alle Übergänge erreichbar | ✅ Erfolgreich getestet | Wegsuche |
+| 461 | Verklungene Stadt · Chorhallen (r6vb1): Karte begehbar, alle Übergänge erreichbar | ✅ Erfolgreich getestet | Wegsuche |
+| 462 | Verklungene Stadt · Resonator (r6vb2): Karte begehbar, alle Übergänge erreichbar | ✅ Erfolgreich getestet | Wegsuche |
 
 ## Kreaturen
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 460 | Über 1.000 eigenständige Kreaturen | ✅ Erfolgreich getestet | Datenprüfung |
-| 461 | Jede Kreatur hat: eindeutiger Name | ✅ Erfolgreich getestet | Datenprüfung |
-| 462 | Jede Kreatur hat: Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
-| 463 | Jede Kreatur hat: Hintergrundgeschichte | ✅ Erfolgreich getestet | Datenprüfung |
-| 464 | Jede Kreatur hat: Größe und Gewicht | ✅ Erfolgreich getestet | Datenprüfung |
-| 465 | Jede Kreatur hat: sechs Basiswerte | ✅ Erfolgreich getestet | Datenprüfung |
-| 466 | Jede Kreatur hat: Fähigkeiten einschließlich einer verborgenen | ✅ Erfolgreich getestet | Datenprüfung |
-| 467 | Jede Kreatur hat: Attackenliste | ✅ Erfolgreich getestet | Datenprüfung |
-| 468 | Jede Kreatur hat: Fundort oder Erhalt im Spiel | ✅ Erfolgreich getestet | Datenprüfung |
-| 469 | Jede Kreatur hat: Zuchtgruppe | ✅ Erfolgreich getestet | Datenprüfung |
-| 470 | Jede Kreatur hat: Fanghinweis | ✅ Erfolgreich getestet | Datenprüfung |
-| 471 | Jede Kreatur hat: Geschlechterverteilung | ✅ Erfolgreich getestet | Datenprüfung |
-| 472 | Jede Kreatur hat: eigener Bauplan mit eigenem Startwert für die Grafik | ✅ Erfolgreich getestet | Datenprüfung |
-| 473 | Grünmark: Seltenheitsstufe Gewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 474 | Grünmark: Seltenheitsstufe Ungewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 475 | Grünmark: Seltenheitsstufe Selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 476 | Grünmark: Seltenheitsstufe Sehr selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 477 | Korallia: Seltenheitsstufe Gewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 478 | Korallia: Seltenheitsstufe Ungewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 479 | Korallia: Seltenheitsstufe Selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 480 | Korallia: Seltenheitsstufe Sehr selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 481 | Sandrakesh: Seltenheitsstufe Gewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 482 | Sandrakesh: Seltenheitsstufe Ungewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 483 | Sandrakesh: Seltenheitsstufe Selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 484 | Sandrakesh: Seltenheitsstufe Sehr selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 485 | Nordhjelm: Seltenheitsstufe Gewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 486 | Nordhjelm: Seltenheitsstufe Ungewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 487 | Nordhjelm: Seltenheitsstufe Selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 488 | Nordhjelm: Seltenheitsstufe Sehr selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 489 | Zentralis: Seltenheitsstufe Gewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 490 | Zentralis: Seltenheitsstufe Ungewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 491 | Zentralis: Seltenheitsstufe Selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 492 | Zentralis: Seltenheitsstufe Sehr selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
-| 493 | Mindestens 25 Lumis vom Typ Neutral | ✅ Erfolgreich getestet | Datenprüfung |
-| 494 | Mindestens 25 Lumis vom Typ Glut | ✅ Erfolgreich getestet | Datenprüfung |
-| 495 | Mindestens 25 Lumis vom Typ Flut | ✅ Erfolgreich getestet | Datenprüfung |
-| 496 | Mindestens 25 Lumis vom Typ Flora | ✅ Erfolgreich getestet | Datenprüfung |
-| 497 | Mindestens 25 Lumis vom Typ Blitz | ✅ Erfolgreich getestet | Datenprüfung |
-| 498 | Mindestens 25 Lumis vom Typ Frost | ✅ Erfolgreich getestet | Datenprüfung |
-| 499 | Mindestens 25 Lumis vom Typ Kraft | ✅ Erfolgreich getestet | Datenprüfung |
-| 500 | Mindestens 25 Lumis vom Typ Gift | ✅ Erfolgreich getestet | Datenprüfung |
-| 501 | Mindestens 25 Lumis vom Typ Erde | ✅ Erfolgreich getestet | Datenprüfung |
-| 502 | Mindestens 25 Lumis vom Typ Wind | ✅ Erfolgreich getestet | Datenprüfung |
-| 503 | Mindestens 25 Lumis vom Typ Psyche | ✅ Erfolgreich getestet | Datenprüfung |
-| 504 | Mindestens 25 Lumis vom Typ Chitin | ✅ Erfolgreich getestet | Datenprüfung |
-| 505 | Mindestens 25 Lumis vom Typ Fels | ✅ Erfolgreich getestet | Datenprüfung |
-| 506 | Mindestens 25 Lumis vom Typ Spuk | ✅ Erfolgreich getestet | Datenprüfung |
-| 507 | Mindestens 25 Lumis vom Typ Drache | ✅ Erfolgreich getestet | Datenprüfung |
-| 508 | Mindestens 25 Lumis vom Typ Schatten | ✅ Erfolgreich getestet | Datenprüfung |
-| 509 | Mindestens 25 Lumis vom Typ Metall | ✅ Erfolgreich getestet | Datenprüfung |
-| 510 | Mindestens 25 Lumis vom Typ Licht | ✅ Erfolgreich getestet | Datenprüfung |
+| 463 | Über 1.000 eigenständige Kreaturen | ✅ Erfolgreich getestet | Datenprüfung |
+| 464 | Jede Kreatur hat: eindeutiger Name | ✅ Erfolgreich getestet | Datenprüfung |
+| 465 | Jede Kreatur hat: Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
+| 466 | Jede Kreatur hat: Hintergrundgeschichte | ✅ Erfolgreich getestet | Datenprüfung |
+| 467 | Jede Kreatur hat: Größe und Gewicht | ✅ Erfolgreich getestet | Datenprüfung |
+| 468 | Jede Kreatur hat: sechs Basiswerte | ✅ Erfolgreich getestet | Datenprüfung |
+| 469 | Jede Kreatur hat: Fähigkeiten einschließlich einer verborgenen | ✅ Erfolgreich getestet | Datenprüfung |
+| 470 | Jede Kreatur hat: Attackenliste | ✅ Erfolgreich getestet | Datenprüfung |
+| 471 | Jede Kreatur hat: Fundort oder Erhalt im Spiel | ✅ Erfolgreich getestet | Datenprüfung |
+| 472 | Jede Kreatur hat: Zuchtgruppe | ✅ Erfolgreich getestet | Datenprüfung |
+| 473 | Jede Kreatur hat: Fanghinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 474 | Jede Kreatur hat: Geschlechterverteilung | ✅ Erfolgreich getestet | Datenprüfung |
+| 475 | Jede Kreatur hat: eigener Bauplan mit eigenem Startwert für die Grafik | ✅ Erfolgreich getestet | Datenprüfung |
+| 476 | Grünmark: Seltenheitsstufe Gewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 477 | Grünmark: Seltenheitsstufe Ungewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 478 | Grünmark: Seltenheitsstufe Selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 479 | Grünmark: Seltenheitsstufe Sehr selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 480 | Korallia: Seltenheitsstufe Gewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 481 | Korallia: Seltenheitsstufe Ungewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 482 | Korallia: Seltenheitsstufe Selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 483 | Korallia: Seltenheitsstufe Sehr selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 484 | Sandrakesh: Seltenheitsstufe Gewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 485 | Sandrakesh: Seltenheitsstufe Ungewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 486 | Sandrakesh: Seltenheitsstufe Selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 487 | Sandrakesh: Seltenheitsstufe Sehr selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 488 | Nordhjelm: Seltenheitsstufe Gewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 489 | Nordhjelm: Seltenheitsstufe Ungewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 490 | Nordhjelm: Seltenheitsstufe Selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 491 | Nordhjelm: Seltenheitsstufe Sehr selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 492 | Zentralis: Seltenheitsstufe Gewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 493 | Zentralis: Seltenheitsstufe Ungewöhnlich ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 494 | Zentralis: Seltenheitsstufe Selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 495 | Zentralis: Seltenheitsstufe Sehr selten ist vertreten | ✅ Erfolgreich getestet | Datenprüfung |
+| 496 | Mindestens 25 Lumis vom Typ Neutral | ✅ Erfolgreich getestet | Datenprüfung |
+| 497 | Mindestens 25 Lumis vom Typ Glut | ✅ Erfolgreich getestet | Datenprüfung |
+| 498 | Mindestens 25 Lumis vom Typ Flut | ✅ Erfolgreich getestet | Datenprüfung |
+| 499 | Mindestens 25 Lumis vom Typ Flora | ✅ Erfolgreich getestet | Datenprüfung |
+| 500 | Mindestens 25 Lumis vom Typ Blitz | ✅ Erfolgreich getestet | Datenprüfung |
+| 501 | Mindestens 25 Lumis vom Typ Frost | ✅ Erfolgreich getestet | Datenprüfung |
+| 502 | Mindestens 25 Lumis vom Typ Kraft | ✅ Erfolgreich getestet | Datenprüfung |
+| 503 | Mindestens 25 Lumis vom Typ Gift | ✅ Erfolgreich getestet | Datenprüfung |
+| 504 | Mindestens 25 Lumis vom Typ Erde | ✅ Erfolgreich getestet | Datenprüfung |
+| 505 | Mindestens 25 Lumis vom Typ Wind | ✅ Erfolgreich getestet | Datenprüfung |
+| 506 | Mindestens 25 Lumis vom Typ Psyche | ✅ Erfolgreich getestet | Datenprüfung |
+| 507 | Mindestens 25 Lumis vom Typ Chitin | ✅ Erfolgreich getestet | Datenprüfung |
+| 508 | Mindestens 25 Lumis vom Typ Fels | ✅ Erfolgreich getestet | Datenprüfung |
+| 509 | Mindestens 25 Lumis vom Typ Spuk | ✅ Erfolgreich getestet | Datenprüfung |
+| 510 | Mindestens 25 Lumis vom Typ Drache | ✅ Erfolgreich getestet | Datenprüfung |
+| 511 | Mindestens 25 Lumis vom Typ Schatten | ✅ Erfolgreich getestet | Datenprüfung |
+| 512 | Mindestens 25 Lumis vom Typ Metall | ✅ Erfolgreich getestet | Datenprüfung |
+| 513 | Mindestens 25 Lumis vom Typ Licht | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Typen
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 511 | Neutral: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 512 | Neutral: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 513 | Glut: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 514 | Glut: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 515 | Flut: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 516 | Flut: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 517 | Flora: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 518 | Flora: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 519 | Blitz: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 520 | Blitz: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 521 | Frost: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 522 | Frost: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 523 | Kraft: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 524 | Kraft: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 525 | Gift: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 526 | Gift: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 527 | Erde: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 528 | Erde: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 529 | Wind: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 530 | Wind: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 531 | Psyche: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 532 | Psyche: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 533 | Chitin: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 534 | Chitin: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 535 | Fels: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 536 | Fels: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 537 | Spuk: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 538 | Spuk: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 539 | Drache: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 540 | Drache: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 541 | Schatten: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 542 | Schatten: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 543 | Metall: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 544 | Metall: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 545 | Licht: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
-| 546 | Licht: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
-| 547 | Immunitäten vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 514 | Neutral: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 515 | Neutral: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 516 | Glut: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 517 | Glut: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 518 | Flut: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 519 | Flut: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 520 | Flora: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 521 | Flora: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 522 | Blitz: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 523 | Blitz: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 524 | Frost: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 525 | Frost: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 526 | Kraft: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 527 | Kraft: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 528 | Gift: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 529 | Gift: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 530 | Erde: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 531 | Erde: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 532 | Wind: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 533 | Wind: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 534 | Psyche: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 535 | Psyche: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 536 | Chitin: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 537 | Chitin: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 538 | Fels: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 539 | Fels: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 540 | Spuk: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 541 | Spuk: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 542 | Drache: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 543 | Drache: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 544 | Schatten: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 545 | Schatten: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 546 | Metall: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 547 | Metall: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 548 | Licht: hat Schwächen | ✅ Erfolgreich getestet | Datenprüfung |
+| 549 | Licht: hat Resistenzen oder Immunitäten | ✅ Erfolgreich getestet | Datenprüfung |
+| 550 | Immunitäten vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Attacken
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 548 | Neutral: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 549 | Neutral: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 550 | Neutral: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 551 | Neutral: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 552 | Glut: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 553 | Glut: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 554 | Glut: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 555 | Glut: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 556 | Flut: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 557 | Flut: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 558 | Flut: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 559 | Flut: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 560 | Flora: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 561 | Flora: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 562 | Flora: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 563 | Flora: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 564 | Blitz: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 565 | Blitz: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 566 | Blitz: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 567 | Blitz: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 568 | Frost: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 569 | Frost: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 570 | Frost: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 571 | Frost: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 572 | Kraft: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 573 | Kraft: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 574 | Kraft: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 575 | Kraft: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 576 | Gift: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 577 | Gift: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 578 | Gift: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 579 | Gift: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 580 | Erde: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 581 | Erde: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 582 | Erde: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 583 | Erde: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 584 | Wind: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 585 | Wind: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 586 | Wind: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 587 | Wind: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 588 | Psyche: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 589 | Psyche: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 590 | Psyche: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 591 | Psyche: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 592 | Chitin: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 593 | Chitin: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 594 | Chitin: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 595 | Chitin: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 596 | Fels: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 597 | Fels: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 598 | Fels: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 599 | Fels: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 600 | Spuk: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 601 | Spuk: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 602 | Spuk: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 603 | Spuk: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 604 | Drache: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 605 | Drache: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 606 | Drache: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 607 | Drache: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 608 | Schatten: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 609 | Schatten: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 610 | Schatten: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 611 | Schatten: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 612 | Metall: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 613 | Metall: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 614 | Metall: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 615 | Metall: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 616 | Licht: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
-| 617 | Licht: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 618 | Licht: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 619 | Licht: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 620 | Mechanik Mehrfachtreffer vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 621 | Mechanik Flächeneffekt vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 622 | Mechanik Priorität vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 623 | Mechanik Rückstoß vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 624 | Mechanik Heilung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 625 | Mechanik Wetteränderung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 626 | Mechanik Terrainänderung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 627 | Mechanik Statusveränderung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 628 | Mechanik Eigene Werteveränderung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 629 | Mechanik Gegnerische Werteveränderung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 630 | Mechanik Schutz vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 631 | Mechanik Lebensentzug vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 632 | Mechanik Aufladen vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 633 | Mechanik Angriff mit Wechsel vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 634 | Mechanik Verwirrung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 635 | Mechanik Fallen vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 636 | Mechanik Schilde vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
-| 637 | Mechanik Egelsamen vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 551 | Neutral: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 552 | Neutral: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 553 | Neutral: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 554 | Neutral: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 555 | Glut: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 556 | Glut: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 557 | Glut: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 558 | Glut: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 559 | Flut: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 560 | Flut: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 561 | Flut: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 562 | Flut: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 563 | Flora: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 564 | Flora: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 565 | Flora: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 566 | Flora: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 567 | Blitz: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 568 | Blitz: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 569 | Blitz: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 570 | Blitz: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 571 | Frost: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 572 | Frost: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 573 | Frost: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 574 | Frost: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 575 | Kraft: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 576 | Kraft: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 577 | Kraft: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 578 | Kraft: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 579 | Gift: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 580 | Gift: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 581 | Gift: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 582 | Gift: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 583 | Erde: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 584 | Erde: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 585 | Erde: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 586 | Erde: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 587 | Wind: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 588 | Wind: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 589 | Wind: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 590 | Wind: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 591 | Psyche: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 592 | Psyche: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 593 | Psyche: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 594 | Psyche: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 595 | Chitin: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 596 | Chitin: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 597 | Chitin: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 598 | Chitin: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 599 | Fels: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 600 | Fels: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 601 | Fels: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 602 | Fels: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 603 | Spuk: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 604 | Spuk: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 605 | Spuk: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 606 | Spuk: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 607 | Drache: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 608 | Drache: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 609 | Drache: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 610 | Drache: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 611 | Schatten: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 612 | Schatten: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 613 | Schatten: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 614 | Schatten: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 615 | Metall: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 616 | Metall: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 617 | Metall: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 618 | Metall: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 619 | Licht: mindestens 12 Attacken | ✅ Erfolgreich getestet | Datenprüfung |
+| 620 | Licht: physische Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 621 | Licht: spezielle Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 622 | Licht: Status- Attacke vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 623 | Mechanik Mehrfachtreffer vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 624 | Mechanik Flächeneffekt vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 625 | Mechanik Priorität vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 626 | Mechanik Rückstoß vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 627 | Mechanik Heilung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 628 | Mechanik Wetteränderung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 629 | Mechanik Terrainänderung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 630 | Mechanik Statusveränderung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 631 | Mechanik Eigene Werteveränderung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 632 | Mechanik Gegnerische Werteveränderung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 633 | Mechanik Schutz vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 634 | Mechanik Lebensentzug vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 635 | Mechanik Aufladen vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 636 | Mechanik Angriff mit Wechsel vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 637 | Mechanik Verwirrung vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 638 | Mechanik Fallen vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 639 | Mechanik Schilde vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
+| 640 | Mechanik Egelsamen vorhanden und im Kampf ausführbar | ✅ Erfolgreich getestet | Kampfsimulation |
 
 ## Fähigkeiten
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 638 | Neutral: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 639 | Glut: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 640 | Flut: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 641 | Flora: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 642 | Blitz: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 643 | Frost: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 644 | Kraft: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 645 | Gift: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 646 | Erde: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 647 | Wind: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 648 | Psyche: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 649 | Chitin: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 650 | Fels: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 651 | Spuk: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 652 | Drache: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 653 | Schatten: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 654 | Metall: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 655 | Licht: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
-| 656 | Fähigkeit „Urinstinkt“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 657 | Fähigkeit „Letzte Glut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 658 | Fähigkeit „Strömung“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 659 | Fähigkeit „Wildwuchs“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 660 | Fähigkeit „Überladung“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 661 | Fähigkeit „Eiseskälte“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 662 | Fähigkeit „Kampfgeist“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 663 | Fähigkeit „Giftdrüse“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 664 | Fähigkeit „Erdverbunden“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 665 | Fähigkeit „Aufwind“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 666 | Fähigkeit „Geistesfunke“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 667 | Fähigkeit „Schwarmtrieb“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 668 | Fähigkeit „Felsherz“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 669 | Fähigkeit „Seelenrest“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 670 | Fähigkeit „Drachenblut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 671 | Fähigkeit „Nachtseele“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 672 | Fähigkeit „Hitzestau“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 673 | Fähigkeit „Morgenstern“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 674 | Fähigkeit „Glutfänger“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 675 | Fähigkeit „Schwammhaut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 676 | Fähigkeit „Pflanzenfresser“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 677 | Fähigkeit „Erdungskabel“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 678 | Fähigkeit „Winterfell“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 679 | Fähigkeit „Federkörper“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 680 | Fähigkeit „Giftmagen“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 681 | Fähigkeit „Schwebeflug“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 682 | Fähigkeit „Windreiter“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 683 | Fähigkeit „Reines Herz“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 684 | Fähigkeit „Prismenhaut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 685 | Fähigkeit „Rostfraß“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 686 | Fähigkeit „Sonnenkind“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 687 | Fähigkeit „Regenmacher“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 688 | Fähigkeit „Schneeherz“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 689 | Fähigkeit „Sandatem“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 690 | Fähigkeit „Gewitterseele“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 691 | Fähigkeit „Sternenrufer“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 692 | Fähigkeit „Chlorolauf“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 693 | Fähigkeit „Flossenlauf“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 694 | Fähigkeit „Sandlauf“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 695 | Fähigkeit „Schneelauf“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 696 | Fähigkeit „Regentau“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 697 | Fähigkeit „Eisbad“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 698 | Fähigkeit „Nebelgestalt“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 699 | Fähigkeit „Stromquelle“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 700 | Fähigkeit „Blütenpfad“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 701 | Fähigkeit „Traumweber“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 702 | Fähigkeit „Geistertor“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 703 | Fähigkeit „Bedrohung“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 704 | Fähigkeit „Starrer Blick“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 705 | Fähigkeit „Kaltstart“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 706 | Fähigkeit „Glutkörper“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 707 | Fähigkeit „Statikfell“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 708 | Fähigkeit „Giftstacheln“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 709 | Fähigkeit „Sporenhaut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 710 | Fähigkeit „Dornenkleid“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 711 | Fähigkeit „Wachgeist“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 712 | Fähigkeit „Reinblut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 713 | Fähigkeit „Geschmeidig“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 714 | Fähigkeit „Dickfell“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 715 | Fähigkeit „Gelassenheit“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 716 | Fähigkeit „Panzerung“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 717 | Fähigkeit „Scharfblick“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 718 | Fähigkeit „Zähigkeit“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 719 | Fähigkeit „Typmeister“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 720 | Fähigkeit „Feinschliff“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 721 | Fähigkeit „Schuppenwall“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 722 | Fähigkeit „Steinschädel“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 723 | Fähigkeit „Anlauf“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 724 | Fähigkeit „Siegesrausch“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 725 | Fähigkeit „Seelenrausch“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 726 | Fähigkeit „Trotz“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 727 | Fähigkeit „Klarkörper“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 728 | Fähigkeit „Trommler“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 729 | Fähigkeit „Glücksgriff“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 730 | Fähigkeit „Leidenschaft“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 731 | Fähigkeit „Erneuerung“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 732 | Fähigkeit „Wellenbrecher“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 733 | Fähigkeit „Durchblick“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 734 | Fähigkeit „Teamgeist“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 735 | Fähigkeit „Heilaura“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 736 | Fähigkeit „Reinigung“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 737 | Fähigkeit „Spiegelhaut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 738 | Fähigkeit „Spürnase“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 739 | Fähigkeit „Lockruf“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 740 | Fähigkeit „Lehrmeister“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 741 | Fähigkeit „Unbeirrt“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 742 | Fähigkeit „Fluchtwind“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 743 | Fähigkeit „Schelmenstreich“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 744 | Fähigkeit „Urkraft“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
-| 745 | Fähigkeit „Bollwerk“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 641 | Neutral: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 642 | Glut: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 643 | Flut: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 644 | Flora: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 645 | Blitz: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 646 | Frost: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 647 | Kraft: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 648 | Gift: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 649 | Erde: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 650 | Wind: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 651 | Psyche: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 652 | Chitin: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 653 | Fels: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 654 | Spuk: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 655 | Drache: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 656 | Schatten: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 657 | Metall: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 658 | Licht: typenabhängige Fähigkeit bei wenig KP | ✅ Erfolgreich getestet | Datenprüfung |
+| 659 | Fähigkeit „Urinstinkt“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 660 | Fähigkeit „Letzte Glut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 661 | Fähigkeit „Strömung“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 662 | Fähigkeit „Wildwuchs“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 663 | Fähigkeit „Überladung“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 664 | Fähigkeit „Eiseskälte“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 665 | Fähigkeit „Kampfgeist“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 666 | Fähigkeit „Giftdrüse“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 667 | Fähigkeit „Erdverbunden“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 668 | Fähigkeit „Aufwind“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 669 | Fähigkeit „Geistesfunke“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 670 | Fähigkeit „Schwarmtrieb“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 671 | Fähigkeit „Felsherz“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 672 | Fähigkeit „Seelenrest“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 673 | Fähigkeit „Drachenblut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 674 | Fähigkeit „Nachtseele“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 675 | Fähigkeit „Hitzestau“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 676 | Fähigkeit „Morgenstern“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 677 | Fähigkeit „Glutfänger“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 678 | Fähigkeit „Schwammhaut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 679 | Fähigkeit „Pflanzenfresser“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 680 | Fähigkeit „Erdungskabel“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 681 | Fähigkeit „Winterfell“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 682 | Fähigkeit „Federkörper“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 683 | Fähigkeit „Giftmagen“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 684 | Fähigkeit „Schwebeflug“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 685 | Fähigkeit „Windreiter“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 686 | Fähigkeit „Reines Herz“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 687 | Fähigkeit „Prismenhaut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 688 | Fähigkeit „Rostfraß“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 689 | Fähigkeit „Sonnenkind“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 690 | Fähigkeit „Regenmacher“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 691 | Fähigkeit „Schneeherz“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 692 | Fähigkeit „Sandatem“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 693 | Fähigkeit „Gewitterseele“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 694 | Fähigkeit „Sternenrufer“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 695 | Fähigkeit „Chlorolauf“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 696 | Fähigkeit „Flossenlauf“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 697 | Fähigkeit „Sandlauf“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 698 | Fähigkeit „Schneelauf“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 699 | Fähigkeit „Regentau“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 700 | Fähigkeit „Eisbad“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 701 | Fähigkeit „Nebelgestalt“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 702 | Fähigkeit „Stromquelle“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 703 | Fähigkeit „Blütenpfad“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 704 | Fähigkeit „Traumweber“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 705 | Fähigkeit „Geistertor“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 706 | Fähigkeit „Bedrohung“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 707 | Fähigkeit „Starrer Blick“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 708 | Fähigkeit „Kaltstart“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 709 | Fähigkeit „Glutkörper“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 710 | Fähigkeit „Statikfell“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 711 | Fähigkeit „Giftstacheln“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 712 | Fähigkeit „Sporenhaut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 713 | Fähigkeit „Dornenkleid“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 714 | Fähigkeit „Wachgeist“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 715 | Fähigkeit „Reinblut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 716 | Fähigkeit „Geschmeidig“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 717 | Fähigkeit „Dickfell“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 718 | Fähigkeit „Gelassenheit“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 719 | Fähigkeit „Panzerung“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 720 | Fähigkeit „Scharfblick“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 721 | Fähigkeit „Zähigkeit“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 722 | Fähigkeit „Typmeister“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 723 | Fähigkeit „Feinschliff“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 724 | Fähigkeit „Schuppenwall“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 725 | Fähigkeit „Steinschädel“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 726 | Fähigkeit „Anlauf“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 727 | Fähigkeit „Siegesrausch“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 728 | Fähigkeit „Seelenrausch“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 729 | Fähigkeit „Trotz“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 730 | Fähigkeit „Klarkörper“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 731 | Fähigkeit „Trommler“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 732 | Fähigkeit „Glücksgriff“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 733 | Fähigkeit „Leidenschaft“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 734 | Fähigkeit „Erneuerung“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 735 | Fähigkeit „Wellenbrecher“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 736 | Fähigkeit „Durchblick“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 737 | Fähigkeit „Teamgeist“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 738 | Fähigkeit „Heilaura“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 739 | Fähigkeit „Reinigung“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 740 | Fähigkeit „Spiegelhaut“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 741 | Fähigkeit „Spürnase“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 742 | Fähigkeit „Lockruf“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 743 | Fähigkeit „Lehrmeister“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 744 | Fähigkeit „Unbeirrt“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 745 | Fähigkeit „Fluchtwind“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 746 | Fähigkeit „Schelmenstreich“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 747 | Fähigkeit „Urkraft“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
+| 748 | Fähigkeit „Bollwerk“: Beschreibung, Wirkung und Träger | ✅ Erfolgreich getestet | Datenprüfung + Kampftest |
 
 ## Entwicklungen
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 746 | Entwicklungsart Levelaufstieg kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 747 | Entwicklungsart Entwicklungssteine kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 748 | Entwicklungsart Freundschaft kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 749 | Entwicklungsart Tausch kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 750 | Entwicklungsart Tagsüber kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 751 | Entwicklungsart Nachts kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 752 | Entwicklungsart Wetter kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 753 | Entwicklungsart Bestimmte Orte kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 754 | Entwicklungsart Getragener Gegenstand kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 755 | Entwicklungsart Bestimmte Attacke kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 756 | Entwicklungsart Geschlecht kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 757 | Entwicklungsart Regionale Entwicklung kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 758 | Entwicklungsart Geheime Entwicklung kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
-| 759 | Verzweigte Entwicklungen | ✅ Erfolgreich getestet | Datenprüfung |
-| 760 | Über 400 Entwicklungsfamilien | ✅ Erfolgreich getestet | Datenprüfung |
-| 761 | Dreistufige Ketten vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
-| 762 | Entwicklung bestätigen | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 763 | Entwicklung abbrechen | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 749 | Entwicklungsart Levelaufstieg kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 750 | Entwicklungsart Entwicklungssteine kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 751 | Entwicklungsart Freundschaft kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 752 | Entwicklungsart Tausch kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 753 | Entwicklungsart Tagsüber kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 754 | Entwicklungsart Nachts kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 755 | Entwicklungsart Wetter kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 756 | Entwicklungsart Bestimmte Orte kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 757 | Entwicklungsart Getragener Gegenstand kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 758 | Entwicklungsart Bestimmte Attacke kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 759 | Entwicklungsart Geschlecht kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 760 | Entwicklungsart Regionale Entwicklung kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 761 | Entwicklungsart Geheime Entwicklung kommt vor | ✅ Erfolgreich getestet | Datenprüfung + Regeltest |
+| 762 | Verzweigte Entwicklungen | ✅ Erfolgreich getestet | Datenprüfung |
+| 763 | Über 400 Entwicklungsfamilien | ✅ Erfolgreich getestet | Datenprüfung |
+| 764 | Dreistufige Ketten vorhanden | ✅ Erfolgreich getestet | Datenprüfung |
+| 765 | Entwicklung bestätigen | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 766 | Entwicklung abbrechen | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 
 ## Formen
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 764 | Resonanzform (zeitweilige Verwandlung) vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
-| 765 | Regionalform vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
-| 766 | Alternative Form vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
-| 767 | Elementform vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
-| 768 | Zeitform vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
-| 769 | Wetterform vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
-| 770 | Bossform vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
-| 771 | Regionalformen in Grünmark | ✅ Erfolgreich getestet | Datenprüfung |
-| 772 | Regionalformen in Korallia | ✅ Erfolgreich getestet | Datenprüfung |
-| 773 | Regionalformen in Sandrakesh | ✅ Erfolgreich getestet | Datenprüfung |
-| 774 | Regionalformen in Nordhjelm | ✅ Erfolgreich getestet | Datenprüfung |
-| 775 | Regionalformen in Zentralis | ✅ Erfolgreich getestet | Datenprüfung |
-| 776 | Schillernde Varianten entstehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 767 | Resonanzform (zeitweilige Verwandlung) vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
+| 768 | Regionalform vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
+| 769 | Alternative Form vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
+| 770 | Elementform vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
+| 771 | Zeitform vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
+| 772 | Wetterform vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
+| 773 | Bossform vorhanden, mit eigenen Werten | ✅ Erfolgreich getestet | Datenprüfung |
+| 774 | Regionalformen in Grünmark | ✅ Erfolgreich getestet | Datenprüfung |
+| 775 | Regionalformen in Korallia | ✅ Erfolgreich getestet | Datenprüfung |
+| 776 | Regionalformen in Sandrakesh | ✅ Erfolgreich getestet | Datenprüfung |
+| 777 | Regionalformen in Nordhjelm | ✅ Erfolgreich getestet | Datenprüfung |
+| 778 | Regionalformen in Zentralis | ✅ Erfolgreich getestet | Datenprüfung |
+| 779 | Schillernde Varianten entstehen | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Legendäre Lumis
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 777 | Ursylvan: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 778 | Ursylvan: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 779 | Moorgrimm: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 780 | Moorgrimm: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 781 | Sturmfalkar: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 782 | Sturmfalkar: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 783 | Glocknair: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 784 | Glocknair: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 785 | Maremora: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 786 | Maremora: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 787 | Kahurion: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 788 | Kahurion: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 789 | Tifunax: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 790 | Tifunax: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 791 | Perlantha: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 792 | Perlantha: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 793 | Solkhamon: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 794 | Solkhamon: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 795 | Anubaris: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 796 | Anubaris: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 797 | Dünenwyrm: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 798 | Dünenwyrm: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 799 | Djinnara: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 800 | Djinnara: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 801 | Fimbuldrak: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 802 | Fimbuldrak: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 803 | Nornavelle: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 804 | Nornavelle: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 805 | Jorgrund: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 806 | Jorgrund: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 807 | Fenrakel: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 808 | Fenrakel: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 809 | Zentraxis: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 810 | Zentraxis: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 811 | Voltarion: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 812 | Voltarion: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 813 | Kernmagnar: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 814 | Kernmagnar: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 815 | Smogbert: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 816 | Smogbert: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 817 | Aurelion: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 818 | Aurelion: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 819 | Nihilith: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 820 | Nihilith: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 821 | Chronaris: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 822 | Chronaris: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 823 | Mimoselle: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 824 | Mimoselle: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 825 | Traumtaps: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 826 | Traumtaps: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 827 | Korallux: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 828 | Korallux: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 829 | Scherbengeist: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 830 | Scherbengeist: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 831 | Umkehrix: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 832 | Umkehrix: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 833 | Sekundus: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 834 | Sekundus: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
-| 835 | Primaro: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 836 | Primaro: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 780 | Ursylvan: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 781 | Ursylvan: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 782 | Moorgrimm: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 783 | Moorgrimm: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 784 | Sturmfalkar: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 785 | Sturmfalkar: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 786 | Glocknair: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 787 | Glocknair: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 788 | Maremora: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 789 | Maremora: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 790 | Kahurion: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 791 | Kahurion: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 792 | Tifunax: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 793 | Tifunax: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 794 | Perlantha: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 795 | Perlantha: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 796 | Solkhamon: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 797 | Solkhamon: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 798 | Anubaris: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 799 | Anubaris: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 800 | Dünenwyrm: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 801 | Dünenwyrm: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 802 | Djinnara: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 803 | Djinnara: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 804 | Fimbuldrak: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 805 | Fimbuldrak: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 806 | Nornavelle: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 807 | Nornavelle: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 808 | Jorgrund: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 809 | Jorgrund: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 810 | Fenrakel: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 811 | Fenrakel: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 812 | Zentraxis: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 813 | Zentraxis: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 814 | Voltarion: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 815 | Voltarion: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 816 | Kernmagnar: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 817 | Kernmagnar: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 818 | Smogbert: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 819 | Smogbert: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 820 | Aurelion: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 821 | Aurelion: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 822 | Nihilith: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 823 | Nihilith: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 824 | Chronaris: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 825 | Chronaris: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 826 | Mimoselle: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 827 | Mimoselle: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 828 | Traumtaps: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 829 | Traumtaps: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 830 | Korallux: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 831 | Korallux: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 832 | Scherbengeist: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 833 | Scherbengeist: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 834 | Umkehrix: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 835 | Umkehrix: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 836 | Sekundus: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 837 | Sekundus: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 838 | Primaro: eigener Fundort mit Begegnungspunkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 839 | Primaro: eigene Geschichte und Voraussetzung | ✅ Erfolgreich getestet | Datenprüfung |
+| 840 | Ursylvan: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 841 | Ursylvan: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 842 | Moorgrimm: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 843 | Moorgrimm: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 844 | Sturmfalkar: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 845 | Sturmfalkar: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 846 | Glocknair: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 847 | Glocknair: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 848 | Maremora: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 849 | Maremora: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 850 | Kahurion: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 851 | Kahurion: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 852 | Tifunax: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 853 | Tifunax: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 854 | Perlantha: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 855 | Perlantha: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 856 | Solkhamon: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 857 | Solkhamon: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 858 | Anubaris: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 859 | Anubaris: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 860 | Dünenwyrm: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 861 | Dünenwyrm: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 862 | Djinnara: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 863 | Djinnara: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 864 | Fimbuldrak: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 865 | Fimbuldrak: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 866 | Nornavelle: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 867 | Nornavelle: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 868 | Jorgrund: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 869 | Jorgrund: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 870 | Fenrakel: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 871 | Fenrakel: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 872 | Zentraxis: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 873 | Zentraxis: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 874 | Voltarion: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 875 | Voltarion: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 876 | Kernmagnar: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 877 | Kernmagnar: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 878 | Smogbert: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 879 | Smogbert: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 880 | Aurelion: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 881 | Aurelion: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 882 | Nihilith: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 883 | Nihilith: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 884 | Chronaris: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 885 | Chronaris: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 886 | Mimoselle: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 887 | Mimoselle: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 888 | Traumtaps: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 889 | Traumtaps: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 890 | Korallux: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 891 | Korallux: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 892 | Scherbengeist: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 893 | Scherbengeist: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 894 | Umkehrix: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 895 | Umkehrix: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 896 | Sekundus: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 897 | Sekundus: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 898 | Primaro: eigene Kampfphasen mit Hinweis | ✅ Erfolgreich getestet | Datenprüfung |
+| 899 | Primaro: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Fangsystem
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 837 | Prisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 838 | Glanzprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 839 | Königsprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 840 | Urprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 841 | Nachtprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 842 | Morgenprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 843 | Tauchprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 844 | Netzprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 845 | Eilprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 846 | Geduldsprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 847 | Sammlerprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 848 | Nestprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 849 | Wetterprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 850 | Schwerprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 851 | Traumprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 852 | Freundschaftsprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 853 | Heilprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 854 | Grünmark-Prisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 855 | Korallia-Prisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 856 | Sandrakesh-Prisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 857 | Nordhjelm-Prisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 858 | Zentralis-Prisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 859 | Legendenprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
-| 860 | Fang über die Oberfläche landet in der Sammlung | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 900 | Prisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 901 | Glanzprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 902 | Königsprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 903 | Urprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 904 | Nachtprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 905 | Morgenprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 906 | Tauchprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 907 | Netzprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 908 | Eilprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 909 | Geduldsprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 910 | Sammlerprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 911 | Nestprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 912 | Wetterprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 913 | Schwerprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 914 | Traumprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 915 | Freundschaftsprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 916 | Heilprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 917 | Grünmark-Prisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 918 | Korallia-Prisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 919 | Sandrakesh-Prisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 920 | Nordhjelm-Prisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 921 | Zentralis-Prisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 922 | Legendenprisma: Fangbonus wirkt | ✅ Erfolgreich getestet | Datenprüfung |
+| 923 | Fang über die Oberfläche landet in der Sammlung | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 
 ## Inventar
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 861 | Kategorie „fang“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
-| 862 | Kategorie „heil“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
-| 863 | Kategorie „entwicklung“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
-| 864 | Kategorie „schluessel“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
-| 865 | Kategorie „kampf“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
-| 866 | Kategorie „zucht“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
-| 867 | Kategorie „spezial“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
-| 868 | Kategorie „reise“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
-| 869 | Kategorie „sammel“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
-| 870 | Kategorie „schatz“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
-| 871 | Kategorie „lehre“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
-| 872 | Über 200 Gegenstände | ✅ Erfolgreich getestet | Datenprüfung |
+| 924 | Kategorie „fang“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
+| 925 | Kategorie „heil“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
+| 926 | Kategorie „entwicklung“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
+| 927 | Kategorie „schluessel“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
+| 928 | Kategorie „kampf“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
+| 929 | Kategorie „zucht“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
+| 930 | Kategorie „spezial“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
+| 931 | Kategorie „reise“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
+| 932 | Kategorie „sammel“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
+| 933 | Kategorie „schatz“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
+| 934 | Kategorie „lehre“ enthält Gegenstände mit Beschreibung | ✅ Erfolgreich getestet | Datenprüfung |
+| 935 | Über 200 Gegenstände | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Wirtschaft
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 873 | Grünmark: eigenes Warenangebot | ✅ Erfolgreich getestet | Datenprüfung |
-| 874 | Grünmark: Preise liegen in fairen Grenzen | ✅ Erfolgreich getestet | Datenprüfung |
-| 875 | Korallia: eigenes Warenangebot | ✅ Erfolgreich getestet | Datenprüfung |
-| 876 | Korallia: Preise liegen in fairen Grenzen | ✅ Erfolgreich getestet | Datenprüfung |
-| 877 | Sandrakesh: eigenes Warenangebot | ✅ Erfolgreich getestet | Datenprüfung |
-| 878 | Sandrakesh: Preise liegen in fairen Grenzen | ✅ Erfolgreich getestet | Datenprüfung |
-| 879 | Nordhjelm: eigenes Warenangebot | ✅ Erfolgreich getestet | Datenprüfung |
-| 880 | Nordhjelm: Preise liegen in fairen Grenzen | ✅ Erfolgreich getestet | Datenprüfung |
-| 881 | Zentralis: eigenes Warenangebot | ✅ Erfolgreich getestet | Datenprüfung |
-| 882 | Zentralis: Preise liegen in fairen Grenzen | ✅ Erfolgreich getestet | Datenprüfung |
-| 883 | Kaufen und Verkaufen bucht Geld, Ware und Verlauf | ✅ Erfolgreich getestet | Regeltest |
-| 884 | Schlüsselgegenstände sind unverkäuflich | ✅ Erfolgreich getestet | Datenprüfung |
+| 936 | Grünmark: eigenes Warenangebot | ✅ Erfolgreich getestet | Datenprüfung |
+| 937 | Grünmark: Preise liegen in fairen Grenzen | ✅ Erfolgreich getestet | Datenprüfung |
+| 938 | Korallia: eigenes Warenangebot | ✅ Erfolgreich getestet | Datenprüfung |
+| 939 | Korallia: Preise liegen in fairen Grenzen | ✅ Erfolgreich getestet | Datenprüfung |
+| 940 | Sandrakesh: eigenes Warenangebot | ✅ Erfolgreich getestet | Datenprüfung |
+| 941 | Sandrakesh: Preise liegen in fairen Grenzen | ✅ Erfolgreich getestet | Datenprüfung |
+| 942 | Nordhjelm: eigenes Warenangebot | ✅ Erfolgreich getestet | Datenprüfung |
+| 943 | Nordhjelm: Preise liegen in fairen Grenzen | ✅ Erfolgreich getestet | Datenprüfung |
+| 944 | Zentralis: eigenes Warenangebot | ✅ Erfolgreich getestet | Datenprüfung |
+| 945 | Zentralis: Preise liegen in fairen Grenzen | ✅ Erfolgreich getestet | Datenprüfung |
+| 946 | Kaufen und Verkaufen bucht Geld, Ware und Verlauf | ✅ Erfolgreich getestet | Regeltest |
+| 947 | Schlüsselgegenstände sind unverkäuflich | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Trainer
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 885 | Trainerklasse „Knirps“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 886 | Trainerklasse „Göre“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 887 | Trainerklasse „Käfersammler“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 888 | Trainerklasse „Wanderer“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 889 | Trainerklasse „Fischer“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 890 | Trainerklasse „Forscherin“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 891 | Trainerklasse „Schwimmerin“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 892 | Trainerklasse „Rangerin“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 893 | Trainerklasse „Kampfkünstler“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 894 | Trainerklasse „Vogelfreund“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 895 | Trainerklasse „Medium“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 896 | Trainerklasse „Mechaniker“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 897 | Trainerklasse „Gärtnerin“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 898 | Trainerklasse „Gentleman“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 899 | Trainerklasse „Drachenbändiger“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 900 | Trainerklasse „Eiskunstläuferin“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 901 | Trainerklasse „Nomade“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 902 | Trainerklasse „Ass-Trainerin“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 903 | Trainerklasse „Veteran“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 904 | Trainerklasse „Zwillinge“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 905 | Trainerklasse „Punk“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 906 | Trainerklasse „Ruinenforscher“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 907 | Trainerklasse „Agent der Stille“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
-| 908 | Trainerklasse „Vorstand der Stille“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 948 | Trainerklasse „Knirps“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 949 | Trainerklasse „Göre“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 950 | Trainerklasse „Käfersammler“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 951 | Trainerklasse „Wanderer“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 952 | Trainerklasse „Fischer“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 953 | Trainerklasse „Forscherin“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 954 | Trainerklasse „Schwimmerin“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 955 | Trainerklasse „Rangerin“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 956 | Trainerklasse „Kampfkünstler“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 957 | Trainerklasse „Vogelfreund“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 958 | Trainerklasse „Medium“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 959 | Trainerklasse „Mechaniker“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 960 | Trainerklasse „Gärtnerin“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 961 | Trainerklasse „Gentleman“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 962 | Trainerklasse „Drachenbändiger“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 963 | Trainerklasse „Eiskunstläuferin“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 964 | Trainerklasse „Nomade“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 965 | Trainerklasse „Ass-Trainerin“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 966 | Trainerklasse „Veteran“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 967 | Trainerklasse „Zwillinge“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 968 | Trainerklasse „Punk“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 969 | Trainerklasse „Ruinenforscher“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 970 | Trainerklasse „Agent der Stille“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
+| 971 | Trainerklasse „Vorstand der Stille“: Aussehen, Texte und Lohn | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Arenen
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 909 | Grünmark, 1. Orden: Mirabell mit Team vom Typ Flora | ✅ Erfolgreich getestet | Datenprüfung |
-| 910 | Grünmark, Blattorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 911 | Grünmark, 2. Orden: Kuno mit Team vom Typ Chitin | ✅ Erfolgreich getestet | Datenprüfung |
-| 912 | Grünmark, Waldorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 913 | Grünmark, 3. Orden: Glorina mit Team vom Typ Neutral | ✅ Erfolgreich getestet | Datenprüfung |
-| 914 | Grünmark, Glockenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 915 | Grünmark, 4. Orden: Bertold mit Team vom Typ Fels | ✅ Erfolgreich getestet | Datenprüfung |
-| 916 | Grünmark, Rotfelsorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 917 | Grünmark, 5. Orden: Undine mit Team vom Typ Flut | ✅ Erfolgreich getestet | Datenprüfung |
-| 918 | Grünmark, Spiegelorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 919 | Grünmark, 6. Orden: Falk mit Team vom Typ Wind | ✅ Erfolgreich getestet | Datenprüfung |
-| 920 | Grünmark, Schwingenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 921 | Grünmark, 7. Orden: Morwen mit Team vom Typ Gift | ✅ Erfolgreich getestet | Datenprüfung |
-| 922 | Grünmark, Moororden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 923 | Grünmark, 8. Orden: Hagen mit Team vom Typ Kraft | ✅ Erfolgreich getestet | Datenprüfung |
-| 924 | Grünmark, Wehrorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 925 | Korallia, 1. Orden: Kailani mit Team vom Typ Flut | ✅ Erfolgreich getestet | Datenprüfung |
-| 926 | Korallia, Wellenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 927 | Korallia, 2. Orden: Tamo mit Team vom Typ Chitin | ✅ Erfolgreich getestet | Datenprüfung |
-| 928 | Korallia, Perlenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 929 | Korallia, 3. Orden: Rosalinda mit Team vom Typ Licht | ✅ Erfolgreich getestet | Datenprüfung |
-| 930 | Korallia, Blütenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 931 | Korallia, 4. Orden: Dr. Nereus mit Team vom Typ Blitz | ✅ Erfolgreich getestet | Datenprüfung |
-| 932 | Korallia, Pulsorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 933 | Korallia, 5. Orden: Pele-Ana mit Team vom Typ Glut | ✅ Erfolgreich getestet | Datenprüfung |
-| 934 | Korallia, Kraterorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 935 | Korallia, 6. Orden: Bayou mit Team vom Typ Gift | ✅ Erfolgreich getestet | Datenprüfung |
-| 936 | Korallia, Mangrovenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 937 | Korallia, 7. Orden: Skylla mit Team vom Typ Wind | ✅ Erfolgreich getestet | Datenprüfung |
-| 938 | Korallia, Sturmorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 939 | Korallia, 8. Orden: König Nautilus mit Team vom Typ Drache | ✅ Erfolgreich getestet | Datenprüfung |
-| 940 | Korallia, Tiefenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 941 | Sandrakesh, 1. Orden: Nuri mit Team vom Typ Erde | ✅ Erfolgreich getestet | Datenprüfung |
-| 942 | Sandrakesh, Dünenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 943 | Sandrakesh, 2. Orden: Schahira mit Team vom Typ Schatten | ✅ Erfolgreich getestet | Datenprüfung |
-| 944 | Sandrakesh, Schleierorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 945 | Sandrakesh, 3. Orden: Goldhand mit Team vom Typ Metall | ✅ Erfolgreich getestet | Datenprüfung |
-| 946 | Sandrakesh, Basarorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 947 | Sandrakesh, 4. Orden: Lehmmutter Tara mit Team vom Typ Fels | ✅ Erfolgreich getestet | Datenprüfung |
-| 948 | Sandrakesh, Tonorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 949 | Sandrakesh, 5. Orden: Prof. Osir mit Team vom Typ Psyche | ✅ Erfolgreich getestet | Datenprüfung |
-| 950 | Sandrakesh, Kartuschenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 951 | Sandrakesh, 6. Orden: Grub mit Team vom Typ Kraft | ✅ Erfolgreich getestet | Datenprüfung |
-| 952 | Sandrakesh, Tiefenorden der Feste: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 953 | Sandrakesh, 7. Orden: Vitra mit Team vom Typ Glut | ✅ Erfolgreich getestet | Datenprüfung |
-| 954 | Sandrakesh, Glasorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 955 | Sandrakesh, 8. Orden: Astra mit Team vom Typ Licht | ✅ Erfolgreich getestet | Datenprüfung |
-| 956 | Sandrakesh, Sternenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 957 | Nordhjelm, 1. Orden: Sigrun mit Team vom Typ Flut | ✅ Erfolgreich getestet | Datenprüfung |
-| 958 | Nordhjelm, Fjordorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 959 | Nordhjelm, 2. Orden: Ulf mit Team vom Typ Schatten | ✅ Erfolgreich getestet | Datenprüfung |
-| 960 | Nordhjelm, Wolfsorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 961 | Nordhjelm, 3. Orden: Runa mit Team vom Typ Psyche | ✅ Erfolgreich getestet | Datenprüfung |
-| 962 | Nordhjelm, Runenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 963 | Nordhjelm, 4. Orden: Prinz Isbrand mit Team vom Typ Frost | ✅ Erfolgreich getestet | Datenprüfung |
-| 964 | Nordhjelm, Eisorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 965 | Nordhjelm, 5. Orden: Yeti-Greta mit Team vom Typ Fels | ✅ Erfolgreich getestet | Datenprüfung |
-| 966 | Nordhjelm, Gletscherorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 967 | Nordhjelm, 6. Orden: Saunameister Odd mit Team vom Typ Glut | ✅ Erfolgreich getestet | Datenprüfung |
-| 968 | Nordhjelm, Dampforden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 969 | Nordhjelm, 7. Orden: Dr. Aurora mit Team vom Typ Blitz | ✅ Erfolgreich getestet | Datenprüfung |
-| 970 | Nordhjelm, Nordlichtorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 971 | Nordhjelm, 8. Orden: Kristalla mit Team vom Typ Metall | ✅ Erfolgreich getestet | Datenprüfung |
-| 972 | Nordhjelm, Kristallorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 973 | Zentralis, 1. Orden: Rosti mit Team vom Typ Metall | ✅ Erfolgreich getestet | Datenprüfung |
-| 974 | Zentralis, Schmiedeorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 975 | Zentralis, 2. Orden: DJ Volta mit Team vom Typ Blitz | ✅ Erfolgreich getestet | Datenprüfung |
-| 976 | Zentralis, Neonorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 977 | Zentralis, 3. Orden: Haldenhans mit Team vom Typ Gift | ✅ Erfolgreich getestet | Datenprüfung |
-| 978 | Zentralis, Haldenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 979 | Zentralis, 4. Orden: Rektorin Weiß mit Team vom Typ Psyche | ✅ Erfolgreich getestet | Datenprüfung |
-| 980 | Zentralis, Diplomorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 981 | Zentralis, 5. Orden: Boiler-Bob mit Team vom Typ Glut | ✅ Erfolgreich getestet | Datenprüfung |
-| 982 | Zentralis, Kesselorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 983 | Zentralis, 6. Orden: Ratte mit Team vom Typ Schatten | ✅ Erfolgreich getestet | Datenprüfung |
-| 984 | Zentralis, Schattenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 985 | Zentralis, 7. Orden: Architektin Linde mit Team vom Typ Flora | ✅ Erfolgreich getestet | Datenprüfung |
-| 986 | Zentralis, Gartenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
-| 987 | Zentralis, 8. Orden: Ikarus mit Team vom Typ Wind | ✅ Erfolgreich getestet | Datenprüfung |
-| 988 | Zentralis, Wolkenorden: Arena mit Schalterrätsel begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 972 | Grünmark, 1. Orden: Mirabell mit Team vom Typ Flora | ✅ Erfolgreich getestet | Datenprüfung |
+| 973 | Grünmark, Blattorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 974 | Grünmark, 2. Orden: Kuno mit Team vom Typ Chitin | ✅ Erfolgreich getestet | Datenprüfung |
+| 975 | Grünmark, Waldorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 976 | Grünmark, 3. Orden: Glorina mit Team vom Typ Neutral | ✅ Erfolgreich getestet | Datenprüfung |
+| 977 | Grünmark, Glockenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 978 | Grünmark, 4. Orden: Bertold mit Team vom Typ Fels | ✅ Erfolgreich getestet | Datenprüfung |
+| 979 | Grünmark, Rotfelsorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 980 | Grünmark, 5. Orden: Undine mit Team vom Typ Flut | ✅ Erfolgreich getestet | Datenprüfung |
+| 981 | Grünmark, Spiegelorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 982 | Grünmark, 6. Orden: Falk mit Team vom Typ Wind | ✅ Erfolgreich getestet | Datenprüfung |
+| 983 | Grünmark, Schwingenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 984 | Grünmark, 7. Orden: Morwen mit Team vom Typ Gift | ✅ Erfolgreich getestet | Datenprüfung |
+| 985 | Grünmark, Moororden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 986 | Grünmark, 8. Orden: Hagen mit Team vom Typ Kraft | ✅ Erfolgreich getestet | Datenprüfung |
+| 987 | Grünmark, Wehrorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 988 | Korallia, 1. Orden: Kailani mit Team vom Typ Flut | ✅ Erfolgreich getestet | Datenprüfung |
+| 989 | Korallia, Wellenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 990 | Korallia, 2. Orden: Tamo mit Team vom Typ Chitin | ✅ Erfolgreich getestet | Datenprüfung |
+| 991 | Korallia, Perlenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 992 | Korallia, 3. Orden: Rosalinda mit Team vom Typ Licht | ✅ Erfolgreich getestet | Datenprüfung |
+| 993 | Korallia, Blütenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 994 | Korallia, 4. Orden: Dr. Nereus mit Team vom Typ Blitz | ✅ Erfolgreich getestet | Datenprüfung |
+| 995 | Korallia, Pulsorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 996 | Korallia, 5. Orden: Pele-Ana mit Team vom Typ Glut | ✅ Erfolgreich getestet | Datenprüfung |
+| 997 | Korallia, Kraterorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 998 | Korallia, 6. Orden: Bayou mit Team vom Typ Gift | ✅ Erfolgreich getestet | Datenprüfung |
+| 999 | Korallia, Mangrovenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1000 | Korallia, 7. Orden: Skylla mit Team vom Typ Wind | ✅ Erfolgreich getestet | Datenprüfung |
+| 1001 | Korallia, Sturmorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1002 | Korallia, 8. Orden: König Nautilus mit Team vom Typ Drache | ✅ Erfolgreich getestet | Datenprüfung |
+| 1003 | Korallia, Tiefenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1004 | Sandrakesh, 1. Orden: Nuri mit Team vom Typ Erde | ✅ Erfolgreich getestet | Datenprüfung |
+| 1005 | Sandrakesh, Dünenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1006 | Sandrakesh, 2. Orden: Schahira mit Team vom Typ Schatten | ✅ Erfolgreich getestet | Datenprüfung |
+| 1007 | Sandrakesh, Schleierorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1008 | Sandrakesh, 3. Orden: Goldhand mit Team vom Typ Metall | ✅ Erfolgreich getestet | Datenprüfung |
+| 1009 | Sandrakesh, Basarorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1010 | Sandrakesh, 4. Orden: Lehmmutter Tara mit Team vom Typ Fels | ✅ Erfolgreich getestet | Datenprüfung |
+| 1011 | Sandrakesh, Tonorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1012 | Sandrakesh, 5. Orden: Prof. Osir mit Team vom Typ Psyche | ✅ Erfolgreich getestet | Datenprüfung |
+| 1013 | Sandrakesh, Kartuschenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1014 | Sandrakesh, 6. Orden: Grub mit Team vom Typ Kraft | ✅ Erfolgreich getestet | Datenprüfung |
+| 1015 | Sandrakesh, Tiefenorden der Feste: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1016 | Sandrakesh, 7. Orden: Vitra mit Team vom Typ Glut | ✅ Erfolgreich getestet | Datenprüfung |
+| 1017 | Sandrakesh, Glasorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1018 | Sandrakesh, 8. Orden: Astra mit Team vom Typ Licht | ✅ Erfolgreich getestet | Datenprüfung |
+| 1019 | Sandrakesh, Sternenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1020 | Nordhjelm, 1. Orden: Sigrun mit Team vom Typ Flut | ✅ Erfolgreich getestet | Datenprüfung |
+| 1021 | Nordhjelm, Fjordorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1022 | Nordhjelm, 2. Orden: Ulf mit Team vom Typ Schatten | ✅ Erfolgreich getestet | Datenprüfung |
+| 1023 | Nordhjelm, Wolfsorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1024 | Nordhjelm, 3. Orden: Runa mit Team vom Typ Psyche | ✅ Erfolgreich getestet | Datenprüfung |
+| 1025 | Nordhjelm, Runenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1026 | Nordhjelm, 4. Orden: Prinz Isbrand mit Team vom Typ Frost | ✅ Erfolgreich getestet | Datenprüfung |
+| 1027 | Nordhjelm, Eisorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1028 | Nordhjelm, 5. Orden: Yeti-Greta mit Team vom Typ Fels | ✅ Erfolgreich getestet | Datenprüfung |
+| 1029 | Nordhjelm, Gletscherorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1030 | Nordhjelm, 6. Orden: Saunameister Odd mit Team vom Typ Glut | ✅ Erfolgreich getestet | Datenprüfung |
+| 1031 | Nordhjelm, Dampforden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1032 | Nordhjelm, 7. Orden: Dr. Aurora mit Team vom Typ Blitz | ✅ Erfolgreich getestet | Datenprüfung |
+| 1033 | Nordhjelm, Nordlichtorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1034 | Nordhjelm, 8. Orden: Kristalla mit Team vom Typ Metall | ✅ Erfolgreich getestet | Datenprüfung |
+| 1035 | Nordhjelm, Kristallorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1036 | Zentralis, 1. Orden: Rosti mit Team vom Typ Metall | ✅ Erfolgreich getestet | Datenprüfung |
+| 1037 | Zentralis, Schmiedeorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1038 | Zentralis, 2. Orden: DJ Volta mit Team vom Typ Blitz | ✅ Erfolgreich getestet | Datenprüfung |
+| 1039 | Zentralis, Neonorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1040 | Zentralis, 3. Orden: Haldenhans mit Team vom Typ Gift | ✅ Erfolgreich getestet | Datenprüfung |
+| 1041 | Zentralis, Haldenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1042 | Zentralis, 4. Orden: Rektorin Weiß mit Team vom Typ Psyche | ✅ Erfolgreich getestet | Datenprüfung |
+| 1043 | Zentralis, Diplomorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1044 | Zentralis, 5. Orden: Boiler-Bob mit Team vom Typ Glut | ✅ Erfolgreich getestet | Datenprüfung |
+| 1045 | Zentralis, Kesselorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1046 | Zentralis, 6. Orden: Ratte mit Team vom Typ Schatten | ✅ Erfolgreich getestet | Datenprüfung |
+| 1047 | Zentralis, Schattenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1048 | Zentralis, 7. Orden: Architektin Linde mit Team vom Typ Flora | ✅ Erfolgreich getestet | Datenprüfung |
+| 1049 | Zentralis, Gartenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1050 | Zentralis, 8. Orden: Ikarus mit Team vom Typ Wind | ✅ Erfolgreich getestet | Datenprüfung |
+| 1051 | Zentralis, Wolkenorden: Arena mit zwei Rätseln begehbar | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Liga
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 989 | Grünmark: Top Vier Platz 1 (Wurzel-Oda) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 990 | Grünmark: Top Vier Platz 2 (Ritter Emmerich) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 991 | Grünmark: Top Vier Platz 3 (Irrlicht-Ina) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 992 | Grünmark: Top Vier Platz 4 (Meister Albrecht) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 993 | Grünmark: Champion Leonore besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 994 | Korallia: Top Vier Platz 1 (Lotsin Mara) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 995 | Korallia: Top Vier Platz 2 (Tiki) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 996 | Korallia: Top Vier Platz 3 (Feuertänzer Rafa) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 997 | Korallia: Top Vier Platz 4 (Orchidea) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 998 | Korallia: Champion Käpt’n Moa besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 999 | Sandrakesh: Top Vier Platz 1 (Skarabos) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1000 | Sandrakesh: Top Vier Platz 2 (Wesirin Leila) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1001 | Sandrakesh: Top Vier Platz 3 (Sandkönig Khem) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1002 | Sandrakesh: Top Vier Platz 4 (Fata) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1003 | Sandrakesh: Champion Sultana Zahra besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1004 | Nordhjelm: Top Vier Platz 1 (Skalde Bragi) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1005 | Nordhjelm: Top Vier Platz 2 (Frostmutter) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1006 | Nordhjelm: Top Vier Platz 3 (Jarl Thorgrim) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1007 | Nordhjelm: Top Vier Platz 4 (Völva Ylva) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1008 | Nordhjelm: Champion Eiskönig Halvar besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1009 | Zentralis: Top Vier Platz 1 (KI-Meister Null-Eins) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1010 | Zentralis: Top Vier Platz 2 (Diva Celeste) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1011 | Zentralis: Top Vier Platz 3 (General Stern) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1012 | Zentralis: Top Vier Platz 4 (Nyx) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1013 | Zentralis: Champion Ferdinand besetzt | ✅ Erfolgreich getestet | Datenprüfung |
-| 1014 | Ranglisten gegen andere Menschen | ⬜ Noch offen | Einzelspieler: Ranglisten laufen gegen Computerfiguren |
+| 1052 | Grünmark: Top Vier Platz 1 (Wurzel-Oda) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1053 | Grünmark: Top Vier Platz 2 (Ritter Emmerich) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1054 | Grünmark: Top Vier Platz 3 (Irrlicht-Ina) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1055 | Grünmark: Top Vier Platz 4 (Meister Albrecht) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1056 | Grünmark: Champion Leonore besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1057 | Korallia: Top Vier Platz 1 (Lotsin Mara) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1058 | Korallia: Top Vier Platz 2 (Tiki) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1059 | Korallia: Top Vier Platz 3 (Feuertänzer Rafa) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1060 | Korallia: Top Vier Platz 4 (Orchidea) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1061 | Korallia: Champion Käpt’n Moa besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1062 | Sandrakesh: Top Vier Platz 1 (Skarabos) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1063 | Sandrakesh: Top Vier Platz 2 (Wesirin Leila) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1064 | Sandrakesh: Top Vier Platz 3 (Sandkönig Khem) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1065 | Sandrakesh: Top Vier Platz 4 (Fata) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1066 | Sandrakesh: Champion Sultana Zahra besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1067 | Nordhjelm: Top Vier Platz 1 (Skalde Bragi) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1068 | Nordhjelm: Top Vier Platz 2 (Frostmutter) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1069 | Nordhjelm: Top Vier Platz 3 (Jarl Thorgrim) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1070 | Nordhjelm: Top Vier Platz 4 (Völva Ylva) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1071 | Nordhjelm: Champion Eiskönig Halvar besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1072 | Zentralis: Top Vier Platz 1 (KI-Meister Null-Eins) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1073 | Zentralis: Top Vier Platz 2 (Diva Celeste) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1074 | Zentralis: Top Vier Platz 3 (General Stern) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1075 | Zentralis: Top Vier Platz 4 (Nyx) besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1076 | Zentralis: Champion Ferdinand besetzt | ✅ Erfolgreich getestet | Datenprüfung |
+| 1077 | Ranglisten gegen andere Menschen | ⬜ Noch offen | Einzelspieler: Ranglisten laufen gegen Computerfiguren |
+
+## Arenaleitungen
+
+| Nr. | Anforderung | Status | Nachweis |
+|---|---|---|---|
+| 1078 | Mirabell: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1079 | Mirabell: Kampfregel „Gießzeit“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1080 | Mirabell: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1081 | Mirabell: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1082 | Kuno: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1083 | Kuno: Kampfregel „Summender Wald“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1084 | Kuno: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1085 | Kuno: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1086 | Glorina: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1087 | Glorina: Kampfregel „Glockenschlag“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1088 | Glorina: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1089 | Glorina: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1090 | Bertold: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1091 | Bertold: Kampfregel „Unter Tage“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1092 | Bertold: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1093 | Bertold: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1094 | Undine: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1095 | Undine: Kampfregel „Seeregen“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1096 | Undine: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1097 | Undine: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1098 | Falk: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1099 | Falk: Kampfregel „Aufwind“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1100 | Falk: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1101 | Falk: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1102 | Morwen: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1103 | Morwen: Kampfregel „Moornebel“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1104 | Morwen: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1105 | Morwen: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1106 | Hagen: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1107 | Hagen: Kampfregel „Letzte Wehr“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1108 | Hagen: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1109 | Hagen: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1110 | Kailani: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1111 | Kailani: Kampfregel „Brandung“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1112 | Kailani: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1113 | Kailani: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1114 | Tamo: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1115 | Tamo: Kampfregel „Harte Schale“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1116 | Tamo: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1117 | Tamo: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1118 | Rosalinda: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1119 | Rosalinda: Kampfregel „Blütenlicht“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1120 | Rosalinda: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1121 | Rosalinda: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1122 | Dr. Nereus: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1123 | Dr. Nereus: Kampfregel „Leitendes Wasser“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1124 | Dr. Nereus: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1125 | Dr. Nereus: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1126 | Pele-Ana: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1127 | Pele-Ana: Kampfregel „Kraterhitze“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1128 | Pele-Ana: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1129 | Pele-Ana: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1130 | Bayou: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1131 | Bayou: Kampfregel „Träges Wasser“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1132 | Bayou: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1133 | Bayou: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1134 | Skylla: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1135 | Skylla: Kampfregel „Sturmauge“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1136 | Skylla: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1137 | Skylla: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1138 | König Nautilus: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1139 | König Nautilus: Kampfregel „Tiefendruck“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1140 | König Nautilus: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1141 | König Nautilus: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1142 | Nuri: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1143 | Nuri: Kampfregel „Treibsand“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1144 | Nuri: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1145 | Nuri: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1146 | Schahira: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1147 | Schahira: Kampfregel „Hinter dem Schleier“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1148 | Schahira: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1149 | Schahira: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1150 | Goldhand: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1151 | Goldhand: Kampfregel „Feilschen“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1152 | Goldhand: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1153 | Goldhand: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1154 | Lehmmutter Tara: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1155 | Lehmmutter Tara: Kampfregel „Gebrannter Ton“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1156 | Lehmmutter Tara: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1157 | Lehmmutter Tara: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1158 | Prof. Osir: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1159 | Prof. Osir: Kampfregel „Königstraum“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1160 | Prof. Osir: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1161 | Prof. Osir: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1162 | Grub: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1163 | Grub: Kampfregel „Kein Entkommen“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1164 | Grub: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1165 | Grub: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1166 | Vitra: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1167 | Vitra: Kampfregel „Glasofen“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1168 | Vitra: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1169 | Vitra: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1170 | Astra: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1171 | Astra: Kampfregel „Sternenzelt“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1172 | Astra: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1173 | Astra: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1174 | Sigrun: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1175 | Sigrun: Kampfregel „Rudertakt“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1176 | Sigrun: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1177 | Sigrun: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1178 | Ulf: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1179 | Ulf: Kampfregel „Rudeljagd“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1180 | Ulf: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1181 | Ulf: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1182 | Runa: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1183 | Runa: Kampfregel „Geworfene Runen“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1184 | Runa: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1185 | Runa: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1186 | Prinz Isbrand: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1187 | Prinz Isbrand: Kampfregel „Ewiges Eis“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1188 | Prinz Isbrand: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1189 | Prinz Isbrand: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1190 | Yeti-Greta: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1191 | Yeti-Greta: Kampfregel „Lawinengefahr“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1192 | Yeti-Greta: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1193 | Yeti-Greta: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1194 | Saunameister Odd: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1195 | Saunameister Odd: Kampfregel „Dritter Aufguss“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1196 | Saunameister Odd: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1197 | Saunameister Odd: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1198 | Dr. Aurora: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1199 | Dr. Aurora: Kampfregel „Magnetsturm“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1200 | Dr. Aurora: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1201 | Dr. Aurora: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1202 | Kristalla: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1203 | Kristalla: Kampfregel „Ein einziger Riss“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1204 | Kristalla: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1205 | Kristalla: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1206 | Rosti: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1207 | Rosti: Kampfregel „Schmiedehitze“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1208 | Rosti: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1209 | Rosti: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1210 | DJ Volta: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1211 | DJ Volta: Kampfregel „Bass-Welle“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1212 | DJ Volta: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1213 | DJ Volta: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1214 | Haldenhans: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1215 | Haldenhans: Kampfregel „Altlasten“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1216 | Haldenhans: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1217 | Haldenhans: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1218 | Rektorin Weiß: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1219 | Rektorin Weiß: Kampfregel „Prüfungsordnung“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1220 | Rektorin Weiß: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1221 | Rektorin Weiß: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1222 | Boiler-Bob: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1223 | Boiler-Bob: Kampfregel „Überdruck“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1224 | Boiler-Bob: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1225 | Boiler-Bob: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1226 | Ratte: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1227 | Ratte: Kampfregel „Regeln von unten“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1228 | Ratte: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1229 | Ratte: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1230 | Architektin Linde: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1231 | Architektin Linde: Kampfregel „Wuchernde Gärten“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1232 | Architektin Linde: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1233 | Architektin Linde: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1234 | Ikarus: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1235 | Ikarus: Kampfregel „Über den Wolken“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1236 | Ikarus: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1237 | Ikarus: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+
+## Top Vier
+
+| Nr. | Anforderung | Status | Nachweis |
+|---|---|---|---|
+| 1238 | Wurzel-Oda: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1239 | Wurzel-Oda: Kampfregel „Tausend Jahresringe“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1240 | Wurzel-Oda: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1241 | Wurzel-Oda: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1242 | Ritter Emmerich: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1243 | Ritter Emmerich: Kampfregel „Ritterliches Duell“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1244 | Ritter Emmerich: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1245 | Ritter Emmerich: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1246 | Irrlicht-Ina: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1247 | Irrlicht-Ina: Kampfregel „Irrlichter“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1248 | Irrlicht-Ina: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1249 | Irrlicht-Ina: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1250 | Meister Albrecht: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1251 | Meister Albrecht: Kampfregel „Fester Stand“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1252 | Meister Albrecht: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | 🟥 Fehlerhaft | Datenprüfung |
+| 1253 | Meister Albrecht: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1254 | Lotsin Mara: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1255 | Lotsin Mara: Kampfregel „Klippenfahrt“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1256 | Lotsin Mara: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1257 | Lotsin Mara: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1258 | Tiki: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1259 | Tiki: Kampfregel „Ahnennacht“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1260 | Tiki: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1261 | Tiki: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1262 | Feuertänzer Rafa: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1263 | Feuertänzer Rafa: Kampfregel „Flammentanz“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1264 | Feuertänzer Rafa: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1265 | Feuertänzer Rafa: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1266 | Orchidea: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1267 | Orchidea: Kampfregel „Dornenhecke“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1268 | Orchidea: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1269 | Orchidea: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1270 | Skarabos: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1271 | Skarabos: Kampfregel „Sonnenkäfer“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1272 | Skarabos: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1273 | Skarabos: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1274 | Wesirin Leila: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1275 | Wesirin Leila: Kampfregel „Teezeremonie“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1276 | Wesirin Leila: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1277 | Wesirin Leila: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1278 | Sandkönig Khem: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1279 | Sandkönig Khem: Kampfregel „Wanderndes Reich“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1280 | Sandkönig Khem: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1281 | Sandkönig Khem: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1282 | Fata: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1283 | Fata: Kampfregel „Luftspiegelung“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1284 | Fata: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1285 | Fata: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1286 | Skalde Bragi: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1287 | Skalde Bragi: Kampfregel „Heldenlied“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1288 | Skalde Bragi: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1289 | Skalde Bragi: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1290 | Frostmutter: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1291 | Frostmutter: Kampfregel „Winterschlaf“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1292 | Frostmutter: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1293 | Frostmutter: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1294 | Jarl Thorgrim: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1295 | Jarl Thorgrim: Kampfregel „Schild an Schild“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1296 | Jarl Thorgrim: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1297 | Jarl Thorgrim: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1298 | Völva Ylva: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1299 | Völva Ylva: Kampfregel „Vorahnung“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1300 | Völva Ylva: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1301 | Völva Ylva: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1302 | KI-Meister Null-Eins: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1303 | KI-Meister Null-Eins: Kampfregel „Optimierter Ablauf“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1304 | KI-Meister Null-Eins: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1305 | KI-Meister Null-Eins: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1306 | Diva Celeste: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1307 | Diva Celeste: Kampfregel „Rampenlicht“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1308 | Diva Celeste: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1309 | Diva Celeste: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1310 | General Stern: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1311 | General Stern: Kampfregel „Manöver“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1312 | General Stern: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1313 | General Stern: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1314 | Nyx: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1315 | Nyx: Kampfregel „Letztes Licht“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1316 | Nyx: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1317 | Nyx: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+
+## Champions
+
+| Nr. | Anforderung | Status | Nachweis |
+|---|---|---|---|
+| 1318 | Leonore: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1319 | Leonore: Kampfregel „Eichenkrone“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1320 | Leonore: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1321 | Leonore: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1322 | Käpt’n Moa: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1323 | Käpt’n Moa: Kampfregel „Achter Ozean“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1324 | Käpt’n Moa: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1325 | Käpt’n Moa: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1326 | Sultana Zahra: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1327 | Sultana Zahra: Kampfregel „Hellste Sonne“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1328 | Sultana Zahra: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1329 | Sultana Zahra: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1330 | Eiskönig Halvar: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1331 | Eiskönig Halvar: Kampfregel „Tausend Winter“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1332 | Eiskönig Halvar: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1333 | Eiskönig Halvar: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+| 1334 | Ferdinand: Hintergrund, Wesen, Kampfstil und eigenes Aussehen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1335 | Ferdinand: Kampfregel „Weltenbühne“ gibt es nur hier | ✅ Erfolgreich getestet | Datenprüfung |
+| 1336 | Ferdinand: Begegnung außerhalb, Entwicklung nach dem Finale, stärkerer Rückkampf | ✅ Erfolgreich getestet | Datenprüfung |
+| 1337 | Ferdinand: eigenes Kampfthema | ✅ Erfolgreich getestet | Datenprüfung |
+
+## Arenarätsel
+
+| Nr. | Anforderung | Status | Nachweis |
+|---|---|---|---|
+| 1338 | Birkenfurt, Raum 1: Verstecktes Schloss ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1339 | Birkenfurt, Raum 2: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1340 | Moosgrund, Raum 1: Verstecktes Schloss ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1341 | Moosgrund, Raum 2: Drei Schalter ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1342 | Glockenau, Raum 1: Frage der Typen ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1343 | Glockenau, Raum 2: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1344 | Steinbruch, Raum 1: Drei Schalter ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1345 | Steinbruch, Raum 2: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1346 | Seeblick, Raum 1: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1347 | Seeblick, Raum 2: Rutschpartie ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1348 | Fachwerk, Raum 1: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1349 | Fachwerk, Raum 2: Verstecktes Schloss ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1350 | Nebelmoor, Raum 1: Drei Schalter ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1351 | Nebelmoor, Raum 2: Rutschpartie ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1352 | Hochwacht, Raum 1: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1353 | Hochwacht, Raum 2: Verstecktes Schloss ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1354 | Muschelbucht, Raum 1: Verstecktes Schloss ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1355 | Muschelbucht, Raum 2: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1356 | Palmira, Raum 1: Lichterkette ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1357 | Palmira, Raum 2: Verstecktes Schloss ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1358 | Riffstadt, Raum 1: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1359 | Riffstadt, Raum 2: Lichterkette ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1360 | Kahuna, Raum 1: Rutschpartie ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1361 | Kahuna, Raum 2: Lichterkette ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1362 | Mangrova, Raum 1: Drei Schalter ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1363 | Mangrova, Raum 2: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1364 | Sturmkap, Raum 1: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1365 | Sturmkap, Raum 2: Drei Schalter ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1366 | Atlantea, Raum 1: Rutschpartie ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1367 | Atlantea, Raum 2: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1368 | Perlhafen, Raum 1: Lichterkette ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1369 | Perlhafen, Raum 2: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1370 | Dünenrast, Raum 1: Verstecktes Schloss ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1371 | Dünenrast, Raum 2: Rutschpartie ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1372 | Basarabad, Raum 1: Verstecktes Schloss ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1373 | Basarabad, Raum 2: Sprungfelder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1374 | Tonkrug, Raum 1: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1375 | Tonkrug, Raum 2: Lichterkette ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1376 | Ruinas, Raum 1: Drei Schalter ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1377 | Ruinas, Raum 2: Rutschpartie ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1378 | Tiefenfeste, Raum 1: Sprungfelder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1379 | Tiefenfeste, Raum 2: Rutschpartie ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1380 | Glasbrand, Raum 1: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1381 | Glasbrand, Raum 2: Frage der Typen ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1382 | Sternwarte, Raum 1: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1383 | Sternwarte, Raum 2: Drei Schalter ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1384 | Mondsenke, Raum 1: Lichterkette ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1385 | Mondsenke, Raum 2: Drei Schalter ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1386 | Kiefernwacht, Raum 1: Sprungfelder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1387 | Kiefernwacht, Raum 2: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1388 | Runenstein, Raum 1: Frage der Typen ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1389 | Runenstein, Raum 2: Verstecktes Schloss ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1390 | Schneeburg, Raum 1: Lichterkette ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1391 | Schneeburg, Raum 2: Sprungfelder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1392 | Gletschertor, Raum 1: Lichterkette ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1393 | Gletschertor, Raum 2: Rutschpartie ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1394 | Dampfgrund, Raum 1: Frage der Typen ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1395 | Dampfgrund, Raum 2: Drei Schalter ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1396 | Polarstation 7, Raum 1: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1397 | Polarstation 7, Raum 2: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1398 | Frosthöhl, Raum 1: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1399 | Frosthöhl, Raum 2: Lichterkette ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1400 | Sturmspitze, Raum 1: Frage der Typen ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1401 | Sturmspitze, Raum 2: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1402 | Schlotheim, Raum 1: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1403 | Schlotheim, Raum 2: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1404 | Neonia, Raum 1: Lichterkette ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1405 | Neonia, Raum 2: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1406 | Kupferfeld, Raum 1: Drei Schalter ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1407 | Kupferfeld, Raum 2: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1408 | Akademia, Raum 1: Sprungfelder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1409 | Akademia, Raum 2: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1410 | Dampfkessel, Raum 1: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1411 | Dampfkessel, Raum 2: Frage der Typen ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1412 | Untergrund, Raum 1: Verstecktes Schloss ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1413 | Untergrund, Raum 2: Sprungfelder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1414 | Gartenring, Raum 1: Verstecktes Schloss ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1415 | Gartenring, Raum 2: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1416 | Himmelsturm, Raum 1: Fließbänder ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+| 1417 | Himmelsturm, Raum 2: Rechte Reihenfolge ist lösbar | ✅ Erfolgreich getestet | Rätsellöser |
+
+## Organisationen
+
+| Nr. | Anforderung | Status | Nachweis |
+|---|---|---|---|
+| 1418 | Die Stille: Wappen, Ziel, Führung, Standort und Mitglieder | ✅ Erfolgreich getestet | Datenprüfung |
+| 1419 | Wurzelbund: Wappen, Ziel, Führung, Standort und Mitglieder | ✅ Erfolgreich getestet | Datenprüfung |
+| 1420 | Gezeitenkartell: Wappen, Ziel, Führung, Standort und Mitglieder | ✅ Erfolgreich getestet | Datenprüfung |
+| 1421 | Sonnenkonsortium: Wappen, Ziel, Führung, Standort und Mitglieder | ✅ Erfolgreich getestet | Datenprüfung |
+| 1422 | Die Rissgänger: Wappen, Ziel, Führung, Standort und Mitglieder | ✅ Erfolgreich getestet | Datenprüfung |
+| 1423 | Das Fortissimo: Wappen, Ziel, Führung, Standort und Mitglieder | ✅ Erfolgreich getestet | Datenprüfung |
+
+## Kapitel der Organisationen
+
+| Nr. | Anforderung | Status | Nachweis |
+|---|---|---|---|
+| 1424 | „Dornen auf dem Weg“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1425 | „Der wandernde Hain“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1426 | „Eibes Lichtung“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1427 | „Haselgrund“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1428 | „Unsere Sorte Zoll“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1429 | „Zwei Karten, ein Riss“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1430 | „Die Schmugglerbucht“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1431 | „Beute“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1432 | „Goldene Visitenkarten“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1433 | „Das Volk der Tonsetzer“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1434 | „Kraftwerk unter den Königen“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1435 | „Das letzte Solium“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1436 | „Gestern um dieselbe Zeit“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1437 | „Der Kakao des Prinzen“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1438 | „Linas Nachmittag“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1439 | „Vierzehn Uhr einundzwanzig“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1440 | „Ein sehr großer Lautsprecher“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1441 | „Rückkopplung“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1442 | „Linie 0“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1443 | „Der Brief an den Dirigenten“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1444 | „Sechs Stühle“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1445 | „Die Verklungene Stadt“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1446 | „Der falsche Ton“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1447 | „Das Konzert“ ist spielbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1448 | Folge: Der Wald bekam die alten Straßen zurück: mehr schillernde Lumis in Grünmark. | ✅ Erfolgreich getestet | Datenprüfung |
+| 1449 | Folge: Haselgrund steht wieder: günstigere Preise in Grünmark. | ✅ Erfolgreich getestet | Datenprüfung |
+| 1450 | Folge: Die Beute ging an ihre Besitzer: günstigere Preise in Korallia. | ✅ Erfolgreich getestet | Datenprüfung |
+| 1451 | Folge: Die Lieder der Tonsetzer sind frei: mehr Erfahrung in Sandrakesh. | ✅ Erfolgreich getestet | Datenprüfung |
+| 1452 | Folge: Das Reich vergilt deine Wahl: günstigere Preise in Sandrakesh. | ✅ Erfolgreich getestet | Datenprüfung |
+| 1453 | Folge: Der Riss ist geschlossen: mehr Erfahrung in Nordhjelm. | ✅ Erfolgreich getestet | Datenprüfung |
+| 1454 | Folge: Der Riss blieb offen: mehr schillernde Lumis in Nordhjelm. | ✅ Erfolgreich getestet | Datenprüfung |
+| 1455 | Folge: Fulmina hört wieder zu: mehr Erfahrung in Zentralis. | ✅ Erfolgreich getestet | Datenprüfung |
+| 1456 | Folge: Das Orchester füllt die Straßen: günstigere Preise in Zentralis. | ✅ Erfolgreich getestet | Datenprüfung |
+
+## Verborgene Titanen
+
+| Nr. | Anforderung | Status | Nachweis |
+|---|---|---|---|
+| 1457 | Titan Wipfelhorn erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1458 | Titan Gischtgard erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1459 | Titan Dschungolor erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1460 | Titan Abyssaros erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1461 | Titan Pharaleo erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1462 | Titan Muspelur erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1463 | Titan Magnetaur erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1464 | Titan Hydrodon erscheint und ist besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+
+## Geheime Champions
+
+| Nr. | Anforderung | Status | Nachweis |
+|---|---|---|---|
+| 1465 | Holm der Erste ist auffindbar und besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1466 | Das Spiegelkind ist auffindbar und besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1467 | Nulla ist auffindbar und besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1468 | Holunder & Varian ist auffindbar und besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1469 | Nummer Null ist auffindbar und besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1470 | Mama ist auffindbar und besiegbar | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+
+## Turniere
+
+| Nr. | Anforderung | Status | Nachweis |
+|---|---|---|---|
+| 1471 | Teamcup der Region: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1472 | Regelcup: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1473 | Einladung der Orden: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1474 | Kleiner Cup: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1475 | Internationale Meisterschaft: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1476 | Doppel-Weltcup: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1477 | Team-Weltcup: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1478 | Runde der Kronen: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1479 | Einladung ohne Absender: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1480 | Blütenpokal: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1481 | Sonnenpokal: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1482 | Sturmpokal: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1483 | Eispokal: Turnierbaum bis zum Sieg | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+
+## Verwandlungen
+
+| Nr. | Anforderung | Status | Nachweis |
+|---|---|---|---|
+| 1484 | Resonanz: Schaltfläche vorhanden | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1485 | Resonanz: Vor- und Nachteil werden erklärt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1486 | Resonanz: Gestalt wechselt im Kampf | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1487 | Resonanz: danach wieder normale Gestalt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1488 | Titanform: Schaltfläche vorhanden | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1489 | Titanform: Vor- und Nachteil werden erklärt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1490 | Titanform: Gestalt wechselt im Kampf | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1491 | Titanform: danach wieder normale Gestalt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1492 | Elementarform: Schaltfläche vorhanden | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1493 | Elementarform: Vor- und Nachteil werden erklärt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1494 | Elementarform: Gestalt wechselt im Kampf | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1495 | Elementarform: danach wieder normale Gestalt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1496 | Einklang: Schaltfläche vorhanden | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1497 | Einklang: Vor- und Nachteil werden erklärt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1498 | Einklang: Gestalt wechselt im Kampf | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1499 | Einklang: danach wieder normale Gestalt | 🟦 Bereits umgesetzt | noch ohne automatischen Nachweis |
+| 1500 | Titanenschlag „Urgewalt“ (Neutral) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1501 | Titanenschlag „Sonnensturz“ (Glut) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1502 | Titanenschlag „Sintflut“ (Flut) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1503 | Titanenschlag „Weltenwurzel“ (Flora) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1504 | Titanenschlag „Himmelsriss“ (Blitz) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1505 | Titanenschlag „Eiszeit“ (Frost) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1506 | Titanenschlag „Bergversetzer“ (Kraft) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1507 | Titanenschlag „Pesthauch“ (Gift) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1508 | Titanenschlag „Kontinentalbruch“ (Erde) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1509 | Titanenschlag „Orkanschwinge“ (Wind) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1510 | Titanenschlag „Traumkollaps“ (Psyche) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1511 | Titanenschlag „Schwarmflut“ (Chitin) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1512 | Titanenschlag „Gipfelfall“ (Fels) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1513 | Titanenschlag „Geisterstunde“ (Spuk) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1514 | Titanenschlag „Weltenbrüllen“ (Drache) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1515 | Titanenschlag „Sonnenfinsternis“ (Schatten) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1516 | Titanenschlag „Stahlgewitter“ (Metall) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1517 | Titanenschlag „Morgenröte“ (Licht) | ✅ Erfolgreich getestet | Datenprüfung |
+
+## Element-Kombinationen
+
+| Nr. | Anforderung | Status | Nachweis |
+|---|---|---|---|
+| 1518 | Kettenblitz (Flut + Blitz) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1519 | Dampfstoß (Flut + Glut) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1520 | Flächenbrand (Flora + Glut) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1521 | Schmelzbruch (Frost + Glut) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1522 | Schockfrost (Flut + Frost) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1523 | Schlammschlag (Erde + Flut) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1524 | Zwielicht (Licht + Schatten) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1525 | Wachtraum (Psyche + Spuk) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1526 | Giftwolke (Gift + Wind) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1527 | Magnetsturm (Metall + Blitz) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1528 | Trümmerschlag (Fels + Kraft) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1529 | Sternenfeuer (Drache + Licht) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1530 | Sporenregen (Flora + Chitin) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1531 | Sandstrahl (Erde + Wind) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1532 | Doppelklang (Neutral + Metall) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1533 | Glasregen (Erde + Glut) hat eigene Wirkung | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Hauptgeschichte
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1015 | Abschnitt 1 „Ein Morgen in Tauheim“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1016 | Abschnitt 2 „Der stumme Müller“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1017 | Abschnitt 3 „Orden 1: Birkenfurt“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1018 | Abschnitt 4 „Orden 2: Moosgrund“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1019 | Abschnitt 5 „Der Junge ohne Lied“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1020 | Abschnitt 6 „Orden 3: Glockenau“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1021 | Abschnitt 7 „Die hundertunderste Glocke“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1022 | Abschnitt 8 „Orden 4: Steinbruch“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1023 | Abschnitt 9 „Orden 5: Seeblick“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1024 | Abschnitt 10 „Kräftemessen am See“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1025 | Abschnitt 11 „Orden 6: Fachwerk“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1026 | Abschnitt 12 „Das Stille Archiv“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1027 | Abschnitt 13 „Orden 7: Nebelmoor“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1028 | Abschnitt 14 „Orden 8: Hochwacht“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1029 | Abschnitt 15 „Die Grünmark-Liga“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1030 | Abschnitt 16 „Ein Brief über das Meer“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1031 | Abschnitt 17 „Ankunft im Archipel“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1032 | Abschnitt 18 „Orden 1: Muschelbucht“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1033 | Abschnitt 19 „Orden 2: Palmira“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1034 | Abschnitt 20 „Orden 3: Riffstadt“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1035 | Abschnitt 21 „Das verstummte Riff“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1036 | Abschnitt 22 „Orden 4: Kahuna“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1037 | Abschnitt 23 „Orden 5: Mangrova“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1038 | Abschnitt 24 „Das Geisterschiff“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1039 | Abschnitt 25 „Orden 6: Sturmkap“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1040 | Abschnitt 26 „Orden 7: Atlantea“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1041 | Abschnitt 27 „Orden 8: Perlhafen“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1042 | Abschnitt 28 „Die Korallen-Liga“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1043 | Abschnitt 29 „Ein altes Foto“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1044 | Abschnitt 30 „Wo der Sand schweigt“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1045 | Abschnitt 31 „Orden 1: Dünenrast“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1046 | Abschnitt 32 „Orden 2: Basarabad“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1047 | Abschnitt 33 „Orden 3: Tonkrug“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1048 | Abschnitt 34 „Orden 4: Ruinas“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1049 | Abschnitt 35 „Orden 5: Tiefenfeste“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1050 | Abschnitt 36 „Im Grab der Könige“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1051 | Abschnitt 37 „Bohrturm Null“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1052 | Abschnitt 38 „Orden 6: Glasbrand“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1053 | Abschnitt 39 „Orden 7: Sternwarte“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1054 | Abschnitt 40 „Orden 8: Mondsenke“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1055 | Abschnitt 41 „Die Sonnen-Liga“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1056 | Abschnitt 42 „Der Himmel singt nicht mehr“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1057 | Abschnitt 43 „Orden 1: Kiefernwacht“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1058 | Abschnitt 44 „Orden 2: Runenstein“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1059 | Abschnitt 45 „Die Rune des Einen“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1060 | Abschnitt 46 „Orden 3: Schneeburg“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1061 | Abschnitt 47 „Orden 4: Gletschertor“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1062 | Abschnitt 48 „Orden 5: Dampfgrund“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1063 | Abschnitt 49 „Orden 6: Polarstation 7“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1064 | Abschnitt 50 „Orden 7: Frosthöhl“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1065 | Abschnitt 51 „Die Orgel im Eis“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1066 | Abschnitt 52 „Orden 8: Sturmspitze“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1067 | Abschnitt 53 „Die Eis-Liga“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1068 | Abschnitt 54 „Das Herz der Welt“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1069 | Abschnitt 55 „Orden 1: Schlotheim“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1070 | Abschnitt 56 „Orden 2: Neonia“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1071 | Abschnitt 57 „Orden 3: Kupferfeld“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1072 | Abschnitt 58 „Orden 4: Akademia“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1073 | Abschnitt 59 „Akte Nihilith“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1074 | Abschnitt 60 „Orden 5: Dampfkessel“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1075 | Abschnitt 61 „Orden 6: Untergrund“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1076 | Abschnitt 62 „Orden 7: Gartenring“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1077 | Abschnitt 63 „Turm der Stille“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1078 | Abschnitt 64 „Orden 8: Himmelsturm“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1079 | Abschnitt 65 „Die Welten-Liga“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1080 | Abschnitt 66 „Fünf Siegel“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1081 | Abschnitt 67 „Im Herzen des Nichts“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1082 | Abschnitt 68 „Heimkehr“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1083 | Abschnitt 69 „Die Kampfzone ruft“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1084 | Abschnitt 70 „Weltmeisterschaft“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1085 | Abschnitt 71 „Ein Duett“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1534 | Abschnitt 1 „Ein Morgen in Tauheim“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1535 | Abschnitt 2 „Der stumme Müller“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1536 | Abschnitt 3 „Orden 1: Birkenfurt“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1537 | Abschnitt 4 „Orden 2: Moosgrund“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1538 | Abschnitt 5 „Der Junge ohne Lied“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1539 | Abschnitt 6 „Orden 3: Glockenau“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1540 | Abschnitt 7 „Die hundertunderste Glocke“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1541 | Abschnitt 8 „Orden 4: Steinbruch“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1542 | Abschnitt 9 „Orden 5: Seeblick“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1543 | Abschnitt 10 „Kräftemessen am See“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1544 | Abschnitt 11 „Orden 6: Fachwerk“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1545 | Abschnitt 12 „Das Stille Archiv“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1546 | Abschnitt 13 „Orden 7: Nebelmoor“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1547 | Abschnitt 14 „Orden 8: Hochwacht“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1548 | Abschnitt 15 „Die Grünmark-Liga“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1549 | Abschnitt 16 „Ein Brief über das Meer“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1550 | Abschnitt 17 „Ankunft im Archipel“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1551 | Abschnitt 18 „Orden 1: Muschelbucht“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1552 | Abschnitt 19 „Orden 2: Palmira“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1553 | Abschnitt 20 „Orden 3: Riffstadt“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1554 | Abschnitt 21 „Das verstummte Riff“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1555 | Abschnitt 22 „Orden 4: Kahuna“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1556 | Abschnitt 23 „Orden 5: Mangrova“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1557 | Abschnitt 24 „Das Geisterschiff“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1558 | Abschnitt 25 „Orden 6: Sturmkap“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1559 | Abschnitt 26 „Orden 7: Atlantea“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1560 | Abschnitt 27 „Orden 8: Perlhafen“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1561 | Abschnitt 28 „Die Korallen-Liga“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1562 | Abschnitt 29 „Ein altes Foto“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1563 | Abschnitt 30 „Wo der Sand schweigt“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1564 | Abschnitt 31 „Orden 1: Dünenrast“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1565 | Abschnitt 32 „Orden 2: Basarabad“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1566 | Abschnitt 33 „Orden 3: Tonkrug“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1567 | Abschnitt 34 „Orden 4: Ruinas“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1568 | Abschnitt 35 „Orden 5: Tiefenfeste“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1569 | Abschnitt 36 „Im Grab der Könige“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1570 | Abschnitt 37 „Bohrturm Null“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1571 | Abschnitt 38 „Orden 6: Glasbrand“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1572 | Abschnitt 39 „Orden 7: Sternwarte“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1573 | Abschnitt 40 „Orden 8: Mondsenke“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1574 | Abschnitt 41 „Die Sonnen-Liga“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1575 | Abschnitt 42 „Der Himmel singt nicht mehr“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1576 | Abschnitt 43 „Orden 1: Kiefernwacht“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1577 | Abschnitt 44 „Orden 2: Runenstein“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1578 | Abschnitt 45 „Die Rune des Einen“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1579 | Abschnitt 46 „Orden 3: Schneeburg“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1580 | Abschnitt 47 „Orden 4: Gletschertor“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1581 | Abschnitt 48 „Orden 5: Dampfgrund“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1582 | Abschnitt 49 „Orden 6: Polarstation 7“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1583 | Abschnitt 50 „Orden 7: Frosthöhl“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1584 | Abschnitt 51 „Die Orgel im Eis“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1585 | Abschnitt 52 „Orden 8: Sturmspitze“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1586 | Abschnitt 53 „Die Eis-Liga“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1587 | Abschnitt 54 „Das Herz der Welt“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1588 | Abschnitt 55 „Orden 1: Schlotheim“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1589 | Abschnitt 56 „Orden 2: Neonia“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1590 | Abschnitt 57 „Orden 3: Kupferfeld“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1591 | Abschnitt 58 „Orden 4: Akademia“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1592 | Abschnitt 59 „Akte Nihilith“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1593 | Abschnitt 60 „Orden 5: Dampfkessel“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1594 | Abschnitt 61 „Orden 6: Untergrund“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1595 | Abschnitt 62 „Orden 7: Gartenring“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1596 | Abschnitt 63 „Turm der Stille“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1597 | Abschnitt 64 „Orden 8: Himmelsturm“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1598 | Abschnitt 65 „Die Welten-Liga“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1599 | Abschnitt 66 „Fünf Siegel“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1600 | Abschnitt 67 „Im Herzen des Nichts“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1601 | Abschnitt 68 „Heimkehr“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1602 | Abschnitt 69 „Die Kampfzone ruft“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1603 | Abschnitt 70 „Weltmeisterschaft“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1604 | Abschnitt 71 „Ein Duett“ ist spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 
 ## Nebenmissionen
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1086 | „Runenscherbe gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1087 | „Der Ruf von Tauheim“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1088 | „Rätsel aus Birkenfurt“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1089 | „Freunde vom Typ Blitz“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1090 | „Feldstudie Route 2“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1091 | „Verschollen: Birkenstollen“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1092 | „Ein Voltmauzi für Glockenau“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1093 | „Quarzsplitter gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1094 | „Der Ruf von Steinbruch“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1095 | „Rätsel aus Steinbruch“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1096 | „Freunde vom Typ Glut“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1097 | „Feldstudie Route 5“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1098 | „Verschollen: Rotfelsmine“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1099 | „Ein Voltmauzi für Fachwerk“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1100 | „Runenscherbe gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1101 | „Der Ruf von Nebelmoor“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1102 | „Rätsel aus Hochwacht“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1103 | „Freunde vom Typ Metall“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1104 | „Feldstudie Route 9“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1105 | „Verschollen: Rotfelsmine“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1106 | „Der Ruf von Port Lagune“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1107 | „Rätsel aus Port Lagune“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1108 | „Freunde vom Typ Erde“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1109 | „Feldstudie Route 13“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1110 | „Verschollen: Tropfgrotte“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1111 | „Ein Flaumzwitschi für Palmira“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1112 | „Quarzsplitter gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1113 | „Der Ruf von Riffstadt“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1114 | „Rätsel aus Kahuna“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1115 | „Freunde vom Typ Frost“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1116 | „Feldstudie Route 17“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1117 | „Verschollen: Kahu-Schlot“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1118 | „Ein Böendraki für Sturmkap“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1119 | „Mondfeder gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1120 | „Der Ruf von Atlantea“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1121 | „Rätsel aus Atlantea“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1122 | „Freunde vom Typ Blitz“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1123 | „Feldstudie Route 20“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1124 | „Verschollen: Kahu-Schlot“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1125 | „Ein Funkelaquilor für Korallenthron“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1126 | „Rätsel aus Oasis Nur“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1127 | „Freunde vom Typ Schatten“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1128 | „Feldstudie Route 25“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1129 | „Verschollen: Rote Klamm“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1130 | „Ein Blechpieksi für Basarabad“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1131 | „Runenscherbe gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1132 | „Der Ruf von Tonkrug“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1133 | „Rätsel aus Tonkrug“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1134 | „Freunde vom Typ Spuk“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1135 | „Feldstudie Route 28“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1136 | „Verschollen: Königsgräber“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1137 | „Ein Schimmerzischi für Tiefenfeste“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1138 | „Wüstenrose gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1139 | „Der Ruf von Glasbrand“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1140 | „Rätsel aus Sternwarte“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1141 | „Freunde vom Typ Erde“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1142 | „Feldstudie Route 32“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1143 | „Verschollen: Königsgräber“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1144 | „Ein Dunkelmauzi für Sonnenthron“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1145 | „Runenscherbe gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1146 | „Freunde vom Typ Flut“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1147 | „Feldstudie Route 37“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1148 | „Verschollen: Dunkelwaldhöhle“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1149 | „Ein Funkfohli für Kiefernwacht“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1150 | „Heilkraut gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1151 | „Der Ruf von Runenstein“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1152 | „Rätsel aus Schneeburg“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1153 | „Freunde vom Typ Frost“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1154 | „Feldstudie Route 40“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1155 | „Verschollen: Dunkelwaldhöhle“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1156 | „Ein Grabzahni für Dampfgrund“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1157 | „Runenscherbe gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1158 | „Der Ruf von Polarstation 7“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1159 | „Rätsel aus Polarstation 7“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1160 | „Freunde vom Typ Flora“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1161 | „Feldstudie Route 43“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1162 | „Verschollen: Gletscherlabyrinth“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1163 | „Ein Wuchtflatti für Sturmspitze“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1164 | „Eisblume gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1165 | „Der Ruf von Eisthron“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1166 | „Feldstudie Route 49“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1167 | „Verschollen: Alte U-Bahn“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1168 | „Ein Traumklicki für Schlotheim“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1169 | „Glutharz gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1170 | „Der Ruf von Neonia“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1171 | „Rätsel aus Neonia“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1172 | „Freunde vom Typ Blitz“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1173 | „Feldstudie Route 51“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1174 | „Verschollen: Alte U-Bahn“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1175 | „Ein Zirpkristar für Akademia“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1176 | „Heilkraut gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1177 | „Der Ruf von Dampfkessel“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1178 | „Rätsel aus Untergrund“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1179 | „Freunde vom Typ Psyche“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1180 | „Feldstudie Route 55“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1181 | „Verschollen: Weltkern-Schacht“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1182 | „Ein Mooswebi für Himmelsturm“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1183 | „Quarzsplitter gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1184 | „Der Ruf von Weltenthron“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1185 | „Rätsel aus Weltenthron“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1186 | „Laternen im Nebel“ (Inselmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1187 | „Schildkrötenpost“ (Inselmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1188 | „Fels ohne Boden“ (Inselmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1189 | „Gesang der Walinsel“ (Inselmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1190 | „Schatz der Schrottinsel“ (Inselmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1191 | „Die Lichtung ohne Namen“ (Geheimmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1192 | „Schmugglerware“ (Geheimmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1193 | „Fata Morgana“ (Geheimmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1194 | „Wo der Schnee nicht fällt“ (Geheimmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1195 | „Gärten über der Stadt“ (Geheimmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1196 | „Der Wald ruft“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1197 | „Herzschlag der See“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1198 | „Kind der Sonne“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1199 | „Der erste Winter“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1200 | „Uhrwerk der Welt“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1201 | „Platz am Feuer“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1202 | „Wenn der Kahu träumt“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1203 | „Das Gewicht des Herzens“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1204 | „Der dritte Faden“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1205 | „Endlich gesehen“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1206 | „Das zurückgekehrte Licht“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1207 | „Geschenkte Zeit“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1208 | „Neues Leben“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1209 | „Der große Fang“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1210 | „Einmal um die Welt“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1211 | „Verwandlungskünstler“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1212 | „Publikumsliebling“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
-| 1213 | „Hundert Siege“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1605 | „Runenscherbe gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1606 | „Der Ruf von Tauheim“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1607 | „Rätsel aus Birkenfurt“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1608 | „Freunde vom Typ Blitz“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1609 | „Feldstudie Route 2“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1610 | „Verschollen: Birkenstollen“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1611 | „Ein Voltmauzi für Glockenau“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1612 | „Quarzsplitter gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1613 | „Der Ruf von Steinbruch“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1614 | „Rätsel aus Steinbruch“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1615 | „Freunde vom Typ Glut“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1616 | „Feldstudie Route 5“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1617 | „Verschollen: Rotfelsmine“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1618 | „Ein Voltmauzi für Fachwerk“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1619 | „Runenscherbe gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1620 | „Der Ruf von Nebelmoor“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1621 | „Rätsel aus Hochwacht“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1622 | „Freunde vom Typ Metall“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1623 | „Feldstudie Route 9“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1624 | „Verschollen: Rotfelsmine“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1625 | „Der Ruf von Port Lagune“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1626 | „Rätsel aus Port Lagune“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1627 | „Freunde vom Typ Erde“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1628 | „Feldstudie Route 13“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1629 | „Verschollen: Tropfgrotte“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1630 | „Ein Flaumzwitschi für Palmira“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1631 | „Quarzsplitter gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1632 | „Der Ruf von Riffstadt“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1633 | „Rätsel aus Kahuna“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1634 | „Freunde vom Typ Frost“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1635 | „Feldstudie Route 17“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1636 | „Verschollen: Kahu-Schlot“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1637 | „Ein Böendraki für Sturmkap“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1638 | „Mondfeder gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1639 | „Der Ruf von Atlantea“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1640 | „Rätsel aus Atlantea“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1641 | „Freunde vom Typ Blitz“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1642 | „Feldstudie Route 20“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1643 | „Verschollen: Kahu-Schlot“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1644 | „Ein Funkelaquilor für Korallenthron“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1645 | „Rätsel aus Oasis Nur“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1646 | „Freunde vom Typ Schatten“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1647 | „Feldstudie Route 25“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1648 | „Verschollen: Rote Klamm“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1649 | „Ein Blechpieksi für Basarabad“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1650 | „Runenscherbe gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1651 | „Der Ruf von Tonkrug“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1652 | „Rätsel aus Tonkrug“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1653 | „Freunde vom Typ Spuk“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1654 | „Feldstudie Route 28“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1655 | „Verschollen: Königsgräber“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1656 | „Ein Schimmerzischi für Tiefenfeste“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1657 | „Wüstenrose gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1658 | „Der Ruf von Glasbrand“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1659 | „Rätsel aus Sternwarte“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1660 | „Freunde vom Typ Erde“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1661 | „Feldstudie Route 32“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1662 | „Verschollen: Königsgräber“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1663 | „Ein Dunkelmauzi für Sonnenthron“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1664 | „Runenscherbe gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1665 | „Freunde vom Typ Flut“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1666 | „Feldstudie Route 37“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1667 | „Verschollen: Dunkelwaldhöhle“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1668 | „Ein Funkfohli für Kiefernwacht“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1669 | „Heilkraut gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1670 | „Der Ruf von Runenstein“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1671 | „Rätsel aus Schneeburg“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1672 | „Freunde vom Typ Frost“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1673 | „Feldstudie Route 40“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1674 | „Verschollen: Dunkelwaldhöhle“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1675 | „Ein Grabzahni für Dampfgrund“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1676 | „Runenscherbe gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1677 | „Der Ruf von Polarstation 7“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1678 | „Rätsel aus Polarstation 7“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1679 | „Freunde vom Typ Flora“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1680 | „Feldstudie Route 43“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1681 | „Verschollen: Gletscherlabyrinth“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1682 | „Ein Wuchtflatti für Sturmspitze“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1683 | „Eisblume gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1684 | „Der Ruf von Eisthron“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1685 | „Feldstudie Route 49“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1686 | „Verschollen: Alte U-Bahn“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1687 | „Ein Traumklicki für Schlotheim“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1688 | „Glutharz gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1689 | „Der Ruf von Neonia“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1690 | „Rätsel aus Neonia“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1691 | „Freunde vom Typ Blitz“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1692 | „Feldstudie Route 51“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1693 | „Verschollen: Alte U-Bahn“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1694 | „Ein Zirpkristar für Akademia“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1695 | „Heilkraut gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1696 | „Der Ruf von Dampfkessel“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1697 | „Rätsel aus Untergrund“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1698 | „Freunde vom Typ Psyche“ (Stadtmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1699 | „Feldstudie Route 55“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1700 | „Verschollen: Weltkern-Schacht“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1701 | „Ein Mooswebi für Himmelsturm“ (Kreaturenauftrag): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1702 | „Quarzsplitter gesucht“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1703 | „Der Ruf von Weltenthron“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1704 | „Rätsel aus Weltenthron“ (Rätsel): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1705 | „Laternen im Nebel“ (Inselmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1706 | „Schildkrötenpost“ (Inselmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1707 | „Fels ohne Boden“ (Inselmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1708 | „Gesang der Walinsel“ (Inselmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1709 | „Schatz der Schrottinsel“ (Inselmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1710 | „Die Lichtung ohne Namen“ (Geheimmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1711 | „Schmugglerware“ (Geheimmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1712 | „Fata Morgana“ (Geheimmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1713 | „Wo der Schnee nicht fällt“ (Geheimmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1714 | „Gärten über der Stadt“ (Geheimmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1715 | „Der Wald ruft“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1716 | „Herzschlag der See“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1717 | „Kind der Sonne“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1718 | „Der erste Winter“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1719 | „Uhrwerk der Welt“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1720 | „Platz am Feuer“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1721 | „Wenn der Kahu träumt“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1722 | „Das Gewicht des Herzens“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1723 | „Der dritte Faden“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1724 | „Endlich gesehen“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1725 | „Das zurückgekehrte Licht“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1726 | „Geschenkte Zeit“ (Legendäre Mission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1727 | „Neues Leben“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1728 | „Der große Fang“ (Sammelmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1729 | „Einmal um die Welt“ (Suchmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1730 | „Verwandlungskünstler“ (Forschungsmission): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1731 | „Publikumsliebling“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
+| 1732 | „Hundert Siege“ (Trainerherausforderung): Ziel, Auftraggeber und Belohnung | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Erfolge und Sammlungen
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1214 | Erfolg „Erste Freunde“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1215 | Erfolg „Sammlerherz“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1216 | Erfolg „Lumi-Kenner“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1217 | Erfolg „Archivar“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1218 | Erfolg „Lebendes Lexikon“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1219 | Erfolg „Meister aller Lumis“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1220 | Erfolg „Neugierig“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1221 | Erfolg „Wachsam“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1222 | Erfolg „Allsehend“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1223 | Erfolg „Glückstag“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1224 | Erfolg „Funkeljäger“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1225 | Erfolg „Regenbogenfänger“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1226 | Erfolg „Formenforscher“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1227 | Erfolg „Gestaltwandler“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1228 | Erfolg „Meister der Formen“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1229 | Erfolg „Urzeitwecker“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1230 | Erfolg „Paläontologe“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1231 | Erfolg „Aufwärmen“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1232 | Erfolg „Kampferprobt“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1233 | Erfolg „Unaufhaltsam“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1234 | Erfolg „Legende“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1235 | Erfolg „Herausforderer“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1236 | Erfolg „Trainerschreck“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1237 | Erfolg „Unbesiegt“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1238 | Erfolg „Turmbesteiger“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1239 | Erfolg „Turmherr“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1240 | Erfolg „Turmkönig“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1241 | Erfolg „Pokalsammler“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1242 | Erfolg „Seriensieger“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1243 | Erfolg „Punktlandung“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1244 | Erfolg „Scharfschütze“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1245 | Erfolg „Bosskämpfer“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1246 | Erfolg „Titanenbezwinger“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1247 | Erfolg „Im Einklang“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1248 | Erfolg „Perfekte Harmonie“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1249 | Erfolg „Spaziergänger“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1250 | Erfolg „Wanderer“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1251 | Erfolg „Weltenbummler“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1252 | Erfolg „Marathon“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1253 | Erfolg „Entdecker“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1254 | Erfolg „Kartograf“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1255 | Erfolg „Kennt jeden Stein“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1256 | Erfolg „Petri Heil“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1257 | Erfolg „Angelkönig“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1258 | Erfolg „Ein guter Anfang“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1259 | Erfolg „Stammgast“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1260 | Erfolg „Zuhause in Lumoria“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1261 | Erfolg „Sparschwein“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1262 | Erfolg „Goldesel“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1263 | Erfolg „Millionär“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1264 | Erfolg „Brutpflege“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1265 | Erfolg „Kinderstube“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1266 | Erfolg „Zuchtmeister“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1267 | Erfolg „Verwandlung“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1268 | Erfolg „Metamorphose“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1269 | Erfolg „Meister des Wandels“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1270 | Erfolg „Beste Freunde“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1271 | Erfolg „Rampenlicht“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1272 | Erfolg „Superstar“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1273 | Erfolg „Hilfsbereit“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1274 | Erfolg „Problemlöser“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1275 | Erfolg „Held aller Orte“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1276 | Erfolg „Laborassistent“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1277 | Erfolg „Forscher“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1278 | Erfolg „Doktor der Lumologie“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1279 | Erfolg „Das Lied und die Stille“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1280 | Erfolg „Weltmeister“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1281 | Erfolg „Alle Orden: Grünmark“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1282 | Erfolg „Champion: Grünmark“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1283 | Erfolg „Dex-Meister: Grünmark“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1284 | Erfolg „Alle Orden: Korallia“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1285 | Erfolg „Champion: Korallia“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1286 | Erfolg „Dex-Meister: Korallia“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1287 | Erfolg „Alle Orden: Sandrakesh“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1288 | Erfolg „Champion: Sandrakesh“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1289 | Erfolg „Dex-Meister: Sandrakesh“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1290 | Erfolg „Alle Orden: Nordhjelm“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1291 | Erfolg „Champion: Nordhjelm“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1292 | Erfolg „Dex-Meister: Nordhjelm“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1293 | Erfolg „Alle Orden: Zentralis“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1294 | Erfolg „Champion: Zentralis“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1295 | Erfolg „Dex-Meister: Zentralis“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1296 | Erfolg „Freund des Typs Neutral“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1297 | Erfolg „Freund des Typs Glut“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1298 | Erfolg „Freund des Typs Flut“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1299 | Erfolg „Freund des Typs Flora“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1300 | Erfolg „Freund des Typs Blitz“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1301 | Erfolg „Freund des Typs Frost“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1302 | Erfolg „Freund des Typs Kraft“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1303 | Erfolg „Freund des Typs Gift“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1304 | Erfolg „Freund des Typs Erde“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1305 | Erfolg „Freund des Typs Wind“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1306 | Erfolg „Freund des Typs Psyche“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1307 | Erfolg „Freund des Typs Chitin“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1308 | Erfolg „Freund des Typs Fels“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1309 | Erfolg „Freund des Typs Spuk“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1310 | Erfolg „Freund des Typs Drache“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1311 | Erfolg „Freund des Typs Schatten“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1312 | Erfolg „Freund des Typs Metall“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1313 | Erfolg „Freund des Typs Licht“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1314 | Erfolg „Freund des Lärms“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1315 | Erfolg „Feuerwerker“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1316 | Erfolg „Dreimal gestreichelt“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1317 | Erfolg „Nachteule“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1318 | Erfolg „Lieber lebendig“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1319 | Erfolg „Liebe auf den ersten Wurf“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1320 | Erfolg „Jenseits der Karte“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1321 | Erfolg „Alles fürs Team“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1733 | Erfolg „Erste Freunde“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1734 | Erfolg „Sammlerherz“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1735 | Erfolg „Lumi-Kenner“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1736 | Erfolg „Archivar“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1737 | Erfolg „Lebendes Lexikon“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1738 | Erfolg „Meister aller Lumis“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1739 | Erfolg „Neugierig“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1740 | Erfolg „Wachsam“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1741 | Erfolg „Allsehend“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1742 | Erfolg „Glückstag“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1743 | Erfolg „Funkeljäger“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1744 | Erfolg „Regenbogenfänger“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1745 | Erfolg „Formenforscher“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1746 | Erfolg „Gestaltwandler“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1747 | Erfolg „Meister der Formen“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1748 | Erfolg „Urzeitwecker“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1749 | Erfolg „Paläontologe“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1750 | Erfolg „Aufwärmen“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1751 | Erfolg „Kampferprobt“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1752 | Erfolg „Unaufhaltsam“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1753 | Erfolg „Legende“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1754 | Erfolg „Herausforderer“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1755 | Erfolg „Trainerschreck“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1756 | Erfolg „Unbesiegt“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1757 | Erfolg „Turmbesteiger“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1758 | Erfolg „Turmherr“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1759 | Erfolg „Turmkönig“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1760 | Erfolg „Pokalsammler“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1761 | Erfolg „Seriensieger“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1762 | Erfolg „Punktlandung“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1763 | Erfolg „Scharfschütze“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1764 | Erfolg „Bosskämpfer“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1765 | Erfolg „Titanenbezwinger“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1766 | Erfolg „Im Einklang“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1767 | Erfolg „Perfekte Harmonie“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1768 | Erfolg „Spaziergänger“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1769 | Erfolg „Wanderer“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1770 | Erfolg „Weltenbummler“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1771 | Erfolg „Marathon“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1772 | Erfolg „Entdecker“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1773 | Erfolg „Kartograf“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1774 | Erfolg „Kennt jeden Stein“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1775 | Erfolg „Petri Heil“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1776 | Erfolg „Angelkönig“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1777 | Erfolg „Ein guter Anfang“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1778 | Erfolg „Stammgast“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1779 | Erfolg „Zuhause in Lumoria“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1780 | Erfolg „Sparschwein“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1781 | Erfolg „Goldesel“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1782 | Erfolg „Millionär“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1783 | Erfolg „Brutpflege“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1784 | Erfolg „Kinderstube“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1785 | Erfolg „Zuchtmeister“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1786 | Erfolg „Verwandlung“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1787 | Erfolg „Metamorphose“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1788 | Erfolg „Meister des Wandels“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1789 | Erfolg „Beste Freunde“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1790 | Erfolg „Rampenlicht“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1791 | Erfolg „Superstar“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1792 | Erfolg „Hilfsbereit“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1793 | Erfolg „Problemlöser“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1794 | Erfolg „Held aller Orte“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1795 | Erfolg „Laborassistent“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1796 | Erfolg „Forscher“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1797 | Erfolg „Doktor der Lumologie“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1798 | Erfolg „Das Lied und die Stille“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1799 | Erfolg „Weltmeister“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1800 | Erfolg „Alle Orden: Grünmark“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1801 | Erfolg „Champion: Grünmark“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1802 | Erfolg „Dex-Meister: Grünmark“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1803 | Erfolg „Alle Orden: Korallia“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1804 | Erfolg „Champion: Korallia“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1805 | Erfolg „Dex-Meister: Korallia“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1806 | Erfolg „Alle Orden: Sandrakesh“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1807 | Erfolg „Champion: Sandrakesh“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1808 | Erfolg „Dex-Meister: Sandrakesh“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1809 | Erfolg „Alle Orden: Nordhjelm“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1810 | Erfolg „Champion: Nordhjelm“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1811 | Erfolg „Dex-Meister: Nordhjelm“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1812 | Erfolg „Alle Orden: Zentralis“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1813 | Erfolg „Champion: Zentralis“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1814 | Erfolg „Dex-Meister: Zentralis“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1815 | Erfolg „Freund des Typs Neutral“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1816 | Erfolg „Freund des Typs Glut“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1817 | Erfolg „Freund des Typs Flut“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1818 | Erfolg „Freund des Typs Flora“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1819 | Erfolg „Freund des Typs Blitz“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1820 | Erfolg „Freund des Typs Frost“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1821 | Erfolg „Freund des Typs Kraft“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1822 | Erfolg „Freund des Typs Gift“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1823 | Erfolg „Freund des Typs Erde“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1824 | Erfolg „Freund des Typs Wind“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1825 | Erfolg „Freund des Typs Psyche“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1826 | Erfolg „Freund des Typs Chitin“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1827 | Erfolg „Freund des Typs Fels“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1828 | Erfolg „Freund des Typs Spuk“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1829 | Erfolg „Freund des Typs Drache“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1830 | Erfolg „Freund des Typs Schatten“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1831 | Erfolg „Freund des Typs Metall“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1832 | Erfolg „Freund des Typs Licht“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1833 | Erfolg „Freund des Lärms“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1834 | Erfolg „Feuerwerker“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1835 | Erfolg „Dreimal gestreichelt“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1836 | Erfolg „Nachteule“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1837 | Erfolg „Lieber lebendig“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1838 | Erfolg „Liebe auf den ersten Wurf“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1839 | Erfolg „Jenseits der Karte“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1840 | Erfolg „Alles fürs Team“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1841 | Erfolg „Zuhörer“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1842 | Erfolg „Vermittlerin aller Lager“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1843 | Erfolg „Chronist Lumorias“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1844 | Erfolg „Bekanntes Gesicht“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1845 | Erfolg „Man kennt sich“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1846 | Erfolg „Alle duzen dich“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1847 | Erfolg „Riesenflüsterer“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1848 | Erfolg „Bändiger der Titanen“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1849 | Erfolg „Pokalregal“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1850 | Erfolg „Vitrine voll“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1851 | Erfolg „Eigenes Museum“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1852 | Erfolg „Hinter allen Kronen“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1853 | Erfolg „Vier Pokale“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
+| 1854 | Erfolg „Einklang“: messbar und anfangs offen | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Musik und Klang
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1322 | Eigenes Musikstück „Lied der ersten Stimme“ (titel) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1323 | Eigenes Musikstück „Morgentau“ (dorf) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1324 | Eigenes Musikstück „Hundert Glocken“ (stadt) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1325 | Eigenes Musikstück „Warme Hände“ (heilzentrum) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1326 | Eigenes Musikstück „Neugier“ (labor) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1327 | Eigenes Musikstück „Der Weg beginnt“ (route) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1328 | Eigenes Musikstück „Unter Wipfeln“ (route_wald) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1329 | Eigenes Musikstück „Salzwind“ (route_kueste) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1330 | Eigenes Musikstück „Karawane“ (route_wueste) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1331 | Eigenes Musikstück „Polarlicht“ (route_schnee) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1332 | Eigenes Musikstück „Tropfen im Dunkel“ (hoehle) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1333 | Eigenes Musikstück „Schwerelos“ (wasser) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1334 | Eigenes Musikstück „Verborgene Lichtung“ (geheim) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1335 | Eigenes Musikstück „Atem der Uralten“ (legende) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1336 | Eigenes Musikstück „Masken“ (versteck) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1337 | Eigenes Musikstück „Rückwärts tropfende Zeit“ (null) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1338 | Eigenes Musikstück „Wilde Begegnung“ (kampf) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1339 | Eigenes Musikstück „Auge in Auge“ (trainer) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1340 | Eigenes Musikstück „Halle der Orden“ (arena) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1341 | Eigenes Musikstück „Der Orden ruft“ (leiter) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1342 | Eigenes Musikstück „Die Stille kommt“ (boss) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1343 | Eigenes Musikstück „Urkraft“ (legendkampf) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1344 | Eigenes Musikstück „Thronsaal“ (liga) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1345 | Eigenes Musikstück „Krone der Welten“ (champion) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1346 | Eigenes Musikstück „Das Lied und die Stille“ (finale) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1347 | Eigenes Musikstück „Geschafft!“ (sieg) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1348 | Eigenes Musikstück „Verwandlung“ (entwicklung) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1349 | Eigenes Musikstück „Azur“ (endgame) | ✅ Erfolgreich getestet | Datenprüfung |
-| 1350 | Fanggeräusche | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
-| 1351 | Entwicklungsklang | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
-| 1352 | Menüklänge | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
-| 1353 | Kampfklänge | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
-| 1354 | Schritte | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
-| 1355 | Wind, Regen und Wasser | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
-| 1356 | Rufe der Lumis | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
-| 1357 | Musik, Effekte und Umgebung getrennt regelbar | ✅ Erfolgreich getestet | Datenprüfung |
+| 1855 | Eigenes Musikstück „Lied der ersten Stimme“ (titel) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1856 | Eigenes Musikstück „Morgentau“ (dorf) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1857 | Eigenes Musikstück „Hundert Glocken“ (stadt) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1858 | Eigenes Musikstück „Warme Hände“ (heilzentrum) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1859 | Eigenes Musikstück „Neugier“ (labor) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1860 | Eigenes Musikstück „Der Weg beginnt“ (route) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1861 | Eigenes Musikstück „Unter Wipfeln“ (route_wald) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1862 | Eigenes Musikstück „Salzwind“ (route_kueste) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1863 | Eigenes Musikstück „Karawane“ (route_wueste) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1864 | Eigenes Musikstück „Polarlicht“ (route_schnee) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1865 | Eigenes Musikstück „Tropfen im Dunkel“ (hoehle) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1866 | Eigenes Musikstück „Schwerelos“ (wasser) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1867 | Eigenes Musikstück „Verborgene Lichtung“ (geheim) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1868 | Eigenes Musikstück „Atem der Uralten“ (legende) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1869 | Eigenes Musikstück „Masken“ (versteck) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1870 | Eigenes Musikstück „Rückwärts tropfende Zeit“ (null) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1871 | Eigenes Musikstück „Wilde Begegnung“ (kampf) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1872 | Eigenes Musikstück „Auge in Auge“ (trainer) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1873 | Eigenes Musikstück „Halle der Orden“ (arena) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1874 | Eigenes Musikstück „Der Orden ruft“ (leiter) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1875 | Eigenes Musikstück „Die Stille kommt“ (boss) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1876 | Eigenes Musikstück „Urkraft“ (legendkampf) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1877 | Eigenes Musikstück „Thronsaal“ (liga) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1878 | Eigenes Musikstück „Krone der Welten“ (champion) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1879 | Eigenes Musikstück „Das Lied und die Stille“ (finale) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1880 | Eigenes Musikstück „Geschafft!“ (sieg) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1881 | Eigenes Musikstück „Verwandlung“ (entwicklung) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1882 | Eigenes Musikstück „Azur“ (endgame) | ✅ Erfolgreich getestet | Datenprüfung |
+| 1883 | Fanggeräusche | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
+| 1884 | Entwicklungsklang | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
+| 1885 | Menüklänge | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
+| 1886 | Kampfklänge | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
+| 1887 | Schritte | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
+| 1888 | Wind, Regen und Wasser | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
+| 1889 | Rufe der Lumis | 🟦 Bereits umgesetzt | wird im Browser erzeugt; Klang nicht maschinell bewertbar |
+| 1890 | Musik, Effekte und Umgebung getrennt regelbar | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Kampfsystem
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1358 | Kampfart „wild“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1359 | Kampfart „wild“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1360 | Kampfart „wild“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1361 | Kampfart „trainer“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1362 | Kampfart „trainer“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1363 | Kampfart „trainer“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1364 | Kampfart „arena“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1365 | Kampfart „arena“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1366 | Kampfart „arena“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1367 | Kampfart „liga“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1368 | Kampfart „liga“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1369 | Kampfart „liga“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1370 | Kampfart „boss“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1371 | Kampfart „boss“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1372 | Kampfart „boss“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1373 | Kampfart „turnier“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1374 | Kampfart „turnier“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1375 | Kampfart „turnier“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1376 | Kampfart „spezial“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1377 | Kampfart „spezial“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1378 | Kampfart „spezial“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
-| 1379 | Kampf bei Wetter „regen“ in der Oberfläche | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1380 | Kampf bei Wetter „sonne“ in der Oberfläche | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1381 | Kampf bei Wetter „sandsturm“ in der Oberfläche | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1382 | Kampf bei Wetter „schnee“ in der Oberfläche | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1383 | Kampf bei Wetter „nebel“ in der Oberfläche | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1384 | Kampf bei Wetter „gewitter“ in der Oberfläche | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1385 | Kampfoberfläche: alle Kampfarten bis zum Ende spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (5 Prüfungen) |
-| 1386 | Flucht | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1387 | Kampfprotokoll einsehbar | 🟦 Bereits umgesetzt | im Browser gesehen |
-| 1388 | Effektivität wird vor der Wahl angezeigt | 🟦 Bereits umgesetzt | im Browser gesehen |
-| 1389 | Fangchance wird vor dem Wurf angezeigt | 🟦 Bereits umgesetzt | im Browser gesehen |
+| 1891 | Kampfart „wild“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1892 | Kampfart „wild“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1893 | Kampfart „wild“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1894 | Kampfart „trainer“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1895 | Kampfart „trainer“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1896 | Kampfart „trainer“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1897 | Kampfart „arena“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1898 | Kampfart „arena“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1899 | Kampfart „arena“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1900 | Kampfart „liga“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1901 | Kampfart „liga“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1902 | Kampfart „liga“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1903 | Kampfart „boss“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1904 | Kampfart „boss“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1905 | Kampfart „boss“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1906 | Kampfart „turnier“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1907 | Kampfart „turnier“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1908 | Kampfart „turnier“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1909 | Kampfart „spezial“ 1 gegen 1 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1910 | Kampfart „spezial“ 2 gegen 2 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1911 | Kampfart „spezial“ 3 gegen 3 endet regelgerecht | ✅ Erfolgreich getestet | Kampfsimulation |
+| 1912 | Kampf bei Wetter „regen“ in der Oberfläche | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1913 | Kampf bei Wetter „sonne“ in der Oberfläche | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1914 | Kampf bei Wetter „sandsturm“ in der Oberfläche | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1915 | Kampf bei Wetter „schnee“ in der Oberfläche | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1916 | Kampf bei Wetter „nebel“ in der Oberfläche | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1917 | Kampf bei Wetter „gewitter“ in der Oberfläche | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1918 | Kampfoberfläche: alle Kampfarten bis zum Ende spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (5 Prüfungen) |
+| 1919 | Flucht | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1920 | Kampfprotokoll einsehbar | 🟦 Bereits umgesetzt | im Browser gesehen |
+| 1921 | Effektivität wird vor der Wahl angezeigt | 🟦 Bereits umgesetzt | im Browser gesehen |
+| 1922 | Fangchance wird vor dem Wurf angezeigt | 🟦 Bereits umgesetzt | im Browser gesehen |
 
 ## Speichern
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1390 | Speichern und Laden erhält den Stand | ✅ Erfolgreich getestet | Regeltest |
-| 1391 | Mindestens vier Spielstände | ✅ Erfolgreich getestet | Datenprüfung |
-| 1392 | Code zum Übertragen | ✅ Erfolgreich getestet | Regeltest |
-| 1393 | Beschädigte Daten werden erkannt | ✅ Erfolgreich getestet | Regeltest |
-| 1394 | Neuere Version wird abgelehnt | ✅ Erfolgreich getestet | Regeltest |
-| 1395 | Fortsetzen nach Neuladen | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1396 | Automatischer Stand überlebt geschlossenen Tab | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1923 | Speichern und Laden erhält den Stand | ✅ Erfolgreich getestet | Regeltest |
+| 1924 | Mindestens vier Spielstände | ✅ Erfolgreich getestet | Datenprüfung |
+| 1925 | Code zum Übertragen | ✅ Erfolgreich getestet | Regeltest |
+| 1926 | Beschädigte Daten werden erkannt | ✅ Erfolgreich getestet | Regeltest |
+| 1927 | Neuere Version wird abgelehnt | ✅ Erfolgreich getestet | Regeltest |
+| 1928 | Fortsetzen nach Neuladen | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1929 | Automatischer Stand überlebt geschlossenen Tab | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 
 ## Benutzeroberfläche
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1397 | Menü „Team“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1398 | Menü „Lumidex“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1399 | Menü „Tasche“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1400 | Menü „Karte“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1401 | Menü „Missionen“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1402 | Menü „Trainerkarte“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1403 | Menü „Sammlungen“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1404 | Menü „Erfolge“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1405 | Menü „Einstellungen“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1406 | Menü „Speichern“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1407 | Menü „Hilfe“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1930 | Menü „Team“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1931 | Menü „Lumidex“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1932 | Menü „Tasche“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1933 | Menü „Karte“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1934 | Menü „Missionen“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1935 | Menü „Trainerkarte“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1936 | Menü „Sammlungen“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1937 | Menü „Erfolge“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1938 | Menü „Einstellungen“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1939 | Menü „Speichern“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1940 | Menü „Hilfe“ hat Inhalt und reagiert | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 
 ## Einrichtungen und Dienste
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1408 | Rolle „auftrag“ (r1t0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1409 | Rolle „heilen“ (r1t0:heal) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1410 | Rolle „prof“ (r1t0:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1411 | Rolle „leiter“ (r1t1:gym) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1412 | Rolle „attackenlehrer“ (r1t1:training) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1413 | Rolle „bahn“ (r1t3:bahnhof) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1414 | Rolle „markt_lehre“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1415 | Rolle „faehre“ (r1t5:hafen) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1416 | Rolle „wettbewerb“ (r1t6:wettbewerb) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1417 | Rolle „bewohner“ (r1t0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1418 | Rolle „tausch“ (r1t0:heal) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1419 | Rolle „fossil“ (r1t0:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1420 | Rolle „arenatipp“ (r1t1:gym) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1421 | Rolle „zucht“ (r1t2:zucht) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1422 | Rolle „markt_steine“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1423 | Rolle „liga“ (r1t9:liga) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1424 | Rolle „turmladen“ (r6z:kampfturm) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1425 | Rolle „ankauf“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1426 | Rolle „hotel“ (r1t5:hotel) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1427 | Rolle „spezialladen“ (r1t7:spezial) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1428 | Rolle „ruhmeshalle“ (r1t9:liga) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1429 | Rolle „mama“ (r1t0:heim) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1430 | Rolle „laden“ (r1t0:shop) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1431 | Rolle „geschenk“ (r1t0:haus0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1432 | Rolle „training“ (r1t1:training) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1433 | Rolle „museum“ (r1t3:museum) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1434 | Rolle „markt_halten“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1435 | Rolle „forschung“ (r1t4:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1436 | Rolle „bibliothek“ (r1t6:bibliothek) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1437 | Rolle „kampfarena“ (r1t8:kampfarena) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1438 | Rolle „kampfturm“ (r6z:kampfturm) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1439 | Rolle „weltstadion“ (r6z:welt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1941 | Rolle „auftrag“ (r1t0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1942 | Rolle „heilen“ (r1t0:heal) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1943 | Rolle „prof“ (r1t0:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1944 | Rolle „leiter“ (r1t1:gym) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1945 | Rolle „attackenlehrer“ (r1t1:training) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1946 | Rolle „bahn“ (r1t3:bahnhof) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1947 | Rolle „markt_lehre“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1948 | Rolle „faehre“ (r1t5:hafen) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1949 | Rolle „wettbewerb“ (r1t6:wettbewerb) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1950 | Rolle „bewohner“ (r1t0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1951 | Rolle „tausch“ (r1t0:heal) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1952 | Rolle „fossil“ (r1t0:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1953 | Rolle „arenatipp“ (r1t1:gym) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1954 | Rolle „zucht“ (r1t2:zucht) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1955 | Rolle „markt_steine“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1956 | Rolle „liga“ (r1t9:liga) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1957 | Rolle „turmladen“ (r6z:kampfturm) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1958 | Rolle „ankauf“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1959 | Rolle „hotel“ (r1t5:hotel) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1960 | Rolle „spezialladen“ (r1t7:spezial) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1961 | Rolle „ruhmeshalle“ (r1t9:liga) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1962 | Rolle „mama“ (r1t0:heim) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1963 | Rolle „laden“ (r1t0:shop) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1964 | Rolle „geschenk“ (r1t0:haus0) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1965 | Rolle „training“ (r1t1:training) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1966 | Rolle „museum“ (r1t3:museum) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1967 | Rolle „markt_halten“ (r1t3:markt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1968 | Rolle „forschung“ (r1t4:labor) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1969 | Rolle „bibliothek“ (r1t6:bibliothek) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1970 | Rolle „kampfarena“ (r1t8:kampfarena) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1971 | Rolle „kampfturm“ (r6z:kampfturm) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1972 | Rolle „weltstadion“ (r6z:welt) bedienbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
 
 ## Geräte und Bedienung
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1440 | Hochformat: Steuerkreuz sichtbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1441 | Hochformat: Steuerkreuz bewegt die Figur | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1442 | Hochformat: Attacken liegen im Bild | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1443 | Hochformat: Kampf per Tippen spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1444 | Hochformat: Lumidex passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1445 | Hochformat: Tasche passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1446 | Hochformat: Karte passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1447 | Hochformat: Einstellungen passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1448 | Querformat: Steuerkreuz sichtbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1449 | Querformat: Steuerkreuz bewegt die Figur | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1450 | Querformat: Attacken liegen im Bild | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1451 | Querformat: Kampf per Tippen spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1452 | Querformat: Lumidex passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1453 | Querformat: Tasche passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1454 | Querformat: Karte passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1455 | Querformat: Einstellungen passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1456 | Tablet: Steuerkreuz sichtbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1457 | Tablet: Steuerkreuz bewegt die Figur | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1458 | Tablet: Attacken liegen im Bild | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1459 | Tablet: Kampf per Tippen spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1460 | Tablet: Lumidex passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1461 | Tablet: Tasche passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1462 | Tablet: Karte passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1463 | Tablet: Einstellungen passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
-| 1464 | Test auf echtem iPhone und iPad (Safari) | ⬜ Noch offen | nur in Chromium mit simuliertem Touch geprüft |
-| 1465 | Test auf echten Android-Geräten | ⬜ Noch offen | nur in Chromium mit simuliertem Touch geprüft |
-| 1466 | Test in Firefox | ⬜ Noch offen | Browser stand in der Entwicklungsumgebung nicht zur Verfügung |
+| 1973 | Hochformat: Steuerkreuz sichtbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1974 | Hochformat: Steuerkreuz bewegt die Figur | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1975 | Hochformat: Attacken liegen im Bild | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1976 | Hochformat: Kampf per Tippen spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1977 | Hochformat: Lumidex passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1978 | Hochformat: Tasche passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1979 | Hochformat: Karte passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1980 | Hochformat: Einstellungen passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1981 | Querformat: Steuerkreuz sichtbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1982 | Querformat: Steuerkreuz bewegt die Figur | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1983 | Querformat: Attacken liegen im Bild | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1984 | Querformat: Kampf per Tippen spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1985 | Querformat: Lumidex passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1986 | Querformat: Tasche passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1987 | Querformat: Karte passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1988 | Querformat: Einstellungen passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1989 | Tablet: Steuerkreuz sichtbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1990 | Tablet: Steuerkreuz bewegt die Figur | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1991 | Tablet: Attacken liegen im Bild | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1992 | Tablet: Kampf per Tippen spielbar | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1993 | Tablet: Lumidex passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1994 | Tablet: Tasche passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1995 | Tablet: Karte passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1996 | Tablet: Einstellungen passt in die Breite | ✅ Erfolgreich getestet | Browserdurchlauf (1 Prüfungen) |
+| 1997 | Test auf echtem iPhone und iPad (Safari) | ⬜ Noch offen | nur in Chromium mit simuliertem Touch geprüft |
+| 1998 | Test auf echten Android-Geräten | ⬜ Noch offen | nur in Chromium mit simuliertem Touch geprüft |
+| 1999 | Test in Firefox | ⬜ Noch offen | Browser stand in der Entwicklungsumgebung nicht zur Verfügung |
 
 ## Tageszeit und Wetter
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1467 | Sechs Tageszeiten | ✅ Erfolgreich getestet | Datenprüfung |
-| 1468 | Zeitabhängige Begegnungen | ✅ Erfolgreich getestet | Datenprüfung |
-| 1469 | Wetterabhängige Begegnungen | ✅ Erfolgreich getestet | Datenprüfung |
+| 2000 | Sechs Tageszeiten | ✅ Erfolgreich getestet | Datenprüfung |
+| 2001 | Zeitabhängige Begegnungen | ✅ Erfolgreich getestet | Datenprüfung |
+| 2002 | Wetterabhängige Begegnungen | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Forschung
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1470 | Alle Fossilien rekonstruierbar | ✅ Erfolgreich getestet | Regeltest |
-| 1471 | Fünf Laborstufen | ✅ Erfolgreich getestet | Datenprüfung |
+| 2003 | Alle Fossilien rekonstruierbar | ✅ Erfolgreich getestet | Regeltest |
+| 2004 | Fünf Laborstufen | ✅ Erfolgreich getestet | Datenprüfung |
 
 ## Erkundung und Bewegung
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1472 | Zoom, Ebenen und Markierungen auf der Karte | 🟦 Bereits umgesetzt | eingebaut und im Browser gesehen, ohne vollständige automatische Prüfung |
-| 1473 | Schnellreise | 🟦 Bereits umgesetzt | eingebaut und im Browser gesehen, ohne vollständige automatische Prüfung |
-| 1474 | Rad, Rennen, Surfen, Tauchen, Klettern | 🟦 Bereits umgesetzt | eingebaut und im Browser gesehen, ohne vollständige automatische Prüfung |
-| 1475 | Begleiter folgt sichtbar und reagiert | 🟦 Bereits umgesetzt | eingebaut und im Browser gesehen, ohne vollständige automatische Prüfung |
+| 2005 | Zoom, Ebenen und Markierungen auf der Karte | 🟦 Bereits umgesetzt | eingebaut und im Browser gesehen, ohne vollständige automatische Prüfung |
+| 2006 | Schnellreise | 🟦 Bereits umgesetzt | eingebaut und im Browser gesehen, ohne vollständige automatische Prüfung |
+| 2007 | Rad, Rennen, Surfen, Tauchen, Klettern | 🟦 Bereits umgesetzt | eingebaut und im Browser gesehen, ohne vollständige automatische Prüfung |
+| 2008 | Begleiter folgt sichtbar und reagiert | 🟦 Bereits umgesetzt | eingebaut und im Browser gesehen, ohne vollständige automatische Prüfung |
 
 ## Grafik: 3D-Kämpfe
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1476 | In der 2D-Welt gibt es keine 3D-Leinwand und kein 3D-Modul wurde geladen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 0 Anfragen |
-| 1477 | Übergangsblende deckt den Wechsel in den Kampf | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
-| 1478 | Modelle Teil 1: alle Arten bewegen sich fehlerfrei | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 522 Arten, 1850 Bewegungen, 0 ungültige Werte |
-| 1479 | Modelle Teil 2: alle Arten bewegen sich fehlerfrei | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 522 Arten, 1881 Bewegungen, 0 ungültige Werte |
-| 1480 | Im Kampf läuft die 3D-Bühne | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 11 nachgeladene Module |
-| 1481 | Gerät ohne WebGL: Kampf läuft vollständig in 2D | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
-| 1482 | Nach dem Kampf: 3D beendet, gleiche Stelle in der 2D-Welt | ✅ Erfolgreich getestet | Grafikprüfung im Browser: r1t0:heim,5,5 |
-| 1483 | Grafikkontext verloren: Kampf geht in 2D weiter | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
-| 1484 | … und lässt sich zu Ende spielen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
-| 1485 | Keine Laufzeitfehler im Spielablauf | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
-| 1486 | Alle Attacken laufen vollständig ab | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 289 Attacken, längste bis Einschlag 1600 ms   |
-| 1487 | Nach allen Attacken bleiben keine Wirkungen hängen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 0 Abläufe, 0 Netze |
-| 1488 | 18 Kampfplätze nacheinander: Speicher wird freigegeben | ✅ Erfolgreich getestet | Grafikprüfung im Browser: danach 16 Netze, 24 Texturen; Aufbau im Mittel 226 ms, höchstens 962 ms  |
-| 1489 | Vorbei am Gegner: Ausweichen, Treffer, schwerer Treffer, Blocken | 🟦 Bereits umgesetzt | über Bildserien begutachtet; Schönheit ist nicht maschinell bewertbar |
-| 1490 | Zustände: Verbrennung, Paralyse, Gift, Schlaf, Eis, Verwirrung | 🟦 Bereits umgesetzt | über Bildserien begutachtet; Schönheit ist nicht maschinell bewertbar |
-| 1491 | Wetter und Feldwirkung im 3D-Kampf | 🟦 Bereits umgesetzt | über Bildserien begutachtet; Schönheit ist nicht maschinell bewertbar |
-| 1492 | Fangen, Ausbrechen, Siegerpose, K. o. und Resonanz im 3D-Kampf | 🟦 Bereits umgesetzt | über Bildserien begutachtet; Schönheit ist nicht maschinell bewertbar |
-| 1493 | Zwölf Lebensräume, Regionsbauten, Arena, Liga, Stadion und Versteck als 3D-Schauplatz | 🟦 Bereits umgesetzt | über Bildserien begutachtet; Schönheit ist nicht maschinell bewertbar |
-| 1494 | Bildrate auf echten Handys und Grafikkarten gemessen | ⬜ Noch offen | hier stand nur Softwaregrafik zur Verfügung |
-| 1495 | Jede Kreatur einzeln von Hand modelliert | ⬜ Noch offen | 1044 einmalige Modelle entstehen rechnerisch aus 44 von Hand entworfenen Bauplänen plus Familienmerkmalen |
+| 2009 | In der 2D-Welt gibt es keine 3D-Leinwand und kein 3D-Modul wurde geladen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 0 Anfragen |
+| 2010 | Übergangsblende deckt den Wechsel in den Kampf | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
+| 2011 | Modelle Teil 2: alle Arten bewegen sich fehlerfrei | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 522 Arten, 1881 Bewegungen, 0 ungültige Werte |
+| 2012 | Modelle Teil 1: alle Arten bewegen sich fehlerfrei | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 522 Arten, 1850 Bewegungen, 0 ungültige Werte |
+| 2013 | Im Kampf läuft die 3D-Bühne | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 11 nachgeladene Module |
+| 2014 | Gerät ohne WebGL: Kampf läuft vollständig in 2D | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
+| 2015 | Nach dem Kampf: 3D beendet, gleiche Stelle in der 2D-Welt | ✅ Erfolgreich getestet | Grafikprüfung im Browser: r1t0:heim,5,5 |
+| 2016 | Grafikkontext verloren: Kampf geht in 2D weiter | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
+| 2017 | … und lässt sich zu Ende spielen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
+| 2018 | Keine Laufzeitfehler im Spielablauf | ✅ Erfolgreich getestet | Grafikprüfung im Browser: bestanden |
+| 2019 | 18 Kampfplätze nacheinander: Speicher wird freigegeben | ✅ Erfolgreich getestet | Grafikprüfung im Browser: danach 27 Netze, 25 Texturen; Aufbau im Mittel 119 ms, höchstens 685 ms  |
+| 2020 | Alle Attacken laufen vollständig ab | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 289 Attacken, längste bis Einschlag 1600 ms   |
+| 2021 | Nach allen Attacken bleiben keine Wirkungen hängen | ✅ Erfolgreich getestet | Grafikprüfung im Browser: 0 Abläufe, 0 Netze |
+| 2022 | Vorbei am Gegner: Ausweichen, Treffer, schwerer Treffer, Blocken | 🟦 Bereits umgesetzt | über Bildserien begutachtet; Schönheit ist nicht maschinell bewertbar |
+| 2023 | Zustände: Verbrennung, Paralyse, Gift, Schlaf, Eis, Verwirrung | 🟦 Bereits umgesetzt | über Bildserien begutachtet; Schönheit ist nicht maschinell bewertbar |
+| 2024 | Wetter und Feldwirkung im 3D-Kampf | 🟦 Bereits umgesetzt | über Bildserien begutachtet; Schönheit ist nicht maschinell bewertbar |
+| 2025 | Fangen, Ausbrechen, Siegerpose, K. o. und Resonanz im 3D-Kampf | 🟦 Bereits umgesetzt | über Bildserien begutachtet; Schönheit ist nicht maschinell bewertbar |
+| 2026 | Zwölf Lebensräume, Regionsbauten, Arena, Liga, Stadion und Versteck als 3D-Schauplatz | 🟦 Bereits umgesetzt | über Bildserien begutachtet; Schönheit ist nicht maschinell bewertbar |
+| 2027 | Bildrate auf echten Handys und Grafikkarten gemessen | ⬜ Noch offen | hier stand nur Softwaregrafik zur Verfügung |
+| 2028 | Jede Kreatur einzeln von Hand modelliert | ⬜ Noch offen | 1044 einmalige Modelle entstehen rechnerisch aus 44 von Hand entworfenen Bauplänen plus Familienmerkmalen |
 
 ## Grafik: Kreaturen
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1496 | Fuchs: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1497 | Fuchs: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1498 | Katze: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1499 | Katze: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1500 | Wolf: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1501 | Wolf: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1502 | Bär: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1503 | Bär: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1504 | Hirsch: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1505 | Hirsch: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1506 | Pferd: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1507 | Pferd: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1508 | Nashorn: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1509 | Nashorn: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1510 | Maus: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1511 | Maus: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1512 | Hase: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1513 | Hase: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1514 | Igel: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1515 | Igel: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1516 | Löwe: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1517 | Löwe: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1518 | Mammut: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1519 | Mammut: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1520 | Echse: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1521 | Echse: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1522 | Drache: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1523 | Drache: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1524 | Affe: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1525 | Affe: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1526 | Kämpfer: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1527 | Kämpfer: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1528 | Beutler: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1529 | Beutler: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1530 | Pinguin: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1531 | Pinguin: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1532 | Golem: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1533 | Golem: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1534 | Kobold: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1535 | Kobold: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1536 | Singvogel: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1537 | Singvogel: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1538 | Eule: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1539 | Eule: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1540 | Greifvogel: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1541 | Greifvogel: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1542 | Watvogel: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1543 | Watvogel: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1544 | Fisch: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1545 | Fisch: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1546 | Raubfisch: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1547 | Raubfisch: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1548 | Rochen: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1549 | Rochen: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1550 | Schlange: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1551 | Schlange: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1552 | Seedrache: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1553 | Seedrache: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1554 | Käfer: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1555 | Käfer: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1556 | Spinne: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1557 | Spinne: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1558 | Falter: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1559 | Falter: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1560 | Biene: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1561 | Biene: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1562 | Schleim: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1563 | Schleim: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1564 | Qualle: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1565 | Qualle: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1566 | Pilz: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1567 | Pilz: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1568 | Blume: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1569 | Blume: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1570 | Baumwesen: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1571 | Baumwesen: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1572 | Geist: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1573 | Geist: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1574 | Irrlicht: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1575 | Irrlicht: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1576 | Schildkröte: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1577 | Schildkröte: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1578 | Krabbe: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1579 | Krabbe: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1580 | Kristall: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1581 | Kristall: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1582 | Maschine: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1583 | Maschine: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
-| 1584 | Rüstung: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
-| 1585 | Rüstung: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2029 | Fuchs: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2030 | Fuchs: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2031 | Katze: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2032 | Katze: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2033 | Wolf: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2034 | Wolf: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2035 | Bär: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2036 | Bär: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2037 | Hirsch: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2038 | Hirsch: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2039 | Pferd: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2040 | Pferd: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2041 | Nashorn: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2042 | Nashorn: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2043 | Maus: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2044 | Maus: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2045 | Hase: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2046 | Hase: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2047 | Igel: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2048 | Igel: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2049 | Löwe: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2050 | Löwe: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2051 | Mammut: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2052 | Mammut: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2053 | Echse: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2054 | Echse: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2055 | Drache: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2056 | Drache: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2057 | Affe: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2058 | Affe: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2059 | Kämpfer: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2060 | Kämpfer: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2061 | Beutler: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2062 | Beutler: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2063 | Pinguin: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2064 | Pinguin: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2065 | Golem: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2066 | Golem: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2067 | Kobold: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2068 | Kobold: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2069 | Singvogel: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2070 | Singvogel: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2071 | Eule: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2072 | Eule: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2073 | Greifvogel: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2074 | Greifvogel: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2075 | Watvogel: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2076 | Watvogel: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2077 | Fisch: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2078 | Fisch: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2079 | Raubfisch: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2080 | Raubfisch: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2081 | Rochen: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2082 | Rochen: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2083 | Schlange: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2084 | Schlange: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2085 | Seedrache: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2086 | Seedrache: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2087 | Käfer: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2088 | Käfer: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2089 | Spinne: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2090 | Spinne: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2091 | Falter: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2092 | Falter: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2093 | Biene: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2094 | Biene: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2095 | Schleim: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2096 | Schleim: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2097 | Qualle: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2098 | Qualle: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2099 | Pilz: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2100 | Pilz: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2101 | Blume: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2102 | Blume: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2103 | Baumwesen: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2104 | Baumwesen: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2105 | Geist: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2106 | Geist: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2107 | Irrlicht: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2108 | Irrlicht: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2109 | Schildkröte: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2110 | Schildkröte: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2111 | Krabbe: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2112 | Krabbe: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2113 | Kristall: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2114 | Kristall: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2115 | Maschine: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2116 | Maschine: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
+| 2117 | Rüstung: 3D-Modelle mit Skelett, Augen und eigener Form je Art | ✅ Erfolgreich getestet | Modellprüfung |
+| 2118 | Rüstung: 2D-Sprites mit Schritt, Blinzeln und Rückansicht | ✅ Erfolgreich getestet | Bildprüfung |
 
 ## Grafik: Attacken
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1586 | Neutral: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1587 | Glut: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1588 | Flut: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1589 | Flora: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1590 | Blitz: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1591 | Frost: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1592 | Kraft: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1593 | Gift: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1594 | Erde: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1595 | Wind: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1596 | Psyche: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1597 | Chitin: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1598 | Fels: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1599 | Spuk: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1600 | Drache: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1601 | Schatten: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1602 | Metall: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
-| 1603 | Licht: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2119 | Neutral: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2120 | Glut: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2121 | Flut: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2122 | Flora: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2123 | Blitz: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2124 | Frost: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2125 | Kraft: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2126 | Gift: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2127 | Erde: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2128 | Wind: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2129 | Psyche: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2130 | Chitin: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2131 | Fels: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2132 | Spuk: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2133 | Drache: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2134 | Schatten: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2135 | Metall: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
+| 2136 | Licht: eigener Elementstil und einmalige Inszenierung je Attacke | ✅ Erfolgreich getestet | Regieprüfung |
 
 ## Grafik: Personen
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1604 | Trainerklasse „Knirps“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1605 | Trainerklasse „Göre“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1606 | Trainerklasse „Käfersammler“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1607 | Trainerklasse „Wanderer“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1608 | Trainerklasse „Fischer“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1609 | Trainerklasse „Forscherin“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1610 | Trainerklasse „Schwimmerin“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1611 | Trainerklasse „Rangerin“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1612 | Trainerklasse „Kampfkünstler“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1613 | Trainerklasse „Vogelfreund“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1614 | Trainerklasse „Medium“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1615 | Trainerklasse „Mechaniker“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1616 | Trainerklasse „Gärtnerin“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1617 | Trainerklasse „Gentleman“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1618 | Trainerklasse „Drachenbändiger“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1619 | Trainerklasse „Eiskunstläuferin“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1620 | Trainerklasse „Nomade“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1621 | Trainerklasse „Ass-Trainerin“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1622 | Trainerklasse „Veteran“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1623 | Trainerklasse „Zwillinge“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1624 | Trainerklasse „Punk“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1625 | Trainerklasse „Ruinenforscher“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1626 | Trainerklasse „Agent der Stille“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1627 | Trainerklasse „Vorstand der Stille“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
-| 1628 | Porträts mit Augenfarben, Stimmung und Altersstufen | 🟦 Bereits umgesetzt | im Browser begutachtet |
-| 1629 | 3D-Trainer mit Kleidung, Händen und Frisuren aus Strähnen | 🟦 Bereits umgesetzt | im Browser begutachtet |
-| 1630 | Publikum aus eigenen Figuren | 🟦 Bereits umgesetzt | im Browser begutachtet |
-| 1631 | Kleiderschrank bei Spielbeginn und in der Trainerkarte | 🟦 Bereits umgesetzt | im Browser begutachtet |
+| 2137 | Trainerklasse „Knirps“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2138 | Trainerklasse „Göre“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2139 | Trainerklasse „Käfersammler“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2140 | Trainerklasse „Wanderer“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2141 | Trainerklasse „Fischer“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2142 | Trainerklasse „Forscherin“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2143 | Trainerklasse „Schwimmerin“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2144 | Trainerklasse „Rangerin“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2145 | Trainerklasse „Kampfkünstler“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2146 | Trainerklasse „Vogelfreund“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2147 | Trainerklasse „Medium“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2148 | Trainerklasse „Mechaniker“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2149 | Trainerklasse „Gärtnerin“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2150 | Trainerklasse „Gentleman“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2151 | Trainerklasse „Drachenbändiger“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2152 | Trainerklasse „Eiskunstläuferin“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2153 | Trainerklasse „Nomade“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2154 | Trainerklasse „Ass-Trainerin“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2155 | Trainerklasse „Veteran“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2156 | Trainerklasse „Zwillinge“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2157 | Trainerklasse „Punk“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2158 | Trainerklasse „Ruinenforscher“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2159 | Trainerklasse „Agent der Stille“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2160 | Trainerklasse „Vorstand der Stille“: eigener Schnitt, Beiwerk und Weltfigur in allen Posen | ✅ Erfolgreich getestet | Bildprüfung |
+| 2161 | Porträts mit Augenfarben, Stimmung und Altersstufen | 🟦 Bereits umgesetzt | im Browser begutachtet |
+| 2162 | 3D-Trainer mit Kleidung, Händen und Frisuren aus Strähnen | 🟦 Bereits umgesetzt | im Browser begutachtet |
+| 2163 | Publikum aus eigenen Figuren | 🟦 Bereits umgesetzt | im Browser begutachtet |
+| 2164 | Kleiderschrank bei Spielbeginn und in der Trainerkarte | 🟦 Bereits umgesetzt | im Browser begutachtet |
 
 ## Grafik: 2D-Welt
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1632 | Wind in Pflanzen und hohem Gras | 🟦 Bereits umgesetzt | im Browser begutachtet |
-| 1633 | Spiegelungen, Uferschaum und Kielwasser | 🟦 Bereits umgesetzt | im Browser begutachtet |
-| 1634 | Wandernde Schatten, Morgenröte und Abendrot | 🟦 Bereits umgesetzt | im Browser begutachtet |
-| 1635 | Gehen, Rennen, Springen, Rad, Surfen, Klettern, Angeln, Aufheben, Winken | 🟦 Bereits umgesetzt | im Browser begutachtet |
-| 1636 | Gefühlsblasen für Bewohner und Begleiter | 🟦 Bereits umgesetzt | im Browser begutachtet |
-| 1637 | Stimmungsteilchen je Lebensraum | 🟦 Bereits umgesetzt | im Browser begutachtet |
-| 1638 | Entwicklung bleibt 2D und hat eigenen Zauber | 🟦 Bereits umgesetzt | im Browser begutachtet |
+| 2165 | Wind in Pflanzen und hohem Gras | 🟦 Bereits umgesetzt | im Browser begutachtet |
+| 2166 | Spiegelungen, Uferschaum und Kielwasser | 🟦 Bereits umgesetzt | im Browser begutachtet |
+| 2167 | Wandernde Schatten, Morgenröte und Abendrot | 🟦 Bereits umgesetzt | im Browser begutachtet |
+| 2168 | Gehen, Rennen, Springen, Rad, Surfen, Klettern, Angeln, Aufheben, Winken | 🟦 Bereits umgesetzt | im Browser begutachtet |
+| 2169 | Gefühlsblasen für Bewohner und Begleiter | 🟦 Bereits umgesetzt | im Browser begutachtet |
+| 2170 | Stimmungsteilchen je Lebensraum | 🟦 Bereits umgesetzt | im Browser begutachtet |
+| 2171 | Entwicklung bleibt 2D und hat eigenen Zauber | 🟦 Bereits umgesetzt | im Browser begutachtet |
 
 ## Qualität
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1639 | Komplettdurchlauf von Hand durch einen Menschen | ⬜ Noch offen | bisher automatische Durchläufe mit starkem Team |
+| 2172 | Komplettdurchlauf von Hand durch einen Menschen | ⬜ Noch offen | bisher automatische Durchläufe mit starkem Team |
 
 ## Barrierefreiheit
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1640 | Vollständige Bedienung mit Bildschirmleser | 🟨 In Bearbeitung | Dialoge und Menüs sind beschriftet, die Spielwelt selbst nicht |
-| 1641 | Große Schrift, hoher Kontrast, weniger Bewegung | 🟦 Bereits umgesetzt | in den Einstellungen |
-| 1642 | Tasten frei belegbar | 🟦 Bereits umgesetzt | in den Einstellungen |
+| 2173 | Vollständige Bedienung mit Bildschirmleser | 🟨 In Bearbeitung | Dialoge und Menüs sind beschriftet, die Spielwelt selbst nicht |
+| 2174 | Große Schrift, hoher Kontrast, weniger Bewegung | 🟦 Bereits umgesetzt | in den Einstellungen |
+| 2175 | Tasten frei belegbar | 🟦 Bereits umgesetzt | in den Einstellungen |
 
 ## Grafik
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1643 | Jede Kreatur wird aus Bauplan, Typ und Startwert als eigenes Pixelbild gezeichnet | 🟦 Bereits umgesetzt | im Programm erzeugt |
-| 1644 | Von Hand gezeichnete Einzelbilder für alle 1.044 Kreaturen | ⬜ Noch offen | Arten desselben Bauplans sehen sich ähnlich |
-| 1645 | Eigene mehrstufige Angriffs-Animationen pro Kreatur | 🟦 Bereits umgesetzt | 24 mehrphasige Angriffsbewegungen, je Bauplan ausgeführt und je Art in Tempo, Seite, Neigung und Schwung abgewandelt |
+| 2176 | Jede Kreatur wird aus Bauplan, Typ und Startwert als eigenes Pixelbild gezeichnet | 🟦 Bereits umgesetzt | im Programm erzeugt |
+| 2177 | Von Hand gezeichnete Einzelbilder für alle 1.044 Kreaturen | ⬜ Noch offen | Arten desselben Bauplans sehen sich ähnlich |
+| 2178 | Eigene mehrstufige Angriffs-Animationen pro Kreatur | 🟦 Bereits umgesetzt | 24 mehrphasige Angriffsbewegungen, je Bauplan ausgeführt und je Art in Tempo, Seite, Neigung und Schwung abgewandelt |
 
 ## Leistung
 
 | Nr. | Anforderung | Status | Nachweis |
 |---|---|---|---|
-| 1646 | Messung auf schwachen Mobilgeräten | ⬜ Noch offen | noch nicht möglich |
+| 2179 | Messung auf schwachen Mobilgeräten | ⬜ Noch offen | noch nicht möglich |
